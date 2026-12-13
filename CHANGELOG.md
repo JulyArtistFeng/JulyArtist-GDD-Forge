@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.11.0 — 2026-12-14
+
+- Compare keeping, reshaping and expanding a playable moment. Protect the most expressive investment and stop when the goal is met.
+- Diagnose changed gameplay across input, state, replication, feedback and the next action. Compare two aligned traces with a standard-library CLI.
+- Retain three independent answer sets and the historical v5.10 source. Check source integrity and replay a synthetic stale-state example.
+- Rewrite the introduction and practical guide for design, development and QA. Preserve the writing, localization and optional tooling guidance.
+
 ## 5.10.0 — 2026-12-14
 
 - Choose a distinctive, testable action for an open brief and protect simple or locked rules. Check counterplay and reversion criteria.

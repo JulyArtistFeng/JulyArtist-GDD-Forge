@@ -1,21 +1,82 @@
-# GDD Forge v5.10.0
+# GDD-Forge
 
-Evidence-driven game design, narrative production and documentation QA. GDD Forge creates concrete design artifacts and implementation handoffs; game implementation requires an explicit request.
+**从一句游戏创意，到玩家手里真正发生的那一刻。**
 
-## What changed in 5.10
+GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设计助手。把点子变成可玩的规则、剧情台本、视听方案和可验收的开发任务，帮助 AI 编程助手追查玩法回归、保护旧存档、控制制作规模。引擎中立，按需使用。v5.11.0 新增创作取舍与操作轨迹对比。
 
-- [Invent within a recognizable promise](references/62-original-play.md). Try a small change to a decision, rhythm or relationship. Keep the classic rules when requested. Give an open brief one concrete recommendation, a playable example and a reason to revert.
-- [Test small models](references/63-play-evidence.md). Check finite quest routes, resource strategies, traps, visual sheet geometry and change compatibility. Apply these selectively.
-- [Compare actual results](evals/REPORT-v5.10.0.md) across six design prompts and a separate three-stage implementation exercise. The previous [direction tests](evals/REPORT-v5.9.0.md) remain historical evidence.
-- Existing [artistic direction](references/61-artistic-direction.md), [feature selection](references/60-design-decisions.md), [dialogue craft](references/50-dialogue-voice-and-localization-qa.md) and [replaceable external skills](references/52-open-source-reference-distillation.md) remain available. No external skill, specific engine or platform is required.
+[开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [评测与局限](evals/REPORT-v5.11.0.md) · [English guide](#english-guide) · [MIT](LICENSE)
 
-## Use
+## 可以拿它做什么
 
-Read `SKILL.md`. Establish authoritative sources, genre, stage, actual approved platforms and technology status. Preserve canon; mark proposed tuning `[PH]`.
+如果你写过“让这一场更感人”，却不知道程序、美术、编剧和作曲各自该改什么，GDD-Forge 可以把这句话变成一个能操作、能讨论、能拿去试玩的场景。它也能读已有的设计、代码和反馈，帮助你找出游戏偏离原意的地方。
 
-Choose concept, prototype, vertical-slice or production depth. Deliver actual rules, examples, scripts or specifications requested by the user. Load only the relevant reference modules; detailed combat/companion/audio rules are conditional.
+| 你现在遇到的问题 | 可以交给它的工作 | 你能拿到什么 |
+|---|---|---|
+| 只有一句点子 | 找到核心乐趣，判断经典玩法是否值得改 | 可走一遍的规则、例局、失败与重试、保留原版的条件 |
+| 世界观很大，玩家不知道做什么 | 从玩家动作和动机重排节奏，梳理主支线与资源 | 游戏设计文档（GDD）、循环、成长曲线、关卡与经济假设 |
+| 剧情像任务说明书 | 区分人物声音、没说出口的目的和当时能知道的事实，判断何时需要视觉小说（VN）式演出 | 逐场台本、选项与代价、跳过处理、后续回声、双语校对要点 |
+| 美术、音乐和玩法各讲各的 | 围绕一次输入安排构图、动作、音效、音乐进退和静音替代 | 一个关键场面的演出方案和可验证的反馈时序 |
+| 准备交给 AI 写代码 | 明确状态由谁维护、数据如何变化、边界情况和失败后怎样恢复 | 小范围开发任务、数据约定、验收案例、回退方案 |
+| 更新后手感变差或任务卡死 | 对照旧版本、玩家输入、日志与存档，区分规则错误、提示误读和激励问题 | 最短复现、首个可见差异、修复范围、回归测试 |
+| 功能越堆越多 | 比较保留、复用、调整、扩展和延后，核对预算与依赖 | 需保护的内容、值得放弃的工作、重新开工的具体条件 |
 
-Technology and platforms each use undecided/proposed/approved/locked states. Respect an approved stack, keep an undecided choice open, and never convert a candidate or historical example into approval.
+## 一件小事，怎样贯穿设计和开发
+
+渡船靠岸，最后一位乘客没有来。玩家可以亲手收起跳板。
+
+**写设计时**，先决定玩家有没有权利继续等。若等待是自愿的，就让收板随时可用。给等待颁成就会改变动机，离船寻人会改变故事承诺。木板碰响和跳板抬起已经能交代离开。
+
+**写代码时**，先约定真正提交离开的时点。收板输入只提交一次，音效结束不负责修改航程。分别试立刻离开、久等后离开、连按、静音，以及收板前后重新载入。给出这些条件后，开发助手可以直接写针对性的测试。
+
+**看试玩时**，五个人停留可能是在道别，也可能是以为还要等剧情。先问“你当时觉得还能做什么？”若玩家只是没发现收板操作，改提示。若他们知道可以走，仍愿意等，保留这一刻。
+
+**也有应该花大钱的地方。** 合唱游戏若只能点亮两扇窗，玩家听不见自己对音乐的影响，值得把制作预算放在能分开控制的声部上。让玩家提前邀请邻居托住尾音，或晚一点让独唱唱清最后一个字。第二次玩时，观察他能否有意指挥出不同的收尾。
+
+## 已经在开发了，怎么用
+
+把现有规则、最短复现和能提供的实际材料交给助手。可以只给一个函数、两段日志或一个存档样例。以下请求可以直接改成你的项目内容。
+
+> 使用 GDD-Forge。先读当前关卡和存档规则。把一次性奖励改成可重复挑战，保持首次奖励唯一。已授权改代码。先写能复现重复领奖的测试，再改最小范围，验证旧档、失败重试和重复加载。不要重写整份 GDD。
+
+> 使用 GDD-Forge。玩家说按键没反应。请对齐输入、判定、画面、声音与下一次可操作时点。只诊断，列出证据和还不能确定的部分。
+
+> 使用 GDD-Forge。做一个经典贪吃蛇的小原型，保持一根手指能玩。若原规则已经够好就保留。若有值得尝试的巧思，用一次具体走位说明收益和代价。
+
+这套方法尤其适合维护跨剧情、数据、表现和存档的改动。只修拼写、改变量名、处理明确的编译错误时，直接完成通常更合适。默认提供设计和审查，明确要求实现时才进入代码工作。它依靠当前助手可用的编辑器、引擎和测试环境，不会后台自动运行。
+
+## 快速开始
+
+1. [下载仓库](https://github.com/JulyArtistFeng/gdd-forge/archive/refs/heads/main.zip) 或用 Git 克隆。保留 SKILL.md、references 和 scripts 的相对位置。
+2. 支持 Skill 的助手可按其约定将目录命名为 `gdd-forge` 放入技能目录。其他助手可直接打开仓库，要求先读 [SKILL.md](SKILL.md)，再按需读相关章节。
+3. 给出目标、不可改的内容、现在所处的阶段和想收到的成果。已定的引擎和平台继续沿用，没定就先保持开放。可只要一段对白、一个玩法或一次开发审查。
+4. 只读设计无需安装 Python 或其他 Skill。运行下方工具时使用 Python 3.12 或更新版本。外部推荐均可替换，采用前重新核对许可、维护情况、兼容性与切换成本。
+
+## v5.11.0 更新
+
+- [创作取舍](references/64-creative-judgment.md) 把玩法、编剧、视听和制作成本放进同一个具体选择。给出足以推翻建议的观察，也允许结论是保留现状。
+- [开发中的回归诊断](scripts/trace_check.py) 按顺序对照两个版本，找到首次记录到的差异。缺失步骤和顺序不同会单独报告。
+- [三组真实回答对照](evals/REPORT-v5.11.0.md) 保留直接作答、v5.10.0 和新版的优点与不足。上版的[原创玩法](references/62-original-play.md)、[小模型推演](references/63-play-evidence.md)、[人物声音和本地化](references/50-dialogue-voice-and-localization-qa.md) 均保留。
+
+## 一个能运行的开发例子
+
+双人机关要求双方按住才开门。客机松手后门还开着。下面的示例在同一个初始状态、相同操作顺序下，比较正确记录与故意构造的故障记录。
+
+```sh
+python scripts/trace_check.py examples/probes/bridge.json examples/probes/bridge-stale.json
+```
+
+预期输出为 `DIFF`，退出码 1。第一个差异出现在 `B-release#1` 的 `B.receivedOpen`。权威端已经关门，客机收到的值仍为开。先检查这段传递，再看动画和碰撞。它无法单凭这两份文件认定具体网络原因。
+
+自备 JSON 时，两边用相同的 `scenario` 标明初态，在 `steps` 中给每次输入唯一的 `event`，将 `observe` 写成按因果顺序排列的名称和值对。值只用字符串、布尔值或有限数。只选需要精确核对的字段，先对齐单位、时钟和浮点精度。匹配返回 0，差异返回 1，输入不合法或记录不齐返回 2。工具不会自动给引擎插入日志。
+
+## English guide
+
+GDD-Forge helps AI assistants turn a game idea into playable rules, scenes, audiovisual direction and implementation tasks. Use it throughout development to review a change against the intended player experience, compare recorded behavior and test recovery after interruption. It respects approved technology and scope. Request code changes explicitly. Start with [the entry point](SKILL.md) and load only the references relevant to your task.
+
+Version 5.11 adds [creative judgment](references/64-creative-judgment.md) and ordered trace comparison. Keep a moment that works, repair a specific gap, or spend more where scale is essential. For a small, well-specified programming task, direct implementation may be enough. The [previous coding trial](evals/REPORT-v5.10.0.md) found 412 successful transition checks in each arm. It established no general speed advantage.
+
+<details>
+<summary>Developer tools, verification and evidence</summary>
 
 See [applicability contracts](references/58-applicability-and-platform-contracts.md) before migrating manifests. Existing game files are not auto-migrated. All original examples remain unchanged as legacy compatibility fixtures.
 
@@ -52,27 +113,28 @@ python scripts/project_profile_audit.py --kind scope --input examples/scope/scop
 
 Without the development dependency, schema unit tests explicitly skip. CI installs it and must run them; a local skipped run is not a schema-validation pass.
 
-## Skill evaluation
+## Evaluation
 
-See [procedure](evals/README.md), [rubric](evals/rubric.md) and [current report](evals/REPORT-v5.10.0.md). Run the current checks with:
+Read the [procedure](evals/README.md) and [v5.11 scope](evals/REPORT-v5.11.0.md). To verify retained evidence and run the original programming exercise use the following commands.
 
-```bash
+```sh
+python evals/replay_judgment.py
 python evals/replay_direction.py
 python evals/replay_invention.py
 python evals/dev-trial/replay.py
 python evals/trace_invention.py
 ```
 
-CI checks the current source snapshot, raw output hashes and review evidence. It also replays the historical [5.8.0 report](evals/REPORT-v5.8.0.md) and earlier failures. These replays never generate fresh model responses. Preserve byte-addressed sources and evidence. Source changes need a new evaluated snapshot.
+Historical reviews use the sources that produced them. These commands never generate new reviews. Source changes require a fresh snapshot and applicable evaluation.
 
 ## Layout
 
-For this release, a main-branch push whose commit message contains `[release v5.10.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
+For this release, a main-branch push whose commit message contains `[release v5.11.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
 
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | Compact entry and conditional routing |
-| `references/43–63` | Specialized design, narrative, research, workflow, applicability document hygiene, feature selection, artistic direction, invention and play trials |
+| `references/43–64` | Specialized design, narrative, research, workflow, applicability document hygiene, feature selection, artistic direction, invention play trials and creative judgment |
 | `references/schemas`, `references/templates` | Data contracts and optional authoring starters |
 | `scripts`, `scripts/tests` | Auditors, eval runner, distribution checks and regressions |
 | `examples` | Legacy manifests and small playable models |
@@ -90,3 +152,5 @@ Separate pattern learning from source/asset/story reuse. Decompilation or missin
 A structural audit proves selected fields, references and invariants. A model-judged output eval adds design/editorial evidence, subject to reviewer error and model-family bias. Neither proves fun, balance, native fluency, runtime correctness or target-device performance. Those require the appropriate independent editorial review, playtesting and engine/device verification.
 
 License: [MIT](LICENSE).
+
+</details>

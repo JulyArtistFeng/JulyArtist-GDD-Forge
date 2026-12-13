@@ -1,15 +1,15 @@
 ---
 name: gdd-forge
-description: "Create, revise and audit game design documents, narrative scripts, content specifications and production handoffs. Use for original twists on familiar play, feature restraint, gameplay decisions, artistic direction across play, sound and image, storytelling and VN selection, balance, content, scope, external skill comparison, design QA and document cleanup. Skip unrelated coding and isolated copy requests. Adapt to the user's genre, stage and approved technology. Design/documentation by default; implement games only when explicitly requested."
+description: "Create, revise and audit game design documents, narrative scripts, content specifications and production handoffs. Use for original twists on familiar play, feature restraint, gameplay decisions, artistic direction across play, sound and image, storytelling and VN selection, balance, content, scope, external skill comparison, design QA and document cleanup. Use during development to diagnose gameplay regressions, interpret playtests, decide when to expand or stop and verify changes. Skip unrelated coding and isolated copy requests. Adapt to the user's genre, stage and approved technology. Design/documentation by default; implement games only when explicitly requested."
 ---
 
-# GDD Forge v5.10.0
+# GDD Forge v5.11.0
 
 Turn design intent into traceable, testable artifacts. A complete-looking document is not a proven game. Preserve user canon, label assumptions, and deliver the requested artifact rather than merely describing a workflow.
 
 ## 1. Intake and applicability
 
-Match the requested deliverable first. For a direct answer, short edit or implementation-only task, skip extra design process. Honor exact length, language and format even when other sections suggest a report. Keep user-approved scope and authorization intact.
+Match the requested deliverable first. For a direct answer, short edit or routine code fix, skip extra design process. Honor exact length, language and format even when other sections suggest a report. Keep user-approved scope and authorization intact.
 
 Before editing, read the user's identified sources and current authoritative files. Inventory versions, decisions and dependents. Separate **canon**, **inference**, **proposal** and **open question**; label untested numbers `[PH]` with units, rationale and a validation path. Never silently reconcile conflicting canon.
 
@@ -27,7 +27,11 @@ Default to design/documentation. Do not implement game code, create scenes, inst
 
 ## 2. Core design loop
 
-For open game briefs, familiar genres or a named inspiration, use [original play](references/62-original-play.md). Keep the promised pleasure and controls. Explore different ideas privately, then choose a small expressive change when it improves a real decision or feeling. Show one legal play sequence, counterplay or shortcut, and how to compare with the simpler version. In a small competitive decision, enumerate the replies to each move before recommending it. Prove how a trailing side can gain ground against repeated safe play. If a lead can be locked by repeating one move, fix and replay the rules now rather than promising a future test. Keep the scope of the proof explicit. Respect explicit classic rules and exact-output requests. Avoid feature inflation and unsupported originality claims.
+For creative choices, playtest feedback or a game that feels wrong, use [creative judgment](references/64-creative-judgment.md). Protect the experience the player came for. Compare keeping, reshaping and expanding the current moment. Reconcile the action, the human stakes, the focus of sound and image, and what production can afford in one recommendation. Invest in scale when the promise needs it. If the current cut works, say what would reopen it and stop. Distinguish observation from interpretation. Omit process narration, decorative features and unsolicited next steps.
+
+In a running game trace the first divergence from the intended rule through input, state ownership, persistence or replication, feedback and next input. Separate a broken rule, a missed cue and a poor incentive before changing design. With permission to implement, reproduce, patch the owning layer and verify the original case plus an adjacent path. Without it, give a concrete diagnostic and acceptance test. Keep unverified causes conditional.
+
+For open game briefs, familiar genres or a named inspiration when invention is in scope, use [original play](references/62-original-play.md). Keep the promised pleasure and controls. Explore different ideas privately, then choose a small expressive change when it improves a real decision or feeling. Show one legal play sequence, counterplay or shortcut, and how to compare with the simpler version. In a small competitive decision, enumerate the replies to each move before recommending it. Prove how a trailing side can gain ground against repeated safe play. If a lead can be locked by repeating one move, fix and replay the rules now rather than promising a future test. Keep the scope of the proof explicit. Respect explicit classic rules and exact-output requests. Avoid feature inflation and unsupported originality claims.
 
 When the user delegates open choices, decide. Use [design decisions](references/60-design-decisions.md) for consequential choices, including ones the brief leaves implicit. Infer from player verbs, attention, constraints and desired experience. Compare against reuse or omission, recommend the smallest expressive solution and say what evidence would change it. Do not reopen locked decisions or ask the user to pick routine details.
 

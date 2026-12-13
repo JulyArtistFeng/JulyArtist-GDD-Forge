@@ -28,6 +28,14 @@ def main():
     replay(runs / "invention-baseline", read_json(runs / "v5.9.0/manifest.json")["skill"])
     current = skill_snapshot(ROOT)
     files = current["files"].copy()
+    # Rebuild exactly the prior distribution without crediting old answers to new rules.
+    for name in ("references/64-creative-judgment.md", "scripts/trace_check.py",
+                 "scripts/tests/test_trace_check.py"):
+        del files[name]
+    files["SKILL.md"] = digest((HERE / "snapshots/invention-release.md").read_bytes())
+    historical = fingerprint(files.copy())
+    require(historical["sha256"] == "962f6f5ea44b85959628cb827b2c8542efac8dc7c23fc5502de075005ea36d9a",
+            "v5.10 source drift")
     files["SKILL.md"] = digest((HERE / "snapshots/invention-initial.md").read_bytes())
     original = fingerprint(files)
     _, early = replay(first, original)
@@ -40,8 +48,8 @@ def main():
         for key in ("judgments", "report"):
             shutil.copyfile(HERE / f"snapshots/invention-completed-{key}.json", completed / f"{key}.json")
         _, later = replay(completed, original)
-    result, entries = replay(final, current)
-    require(result["result"] == "PASS", "current release failed")
+    result, entries = replay(final, historical)
+    require(result["result"] == "PASS", "historical v5.10 release failed")
     require({key for key in early if later[key] != early[key]} == {"team", "chime", "pack"},
             "unexpected changes after preliminary capture")
     require({key for key in later if later[key] != entries[key]} == {"team"},

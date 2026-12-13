@@ -1,0 +1,80 @@
+{
+  "scenario": "bridge / empty save / two switches / client B",
+  "steps": [
+    {
+      "event": "both-hold#1",
+      "observe": [
+        [
+          "B.held",
+          true
+        ],
+        [
+          "owner.open",
+          true
+        ],
+        [
+          "B.receivedOpen",
+          true
+        ],
+        [
+          "B.visibleOpen",
+          true
+        ],
+        [
+          "B.passable",
+          true
+        ]
+      ]
+    },
+    {
+      "event": "B-release#1",
+      "observe": [
+        [
+          "B.held",
+          false
+        ],
+        [
+          "owner.open",
+          false
+        ],
+        [
+          "B.receivedOpen",
+          false
+        ],
+        [
+          "B.visibleOpen",
+          false
+        ],
+        [
+          "B.passable",
+          false
+        ]
+      ]
+    },
+    {
+      "event": "B-press#2",
+      "observe": [
+        [
+          "B.held",
+          true
+        ],
+        [
+          "owner.open",
+          true
+        ],
+        [
+          "B.receivedOpen",
+          true
+        ],
+        [
+          "B.visibleOpen",
+          true
+        ],
+        [
+          "B.passable",
+          true
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "skill": "b99d561229f8b485b21506f09a0c9807ed2f0b2049560025acde3a665812dfd2",
+  "evidence": {
+    "evals/judgment-prompts.json": "5582eb1cc2798fe4d493524c3a6b80a94402a1d43d0d9d1606870f2626587e23",
+    "evals/judgment-answers.json": "29dac8149d354b5044ad3aca57e29767215d5582b7c07cb804b58607dc9346af",
+    "evals/REPORT-v5.11.0.md": "556ea14b6dd2afe7aecbbd46521389eb07a116bb0263c7faabfe05255b5feff4",
+    "examples/probes/bridge.json": "76638c83a6983e9ca88e1a52a65fab5ea4f73153b12d1e2b4ea1996b0e9ae8b4",
+    "examples/probes/bridge-stale.json": "63c29f240e30cf832107bd9a09444f2885b29298376ccb05e7bc7c4e7455bc53"
+  }
+}
