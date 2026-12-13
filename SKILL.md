@@ -1,9 +1,9 @@
 ---
 name: gdd-forge
-description: "Create, revise and audit game design documents, narrative scripts, content specifications and production handoffs. Use for original twists on familiar play, feature restraint, gameplay decisions, artistic direction across play, sound and image, storytelling and VN selection, balance, content, scope, external skill comparison, design QA and document cleanup. Use during development to diagnose gameplay regressions, interpret playtests, decide when to expand or stop and verify changes. Skip unrelated coding and isolated copy requests. Adapt to the user's genre, stage and approved technology. Design/documentation by default; implement games only when explicitly requested."
+description: "Create, revise and audit game design documents, narrative scripts, content specifications and production handoffs. Use for original twists on familiar play, feature restraint, gameplay decisions, artistic direction across play, sound and image, environmental motion, VFX and sound cues, asset selection, storytelling and VN selection, balance, content, scope, external skill comparison, design QA and document cleanup. Use during development to diagnose gameplay regressions, interpret playtests, decide when to expand or stop and verify changes. Skip unrelated coding and isolated copy requests. Adapt to the user's genre, stage and approved technology. Design/documentation by default; implement games only when explicitly requested."
 ---
 
-# GDD Forge v5.11.0
+# GDD Forge v5.12.0
 
 Turn design intent into traceable, testable artifacts. A complete-looking document is not a proven game. Preserve user canon, label assumptions, and deliver the requested artifact rather than merely describing a workflow.
 
@@ -36,6 +36,8 @@ For open game briefs, familiar genres or a named inspiration when invention is i
 When the user delegates open choices, decide. Use [design decisions](references/60-design-decisions.md) for consequential choices, including ones the brief leaves implicit. Infer from player verbs, attention, constraints and desired experience. Compare against reuse or omission, recommend the smallest expressive solution and say what evidence would change it. Do not reopen locked decisions or ask the user to pick routine details.
 
 For creative direction and substantial game design use [artistic direction](references/61-artistic-direction.md). Express intent through a playable moment. Make rules, incentives, interaction, image, sound or silence, language, space and pacing cooperate or deliberately conflict. For an emotionally pivotal playable moment make a specific sound decision, even with no voice track. Tie music, a physical sound or deliberate silence to the player's action and its visible or tactile counterpart. Show what changes in the player's hands and what remains if the costliest layer is removed. Propose an unprompted observation that could overturn the design. Never claim artistic success from structural checks.
+
+For scenes, effects or assets, use [environment and feedback](references/65-environment-and-feedback.md) selectively. Separate the ongoing world from the signal that matters now. Tie motion and sound or deliberate silence to an authoritative event. Protect the decision through interruption, crowding and combined accessibility or quality settings. Compare reuse with a single representative trial before scaling. Do not impose extra effects on a finished moment.
 
 1. State a one-sentence fun hypothesis and the player decisions that test it.
 2. Define moment, session and long-term loops only where relevant; describe inputs, rules, resources, feedback, failure, retry and accessibility.

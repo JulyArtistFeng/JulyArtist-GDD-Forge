@@ -2,9 +2,9 @@
 
 **从一句游戏创意，到玩家手里真正发生的那一刻。**
 
-GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设计助手。把点子变成可玩的规则、剧情台本、视听方案和可验收的开发任务，帮助 AI 编程助手追查玩法回归、保护旧存档、控制制作规模。引擎中立，按需使用。v5.11.0 新增创作取舍与操作轨迹对比。
+GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设计助手。把点子变成可玩的规则、剧情台本、视听方案和可验收的开发任务，帮助 AI 编程助手追查玩法回归、保护旧存档、控制制作规模。引擎中立，按需使用。v5.12.0 新增环境动效、音画反馈与关键提示检查。
 
-[开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [评测与局限](evals/REPORT-v5.11.0.md) · [English guide](#english-guide) · [MIT](LICENSE)
+[开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [评测与局限](evals/REPORT-v5.12.0.md) · [English guide](#english-guide) · [MIT](LICENSE)
 
 ## 可以拿它做什么
 
@@ -51,7 +51,24 @@ GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设计助手。
 3. 给出目标、不可改的内容、现在所处的阶段和想收到的成果。已定的引擎和平台继续沿用，没定就先保持开放。可只要一段对白、一个玩法或一次开发审查。
 4. 只读设计无需安装 Python 或其他 Skill。运行下方工具时使用 Python 3.12 或更新版本。外部推荐均可替换，采用前重新核对许可、维护情况、兼容性与切换成本。
 
-## v5.11.0 更新
+## v5.12.0 更新
+
+**风吹过树林时，树叶可以动。玩家正靠一片叶子的颤动找路时，整片林子一起动就会淹没线索。**
+
+[环境与视听反馈](references/65-environment-and-feedback.md) 把环境变化、玩家动作和判定结果放在一起考虑。水体、树叶、粒子、音效、扫描素材和图片转模型都是可选手段。需要哪个就用哪个。
+
+- 让树干稳住、叶团错峰，让水纹出现在真正接触水面的位置。环境变化可以提供信息，也可以只为好看。
+- 一次收信可以只响一声。连投时先听清下一次开盖，再决定保留多少余音。比较烘焙、实时与粒子方案时，分别看首次加载、连续播放和密集场面。
+- [小工具](scripts/cue_check.py) 检查静音、减少动态与低画质同时开启时，关键提示是否仍覆盖需要它的时段。输入是自己声明的时间表，结果不能代替实机观察。
+- [资料核对与对照评测](evals/REPORT-v5.12.0.md) 列出具体来源、适用条件和局限。没有新增外部依赖。
+
+```sh
+python scripts/cue_check.py examples/probes/ferry-cues.json
+```
+
+示例中，渡船对准码头时，两半标记合成一个完整的环。拿掉静态环，单独关闭声音、动态或反光都没有问题，三项同时关闭时，玩家从第 8 个模拟刻度起失去靠岸提示。用 `python evals/replay_feedback.py` 可重放这个反例。
+
+## v5.11.0 创作取舍与开发回归
 
 - [创作取舍](references/64-creative-judgment.md) 把玩法、编剧、视听和制作成本放进同一个具体选择。给出足以推翻建议的观察，也允许结论是保留现状。
 - [开发中的回归诊断](scripts/trace_check.py) 按顺序对照两个版本，找到首次记录到的差异。缺失步骤和顺序不同会单独报告。
@@ -73,7 +90,9 @@ python scripts/trace_check.py examples/probes/bridge.json examples/probes/bridge
 
 GDD-Forge helps AI assistants turn a game idea into playable rules, scenes, audiovisual direction and implementation tasks. Use it throughout development to review a change against the intended player experience, compare recorded behavior and test recovery after interruption. It respects approved technology and scope. Request code changes explicitly. Start with [the entry point](SKILL.md) and load only the references relevant to your task.
 
-Version 5.11 adds [creative judgment](references/64-creative-judgment.md) and ordered trace comparison. Keep a moment that works, repair a specific gap, or spend more where scale is essential. For a small, well-specified programming task, direct implementation may be enough. The [previous coding trial](evals/REPORT-v5.10.0.md) found 412 successful transition checks in each arm. It established no general speed advantage.
+Version 5.12 adds [environmental motion, audiovisual feedback and asset decisions](references/65-environment-and-feedback.md). Test overlapping accessibility and quality settings with a small [cue availability checker](scripts/cue_check.py). No engine or external library is required.
+
+Version 5.11 added [creative judgment](references/64-creative-judgment.md) and ordered trace comparison. Keep a moment that works, repair a specific gap, or spend more where scale is essential. For a small, well-specified programming task, direct implementation may be enough. The [previous coding trial](evals/REPORT-v5.10.0.md) found 412 successful transition checks in each arm. It established no general speed advantage.
 
 <details>
 <summary>Developer tools, verification and evidence</summary>
@@ -115,9 +134,10 @@ Without the development dependency, schema unit tests explicitly skip. CI instal
 
 ## Evaluation
 
-Read the [procedure](evals/README.md) and [v5.11 scope](evals/REPORT-v5.11.0.md). To verify retained evidence and run the original programming exercise use the following commands.
+Read the [procedure](evals/README.md) and [v5.12 scope](evals/REPORT-v5.12.0.md). To verify retained evidence and run the original programming exercise use the following commands.
 
 ```sh
+python evals/replay_feedback.py
 python evals/replay_judgment.py
 python evals/replay_direction.py
 python evals/replay_invention.py
@@ -129,12 +149,12 @@ Historical reviews use the sources that produced them. These commands never gene
 
 ## Layout
 
-For this release, a main-branch push whose commit message contains `[release v5.11.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
+For this release, a main-branch push whose commit message contains `[release v5.12.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
 
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | Compact entry and conditional routing |
-| `references/43–64` | Specialized design, narrative, research, workflow, applicability document hygiene, feature selection, artistic direction, invention play trials and creative judgment |
+| `references/43–65` | Specialized design, narrative, research, workflow, applicability document hygiene, feature selection, artistic direction, invention, play trials, creative judgment and environmental feedback |
 | `references/schemas`, `references/templates` | Data contracts and optional authoring starters |
 | `scripts`, `scripts/tests` | Auditors, eval runner, distribution checks and regressions |
 | `examples` | Legacy manifests and small playable models |

@@ -1,0 +1,9 @@
+{
+  "skill": "a93d9821592d9de85fa942525ad2e3809c2b60ab06a562abf00535565e4c5d8a",
+  "evidence": {
+    "evals/feedback-prompts.json": "9d52403ede228f80366ca3bb94e8205be3f37bef44fb951bcadf193919b5843b",
+    "evals/feedback-answers.json": "8439271e1ee3eac26fc6cc6b27dacb6ba5ca6260f774818cf60cb2e495ffb64a",
+    "evals/REPORT-v5.12.0.md": "bdb43e576d250316db89354001c95cbcf3428cdbec7b24f210df159032dba23d",
+    "examples/probes/ferry-cues.json": "c1824d5bd65e03569b4129d3f485c822f8580da9c648b7affc418d93dee88ae3"
+  }
+}

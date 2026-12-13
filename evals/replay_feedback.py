@@ -1,0 +1,43 @@
+"""Check feedback release evidence and reproduce a combined-mode failure."""
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT))
+
+from scripts.cue_check import audit
+from scripts.skill_eval import digest, read_json, require, skill_snapshot
+from replay_direction import fingerprint
+
+
+def previous_files():
+    files = skill_snapshot(ROOT)["files"].copy()
+    for name in ("references/65-environment-and-feedback.md", "scripts/cue_check.py",
+                 "scripts/tests/test_cue_check.py"):
+        del files[name]
+    files["SKILL.md"] = digest((HERE / "snapshots/judgment-release.md").read_bytes())
+    require(fingerprint(files)["sha256"] == read_json(HERE / "judgment-snapshot.json")["skill"],
+            "v5.11 source mismatch")
+    return files
+
+
+def main():
+    previous_files()
+    snapshot = read_json(HERE / "feedback-snapshot.json")
+    require(skill_snapshot(ROOT)["sha256"] == snapshot["skill"], "current source drift")
+    for path, sha in snapshot["evidence"].items():
+        require(digest((ROOT / path).read_bytes()) == sha, "artifact changed: " + path)
+    require(len(read_json(HERE / "feedback-prompts.json")) == 2, "wrong prompt count")
+    answers = read_json(HERE / "feedback-answers.json")
+    require(set(answers) == {"direct", "previous", "candidate"}, "missing arm")
+    doc = read_json(ROOT / "examples/probes/ferry-cues.json")
+    require(audit(doc)["result"] == "PASS", "missing cue in baseline")
+    del doc["facts"]["dock aligned"]["alternatives"]["closed ring"]
+    require(audit(doc)["gaps"] == [dict(profile="combined", fact="dock aligned",
+                                        first_missing=8)], "unexpected counterexample")
+    print("Verified retained evidence and combined-mode counterexample. No runtime claims.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.12.0 — 2026-12-14
+
+- Tie environmental motion, effects and sound to player decisions. Protect useful silence, timing, contact and readable alternatives.
+- Add an optional engine-neutral cue coverage check for combined settings, with a ferry example and bounded enumeration tests.
+- Compare a single representative asset before bulk work. Separate rights and measured costs by input and production route.
+- Record public reference findings and two short comparisons. Preserve historical evaluation snapshots.
+
 ## 5.11.0 — 2026-12-14
 
 - Compare keeping, reshaping and expanding a playable moment. Protect the most expressive investment and stop when the goal is met.

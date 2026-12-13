@@ -7,8 +7,9 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
-from scripts.skill_eval import digest, read_json, require, score, skill_snapshot
+from scripts.skill_eval import digest, read_json, require, score
 from replay_direction import fingerprint
+from replay_feedback import previous_files
 
 
 def replay(run, source):
@@ -26,8 +27,7 @@ def main():
     first = runs / "invention-initial"
     final = runs / "v5.10.0"
     replay(runs / "invention-baseline", read_json(runs / "v5.9.0/manifest.json")["skill"])
-    current = skill_snapshot(ROOT)
-    files = current["files"].copy()
+    files = previous_files()
     # Rebuild exactly the prior distribution without crediting old answers to new rules.
     for name in ("references/64-creative-judgment.md", "scripts/trace_check.py",
                  "scripts/tests/test_trace_check.py"):

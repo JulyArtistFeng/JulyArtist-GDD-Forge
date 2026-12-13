@@ -6,13 +6,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 
-from scripts.skill_eval import digest, read_json, require, skill_snapshot
+from scripts.skill_eval import digest, read_json, require
 from scripts.trace_check import compare
+from replay_feedback import previous_files
 
 
 def main():
     snapshot = read_json(HERE / "judgment-snapshot.json")
-    require(skill_snapshot(ROOT)["sha256"] == snapshot["skill"], "skill source changed")
+    previous_files()
     for path, sha in snapshot["evidence"].items():
         require(digest((ROOT / path).read_bytes()) == sha, "artifact changed: " + path)
     require(len(read_json(HERE / "judgment-prompts.json")) == 3, "unexpected prompt count")

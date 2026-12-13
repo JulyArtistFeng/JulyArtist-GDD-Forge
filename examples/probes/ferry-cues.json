@@ -1,0 +1,93 @@
+{
+  "clock": "simulation ticks",
+  "capabilities": [
+    "sound",
+    "motion",
+    "reflection"
+  ],
+  "profiles": {
+    "baseline": [],
+    "muted": [
+      "sound"
+    ],
+    "still": [
+      "motion"
+    ],
+    "low": [
+      "reflection"
+    ],
+    "combined": [
+      "sound",
+      "motion",
+      "reflection"
+    ]
+  },
+  "facts": {
+    "approach available": {
+      "window": [
+        0,
+        8
+      ],
+      "alternatives": {
+        "fixed piling mark": {
+          "active": [
+            0,
+            8
+          ],
+          "requires": []
+        },
+        "rocking pennant": {
+          "active": [
+            0,
+            8
+          ],
+          "requires": [
+            "motion"
+          ]
+        }
+      }
+    },
+    "dock aligned": {
+      "window": [
+        8,
+        12
+      ],
+      "alternatives": {
+        "closed ring": {
+          "active": [
+            8,
+            12
+          ],
+          "requires": []
+        },
+        "rope creak": {
+          "active": [
+            8,
+            9
+          ],
+          "requires": [
+            "sound"
+          ]
+        },
+        "reflected ring": {
+          "active": [
+            8,
+            12
+          ],
+          "requires": [
+            "reflection"
+          ]
+        },
+        "moving latch": {
+          "active": [
+            8,
+            12
+          ],
+          "requires": [
+            "motion"
+          ]
+        }
+      }
+    }
+  }
+}
