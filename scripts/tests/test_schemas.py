@@ -28,6 +28,20 @@ class SchemaTests(unittest.TestCase):
             with self.subTest(path=path):
                 Draft202012Validator.check_schema(json.loads(path.read_text(encoding="utf-8")))
 
+    def test_narrative_options_retain_legacy_defaults(self):
+        from scripts.tests.test_narrative_audit import valid_manifest as story
+        validator = self.validator("narrative-qa")
+        data = story()
+        del data["story_bible"]["antagonist_plan"]
+        del data["chapters"][0]["choice"]
+        self.assertFalse(validator.is_valid(data))
+        data["narrative_policy"] = {"antagonist": False}
+        self.assertFalse(validator.is_valid(data))
+        data["narrative_policy"]["choices"] = False
+        validator.validate(data)
+        data["narrative_policy"]["choices"] = 0
+        self.assertFalse(validator.is_valid(data))
+
     def test_all_six_examples_validate(self):
         pairs = [("adaptive-music", "audio/adaptive-music"), ("content-coverage", "coverage/coverage"),
                  ("narrative-qa", "narrative/narrative-qa"),

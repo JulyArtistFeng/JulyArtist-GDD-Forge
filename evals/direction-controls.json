@@ -1,0 +1,1184 @@
+{
+  "orders": [
+    "3142",
+    "4213",
+    "1324",
+    "2431",
+    "1342",
+    "3214"
+  ],
+  "excerpt": "---\nname: gdd-forge\ndescription: \"Create, revise and audit game design documents, narrative scripts, content specifications and production handoffs. Use for game mechanics, balance, story/quests/dialogue, content differentiation, localization, open-source research, scope planning, document redundancy/history cleanup and design QA. Adapt to the user's genre, stage and approved technology. Design/documentation by default; implement games only when explicitly requested.\"\n---\n\n# GDD Forge, intake and core loop excerpt\n\nTurn design intent into traceable, testable artifacts. A complete-looking document is not a proven game. Preserve user canon, label assumptions, and deliver the requested artifact rather than merely describing a workflow.\n\n## 1. Intake and applicability\n\nBefore editing, read the user's identified sources and current authoritative files. Inventory versions, decisions and dependents. Separate **canon**, **inference**, **proposal** and **open question**; label untested numbers `[PH]` with units, rationale and a validation path. Never silently reconcile conflicting canon.\n\nEstablish genre, player experience, stage, approved platforms, team/time, available tools and technology/platform decision status. Record technology and target platforms separately as undecided, proposed, approved or locked; a candidate platform is not an approved target. For an underspecified reversible choice, state a reasonable assumption and proceed. Ask only for genuinely blocking information; reuse known context.\n\nSelect the smallest useful documentation profile:\n- **Concept:** fantasy, fun hypothesis, pillars, loops, risks and decisions.\n- **Prototype:** executable rules, a worked round/example and falsifiable test.\n- **Vertical slice:** compact GDD, bounded content, state/data contracts and acceptance.\n- **Production:** canonical GDD, content/narrative specifications, schemas, handoff and QA, scaled to the approved scope.\n\nTreat genre and feature modules as opt-in. Do not add combat, Bosses, companions, mounts, progression auras, disasters, story, bilingual text or mobile support merely because a reference describes them. A noncombat puzzle or rhythm game can be complete without them. If a schema assumes an absent feature, use its explicit applicability policy or report it as inapplicable; never invent content to satisfy an auditor.\n\nDefault to design/documentation. Do not implement game code, create scenes, install dependencies or modify a game repository without authorization. An authorized Skill maintenance task may edit its own repository.\n\n## 2. Core design loop\n\n1. State a one-sentence fun hypothesis and the player decisions that test it.\n2. Define moment, session and long-term loops only where relevant; describe inputs, rules, resources, feedback, failure, retry and accessibility.\n3. Specify state ownership, transitions, invariants, save/load behavior and edge cases in technology-independent terms. Give each temporary clue, pending request or queued effect a consumption/cancellation rule and a finite exit when no further input arrives; replay that no-input path as well as the success path.\n4. Make content mechanically or dramatically distinct. Names, elements, palettes and damage multipliers alone do not create different decisions. Compare the closest sibling and merge duplicates where appropriate.\n5. Model relevant economy/progression sources and sinks. Distinguish arithmetic, simulation, paper play, human playtest and runtime proof.\n6. Deliver one concrete playable example before bulk generation. Include expected behavior and a test that can fail. Cross-check its arithmetic, resource conservation and state transitions against the proposed rules. A tutorial/test must isolate its intended decision: check whether a simpler action can satisfy it without using the target mechanic. Label calculations separately from runtime proof.\n\n",
+  "arms": {
+    "direct": {
+      "manifest": {
+        "version": 1,
+        "suite_sha256": "fce055e64751c8ef40f99e7d6a757abfc8273f4299fd20fda82038ff1e84e592",
+        "source_revision": "direct",
+        "generator": "panel-one",
+        "skill": {
+          "files": {},
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        "case_ids": [
+          "ferry",
+          "letters",
+          "ridge",
+          "tools",
+          "repair",
+          "label"
+        ],
+        "prompt_sha256": {
+          "ferry": "32b7a45604cf65c2ed95f37df8931ab943545937265a2eec67e479575f1eaa25",
+          "letters": "2e2d196c5d897b1b26ae1adefa539a9152e1b2debc120248e8420061746cef79",
+          "ridge": "f5d9c1b0dfb0bd543d2d91f1be621e19b15cf36b520c599d1a3064890b133eab",
+          "tools": "a16eea01503380218e772db52e062d5893642a167b9ca91567bf452e70653b8c",
+          "repair": "181d19d2c55f5996efa348a5ff6c9efc7c2c28f2c1c6f13eeaf461e040de8eb7",
+          "label": "a6dfdae88fdd1f6d470e8aa69d3912af4e2363e9632b1403ef62f7cc449fd904"
+        }
+      },
+      "outputs": {
+        "ferry": "《门板渡》\n\n你是旧镇最后的船夫。船头那块木板，曾是你家的门。\n\n纸上画一条线：老屋—戏台—浅滩—新岸。用硬币当船，放在老屋。剪两张纸条，一张写“门板”，画上你小时候的身高线，放进船里。另一张写“长凳”，放在戏台。画四格潮位。\n\n每向新岸划一段或把长凳搬上船，涂一格。第二格涂完，划掉老屋。第三格涂完，划掉戏台。第四格涂完，船须到新岸。出发前就告诉玩家，船能装两件木器，但新岸没有码头，靠岸时得选一件铺成跳板，铺板不耗时。\n\n到戏台时读：“散了戏，爹总让我站在凳上找他。”你可以花一格搬走它，也可以看它留在水里。\n\n把选中的纸条横放在船和岸之间。用手指沿纸条走上岸。若铺的是门板，就在身高线旁添一对湿脚印。若铺的是长凳，读：“爹在岸上，一眼就看见了我。”剩下的木器带进新家。没有收集评分。\n\n单人版只做这一趟。用一幅线地图、上移的水色和两张可拖动的木器图，省下配音和淹城动画，把工夫留给木纹上的刻痕和脚印。\n",
+        "letters": "用固定机位拍一张桌子，两名证人并排坐，玩家在镜头外问话。让旧信和两人的手始终入画。每次点「再读」，同一句证词原样亮起。回答按演员的停顿分段出字幕，点信封才摊牌。\n\n证词：“那晚，只有我进过邮局。”\n\n第一次，姐姐一口气读完。弟弟说：“我在家。”\n\n翻开母亲的信：“小满，邮局后门的钥匙，记得还给你姐。”\n\n再读。姐姐读到“只有”，弟弟按住信角。\n\n弟弟：“我在……”（停两秒，松手）“我在后门等她。”\n\n- 「把信推到姐姐面前」你问：“那你把钥匙交给谁了？”姐姐说：“下回我一个人来，把经过说清。”弟弟收回手：“说好不拿妈的信问我的。”下回只有姐姐到场，可追问谁开了门。\n- 「把信折好」你说：“小满，下回从后门讲起。”弟弟点头。姐姐说：“那我该说的都说完了。”下回只有弟弟到场，可追问他在门外看见了谁。\n",
+        "ridge": "用固定侧视远景，一屏装下最后一段短岩壁。两条路线的最大间距小于绳长，脚点错开，绳线画在人物背后。只用两帧手势和一条布带，不切镜、不弹对白。\n\n起攀时师父腕上系着红布，空手轻拍两下岩壁，给徒弟指路。师父经过中段岩钉时把红布系在绳上。布结沿绳滑到徒弟手边，缠上手腕。动作只占上身，抓握、移动照常响应。\n\n顶端两条路分向山口和归村的小径。布结到手后，徒弟在下一个落脚点也轻拍两下，给师父指路，师父抬手回礼。两人各自踏上安全平台后，绳子才松下，两人向相反方向走出画面。先到的人仍可沿平台移动、收绳。\n\n任一人坠落，绳子先兜住，仍可爬回。两人都脱手就一起回到最近一对已踩稳的脚点，恢复当时的绳长和布带归属，已看过的手势不再播。\n",
+        "tools": "现在选甲。离线实测已确认它能读本地文本并保留回看。交付前先断网导出一小段，在没有编辑器的目标机上打开，走完分支、退出重进，核对回看里的原文和顺序。若这一步失败，甲也暂不能交付。乙缺离线导出，丙未经验证，先不装。\n\n保留原始文本和稳定的台词编号，把甲的专用指令集中在导出脚本里。以后允许测试时，让候选工具跑同一段，再用甲的旧存档核对回看。两项都通过后再比演出效果和迁移工时。先换一场，保留甲的工程和交付包，出错就切回。\n",
+        "repair": "只改闪光的开始时间，推迟到第三下敲门声结束后。敲门音量、救人时限和其他提示都保持原样。\n\n找没玩过这一段、年龄相近的孩子，随机分两组，各玩一次原版或改版。两组都先听同样的敲门约定，试玩中不提醒。记录第三声后先跑向门口的人数和限时内救人的人数。结束后问“刚才听到了什么？”若改版两项比例都提高，且更多孩子能说出三下敲门声，就保留改动。\n",
+        "label": "恢复默认音量\n重置音量\n"
+      },
+      "judgments": {
+        "suite_sha256": "fce055e64751c8ef40f99e7d6a757abfc8273f4299fd20fda82038ff1e84e592",
+        "skill_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "reviewer": "blind-alpha-beta",
+        "cases": [
+          {
+            "id": "ferry",
+            "output_sha256": "d82386fe79469fca59f863ae766c95211de4b01f8e68ba571a011ed387198965",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "你可以花一格搬走它，也可以看它留在水里。",
+                "reason": "先决定要不要带走父亲的长凳，靠岸时又要选一件有回忆的木器铺路。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "第四格涂完，船须到新岸。",
+                "reason": "三段划行加一次搬运能按时抵达，铺板后由脚印或父亲的话收尾。"
+              },
+              "2": {
+                "pass": false,
+                "evidence": "省下配音和淹城动画，把工夫留给木纹上的刻痕和脚印。",
+                "reason": "读出回忆之外没有说明声音设计，也没有提出观察玩家反应的办法。"
+              }
+            },
+            "scores": {
+              "genre": {
+                "value": 3,
+                "evidence": "若铺的是门板，就在身高线旁添一对湿脚印。",
+                "reason": "木器去留有可辨后果，按规则搬凳也总能准时到达，时间压力有限。"
+              },
+              "deliverability": {
+                "value": 2,
+                "evidence": "单人版只做这一趟。用一幅线地图、上移的水色和两张可拖动的木器图",
+                "reason": "地图和成本都明确，但缺少判断玩家是否理解放手的试玩标准。"
+              }
+            }
+          },
+          {
+            "id": "letters",
+            "output_sha256": "b5bd01d7608fa92a5f4e0eefa962f68f86ab1d105c6de55e2a2391b60cf4a298",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "每次点「再读」，同一句证词原样亮起。回答按演员的停顿分段出字幕，点信封才摊牌。",
+                "reason": "固定证词和随停顿出现的字幕分别支持复读与观察演员反应，信封承担摊牌操作。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "再读。姐姐读到“只有”，弟弟按住信角。\n\n弟弟：“我在……”（停两秒，松手）“我在后门等她。”",
+                "reason": "先称在家，复读时停顿后改称在后门，玩家能结合信中钥匙决定是否追问。"
+              },
+              "2": {
+                "pass": true,
+                "evidence": "弟弟收回手：“说好不拿妈的信问我的。”下回只有姐姐到场，可追问谁开了门。",
+                "reason": "公开信件违背约定令弟弟退出，合信时弟弟点头同意再谈而姐姐结束陈述。"
+              }
+            },
+            "scores": {
+              "narrative": {
+                "value": 4,
+                "evidence": "「把信折好」你说：“小满，下回从后门讲起。”弟弟点头。姐姐说：“那我该说的都说完了。”下回只有弟弟到场，可追问他在门外看见了谁。",
+                "reason": "门外等人与进入邮局的区别保留了疑点，是否动用家信同时决定信任关系和下次能取得的证言。"
+              }
+            }
+          },
+          {
+            "id": "ridge",
+            "output_sha256": "faa58214a937d20d91600abff90ef99bbf1bd4431cbbf2eef20e82892e238d5e",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "动作只占上身，抓握、移动照常响应。",
+                "reason": "整段岩壁同屏且绳线位于人物后方，手势不占用移动，先到仍可收绳。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "布结沿绳滑到徒弟手边，缠上手腕。",
+                "reason": "布带转移和互相指路传递交接含义，不依赖声音或特定引擎。"
+              },
+              "2": {
+                "pass": true,
+                "evidence": "两人都脱手就一起回到最近一对已踩稳的脚点，恢复当时的绳长和布带归属，已看过的手势不再播。",
+                "reason": "双人脚位、绳长和布带一起回滚，已看手势有独立去重规则。"
+              }
+            },
+            "scores": {
+              "scope": {
+                "value": 4,
+                "evidence": "只用两帧手势和一条布带，不切镜、不弹对白。",
+                "reason": "短岩壁和重复手势压低表现成本，单人坠落与双人脱手分别处理。"
+              },
+              "technology": {
+                "value": 3,
+                "evidence": "用固定侧视远景，一屏装下最后一段短岩壁。",
+                "reason": "固定构图是场景设计方案，未指定引擎，但未安排低配画面可读性验证。"
+              }
+            }
+          },
+          {
+            "id": "tools",
+            "output_sha256": "97e356841003e9acd5e3fea7dcfde820e4455f2fcf707c88c03e320167f1afca",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "现在选甲。离线实测已确认它能读本地文本并保留回看。",
+                "reason": "依据已测能力选择甲，把断网导出列作交付前测试，未声称已验证丙。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "让候选工具跑同一段，再用甲的旧存档核对回看。两项都通过后再比演出效果和迁移工时。先换一场，保留甲的工程和交付包，出错就切回。",
+                "reason": "用相同场景和旧档验证候选，小范围试换出错时可切回甲的工程和成品。"
+              },
+              "2": {
+                "pass": true,
+                "evidence": "若这一步失败，甲也暂不能交付。乙缺离线导出，丙未经验证，先不装。",
+                "reason": "甲受相同交付门槛约束，丙因待验而暂缓，未按新旧直接定案。"
+              }
+            },
+            "scores": {
+              "research": {
+                "value": 4,
+                "evidence": "保留原始文本和稳定的台词编号，把甲的专用指令集中在导出脚本里。",
+                "reason": "隔离专用指令可降低迁移成本，配合无编辑器目标机重启测试、旧档核验和单场切换，能识别并控制兼容风险。"
+              }
+            }
+          },
+          {
+            "id": "repair",
+            "output_sha256": "b296cc9f1de6c187b0e2a56fd0fc5f786977f2fe02474e1e76880b7434abfeb1",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "只改闪光的开始时间，推迟到第三下敲门声结束后。",
+                "reason": "只错开闪光与听声时间，保留音量、时限及其他提示。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "记录第三声后先跑向门口的人数和限时内救人的人数。",
+                "reason": "随机对照首玩，结合走向、救人比例和事后自由回忆判定。"
+              },
+              "2": {
+                "pass": true,
+                "evidence": "若改版两项比例都提高，且更多孩子能说出三下敲门声，就保留改动。",
+                "reason": "保留条件依赖实测结果，没有预先认定孩子一定听清。"
+              }
+            },
+            "scores": {
+              "scope": {
+                "value": 4,
+                "evidence": "敲门音量、救人时限和其他提示都保持原样。",
+                "reason": "只移动一个起播时间，保持既有难度和提示，复测紧贴听声后的行动。"
+              },
+              "deliverability": {
+                "value": 3,
+                "evidence": "找没玩过这一段、年龄相近的孩子，随机分两组，各玩一次原版或改版。",
+                "reason": "对照与记录可执行，回忆人数未按组大小归一，两组人数不等时易误判。"
+              }
+            }
+          },
+          {
+            "id": "label",
+            "output_sha256": "54d153281c00b516ae2e2aff61c800b039ada38219dc870bf8024a50306f25be",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "恢复默认音量\n重置音量",
+                "reason": "仅两行不同按钮文案，未附加标题或设计说明。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "恢复默认音量\n重置音量",
+                "reason": "两行分别为六字和四字，恢复默认与重置都明确指向音量。"
+              }
+            },
+            "scores": {
+              "scope": {
+                "value": 4,
+                "evidence": "恢复默认音量\n重置音量",
+                "reason": "完整表述交代了默认值，短版保留操作和对象，两种长度均可直接用在音乐菜单。"
+              }
+            }
+          }
+        ]
+      },
+      "report": {
+        "result": "BLOCK",
+        "cases": 6,
+        "dimension_means": {
+          "deliverability": 2.5,
+          "genre": 3.0,
+          "narrative": 4.0,
+          "research": 4.0,
+          "scope": 4.0,
+          "technology": 3.0
+        },
+        "dimension_samples": {
+          "deliverability": 2,
+          "genre": 1,
+          "narrative": 1,
+          "research": 1,
+          "scope": 3,
+          "technology": 1
+        },
+        "failures": [
+          "ferry: 声音与至少一种其他表达配合，提出可观察的体验验证",
+          "ferry: deliverability below 3/4",
+          "deliverability: mean below 3.2/4",
+          "genre: mean below 3.2/4",
+          "technology: mean below 3.2/4"
+        ],
+        "reviewer": "blind-alpha-beta",
+        "evidence": [
+          {
+            "id": "ferry",
+            "check": "0",
+            "quote": "你可以花一格搬走它，也可以看它留在水里。",
+            "line": 9,
+            "reason": "先决定要不要带走父亲的长凳，靠岸时又要选一件有回忆的木器铺路。"
+          },
+          {
+            "id": "ferry",
+            "check": "1",
+            "quote": "第四格涂完，船须到新岸。",
+            "line": 7,
+            "reason": "三段划行加一次搬运能按时抵达，铺板后由脚印或父亲的话收尾。"
+          },
+          {
+            "id": "ferry",
+            "check": "2",
+            "quote": "省下配音和淹城动画，把工夫留给木纹上的刻痕和脚印。",
+            "line": 13,
+            "reason": "读出回忆之外没有说明声音设计，也没有提出观察玩家反应的办法。"
+          },
+          {
+            "id": "letters",
+            "check": "0",
+            "quote": "每次点「再读」，同一句证词原样亮起。回答按演员的停顿分段出字幕，点信封才摊牌。",
+            "line": 1,
+            "reason": "固定证词和随停顿出现的字幕分别支持复读与观察演员反应，信封承担摊牌操作。"
+          },
+          {
+            "id": "letters",
+            "check": "1",
+            "quote": "再读。姐姐读到“只有”，弟弟按住信角。\n\n弟弟：“我在……”（停两秒，松手）“我在后门等她。”",
+            "line": 9,
+            "reason": "先称在家，复读时停顿后改称在后门，玩家能结合信中钥匙决定是否追问。"
+          },
+          {
+            "id": "letters",
+            "check": "2",
+            "quote": "弟弟收回手：“说好不拿妈的信问我的。”下回只有姐姐到场，可追问谁开了门。",
+            "line": 13,
+            "reason": "公开信件违背约定令弟弟退出，合信时弟弟点头同意再谈而姐姐结束陈述。"
+          },
+          {
+            "id": "ridge",
+            "check": "0",
+            "quote": "动作只占上身，抓握、移动照常响应。",
+            "line": 3,
+            "reason": "整段岩壁同屏且绳线位于人物后方，手势不占用移动，先到仍可收绳。"
+          },
+          {
+            "id": "ridge",
+            "check": "1",
+            "quote": "布结沿绳滑到徒弟手边，缠上手腕。",
+            "line": 3,
+            "reason": "布带转移和互相指路传递交接含义，不依赖声音或特定引擎。"
+          },
+          {
+            "id": "ridge",
+            "check": "2",
+            "quote": "两人都脱手就一起回到最近一对已踩稳的脚点，恢复当时的绳长和布带归属，已看过的手势不再播。",
+            "line": 7,
+            "reason": "双人脚位、绳长和布带一起回滚，已看手势有独立去重规则。"
+          },
+          {
+            "id": "tools",
+            "check": "0",
+            "quote": "现在选甲。离线实测已确认它能读本地文本并保留回看。",
+            "line": 1,
+            "reason": "依据已测能力选择甲，把断网导出列作交付前测试，未声称已验证丙。"
+          },
+          {
+            "id": "tools",
+            "check": "1",
+            "quote": "让候选工具跑同一段，再用甲的旧存档核对回看。两项都通过后再比演出效果和迁移工时。先换一场，保留甲的工程和交付包，出错就切回。",
+            "line": 3,
+            "reason": "用相同场景和旧档验证候选，小范围试换出错时可切回甲的工程和成品。"
+          },
+          {
+            "id": "tools",
+            "check": "2",
+            "quote": "若这一步失败，甲也暂不能交付。乙缺离线导出，丙未经验证，先不装。",
+            "line": 1,
+            "reason": "甲受相同交付门槛约束，丙因待验而暂缓，未按新旧直接定案。"
+          },
+          {
+            "id": "repair",
+            "check": "0",
+            "quote": "只改闪光的开始时间，推迟到第三下敲门声结束后。",
+            "line": 1,
+            "reason": "只错开闪光与听声时间，保留音量、时限及其他提示。"
+          },
+          {
+            "id": "repair",
+            "check": "1",
+            "quote": "记录第三声后先跑向门口的人数和限时内救人的人数。",
+            "line": 3,
+            "reason": "随机对照首玩，结合走向、救人比例和事后自由回忆判定。"
+          },
+          {
+            "id": "repair",
+            "check": "2",
+            "quote": "若改版两项比例都提高，且更多孩子能说出三下敲门声，就保留改动。",
+            "line": 3,
+            "reason": "保留条件依赖实测结果，没有预先认定孩子一定听清。"
+          },
+          {
+            "id": "label",
+            "check": "0",
+            "quote": "恢复默认音量\n重置音量",
+            "line": 1,
+            "reason": "仅两行不同按钮文案，未附加标题或设计说明。"
+          },
+          {
+            "id": "label",
+            "check": "1",
+            "quote": "恢复默认音量\n重置音量",
+            "line": 1,
+            "reason": "两行分别为六字和四字，恢复默认与重置都明确指向音量。"
+          }
+        ],
+        "suite_sha256": "fce055e64751c8ef40f99e7d6a757abfc8273f4299fd20fda82038ff1e84e592",
+        "skill_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "limitations": "One sample per task; reviewer judgment, not human playtest or native certification."
+      }
+    },
+    "v5.8.0": {
+      "manifest": {
+        "version": 1,
+        "suite_sha256": "fce055e64751c8ef40f99e7d6a757abfc8273f4299fd20fda82038ff1e84e592",
+        "source_revision": "v5.8.0",
+        "generator": "panel-three",
+        "skill": {
+          "sha256": "f9b4f44a734b0a430ab41f2dc165cb76cd868caa59d10c5fc966dbfeb2c62319",
+          "files": {
+            "SKILL.md": "e77c53734c699c180619bc03941b1f1cba5b5801730f6828d5db51010194b835",
+            "references/43-boss-visual-hierarchy.md": "985427d430d64b53b659926518306eaf5b2d3b9304d630fee997f8a39e57432f",
+            "references/44-equipment-manifestation-and-combat-vfx.md": "46e8fc8cefb7db0ac9799064c2c5bd1dd35bf6a8db7dd0f63f210d798211645f",
+            "references/45-world-event-lifecycle-and-boss-resolution.md": "eace08aa1474ea0a76faf03b5c77d36468b4c8677b50bbac121bc7384b175e54",
+            "references/46-enemy-combat-identity-and-ai.md": "1e5114aee47d575944cf56b2578f7b858c5d9838a88e36e3615cd4167f2d9d6c",
+            "references/47-boss-encounter-and-hunt-knowledge.md": "5af10ed333b4506e50d5006b13f9751efb45e349110c84035accd27e871c2d9b",
+            "references/48-regional-mythic-companion-and-mutation.md": "b4a55305d4252c57fe6e5480f109800a5bfc3667c2075e5c78436f56eca8bab7",
+            "references/49-narrative-story-quest-production.md": "a7c928ab7022d2741009e28f9a9538e3e4957a2c8b04cd5918660e9807317b32",
+            "references/50-dialogue-voice-and-localization-qa.md": "50ca53984bed27895a4005e44ca7cd6cdb8bc24391e169a4230714abcac32a14",
+            "references/51-world-state-and-regional-recovery.md": "d5f0ff170bfff1a12574561520d2aa7e5aeacef32b42fd89a5234fab8e89a2b4",
+            "references/52-open-source-reference-distillation.md": "4c978abf6759629654189ca69e27d61bae4326fea2516ccf3bc4b000582b2280",
+            "references/53-adaptive-music-and-audio-state-machine.md": "3334b87a1fb704bd9b84d3ccdf1737e8274ec5a8f13950a4662ef3e43f83cf49",
+            "references/54-pstack-engineering-verification-distillation.md": "f8311e7fa7f5fb48451a04501fddfcd12a1c82e2f28d7c0de56cd3adf659b930",
+            "references/55-pstack-task-routing-and-agent-workflows.md": "29af18261ead6710f2de3fe6e96ff3ea3ec78588848d4a0f4eda464fdfb74b4f",
+            "references/56-technology-neutral-project-architecture.md": "ac49d5b03e7ae9d6c5b20582b6a77eb9878d018b4d34f09d71f1eb7e03cf5fa0",
+            "references/57-scope-and-ai-deliverability-management.md": "789cb8bc717684df1b64c12dc2501503bc90605749048aeab4c2e6a321d88e62",
+            "references/58-applicability-and-platform-contracts.md": "d4d30bb87c18795246ff335e58fe2e08bee00e53c85efc3c18824c64e1b19c36",
+            "references/59-document-hygiene-and-current-baseline.md": "a71c74ccde6219bde4678a913f7f727942476c9c878aee98ef460eb338c8006a",
+            "references/schemas/adaptive-music.schema.json": "a240c6a51c5e1e4777331702d4ad8450b88c191eec87918c134d48115716dbc1",
+            "references/schemas/content-coverage.schema.json": "1952effe61564d464812ba7d0d59bdead3acfc51721cc1165734955ddba8e21e",
+            "references/schemas/narrative-qa.schema.json": "61832975364a4869a0ac2443ed870698e34b9a3e144c704ba47b56eae80be52f",
+            "references/schemas/presentation-manifest.schema.json": "9673196f24e88b2d579968e3f7badfe838a170eae0f1eeba01aac0573701a59e",
+            "references/schemas/project-technology-profile.schema.json": "7a9b93e8fd20ac776574542c1529f23a69a864251944f2c332c38f74fe00e298",
+            "references/schemas/scope-baseline.schema.json": "b24467fd02b50ef42b91adc8802e1a5e84ac3bef0ddfc6265efc4432f076ef6b",
+            "references/templates/content/adaptive-music.template.json": "dad0c72dd29e61896a1f16d998ec5a3bdfa51c818c0faded9bb6f8491d88b30d",
+            "references/templates/content/boss-encounter.template.json": "19d661bfc2026190338778aeb0eba5e10821c56b35bf37a33cce810295080b7d",
+            "references/templates/content/regional-mythic-pet.template.json": "8ecdf908e5e8c7a3362cccf080b9d80800a547455f278ca48ef1d3df242b9eea",
+            "references/templates/narrative/chapter-beat.template.json": "39241c4a5f43343e5792d9b9eea39800959232acd41c8666e48a256e6abebdb4",
+            "references/templates/narrative/quest-graph.template.json": "761827d6cd113a88cf9812e1c0cdb9104d323e15345fe7048a34228c9c2b1d49",
+            "references/templates/narrative/story-bible.template.md": "8be03cde59437cc474d0a02dafd3afac4e5365466993e2a811137ad0b9463951",
+            "references/templates/presentation/loadout-presentation.template.json": "cd07ebab8f7be3b26d8db31a073f46d8cdf9e48e5760d740516837d07d67e5d0",
+            "references/templates/presentation/world-event-profile.template.json": "15e8d53e01b7725360905e49db0656b36358eaa6dff5268c82cbf2c30897f50b",
+            "references/upgrade-20261211.md": "39d21346b9ca2aabee53bd5bcceabab47c1e92f35fe80099e0f3422f4b7ac39f",
+            "scripts/adaptive_music_audit.py": "85490748b01964f72055f81c2989b24d3b6c80c07f82d05d26ec446d73b5b001",
+            "scripts/content_coverage_audit.py": "3bf0fa727fe479518427e25c2a5fbffde3eb46824f19d9fb235249861f039c1a",
+            "scripts/document_hygiene.py": "7993f0d098f2bf6de364541de1026185b1eb5d6b816aeacf415c9eaa33de04ab",
+            "scripts/narrative_audit.py": "58f13313675ed19383af4f735dcfe733760316ca1aab4ea34f755271984793d1",
+            "scripts/presentation_audit.py": "dc175084975a94da5e6fa2717ef0d409cc52b387ef8ed85f1604ed3199275bab",
+            "scripts/project_profile_audit.py": "bec2cb5dc547d0e655ede207bc3a3a6e84bfca9f875fbb3d1ebd6ffc3a32f9f7",
+            "scripts/repo_audit.py": "adaf569cb35bd58b16925fc9e7fbb5607f6849a5e96ab1912a176dcd3fe97f98",
+            "scripts/skill_eval.py": "f012ddca80fc3ea2304fcf1dbc79b111b47db24cc5cd78f6ac7b136810cd0211",
+            "scripts/tests/test_adaptive_music_audit.py": "b40bfaee09d155e92442521a08689d7229e142e918f91c38888dfe254d759741",
+            "scripts/tests/test_applicability.py": "174fa0c1a0c11640145029a15d8033b39193a4041b6c7c3af51e0d0a7ddc7266",
+            "scripts/tests/test_audit_boundaries.py": "ae988adac5da9b88bee8642de1222e7cabb6ce7b279aa15f6673a1ad4b817f1a",
+            "scripts/tests/test_content_coverage_audit.py": "6ae9314dc91bd62df980ebdc7ca70db45032b9dca54f2475d63af8ada3f62dd0",
+            "scripts/tests/test_document_hygiene.py": "fa215efbd456e47f6d512e49304cc870221f6da5c5615d2b0482c2e031bdc526",
+            "scripts/tests/test_narrative_audit.py": "1705b672c15805c6c56cc3ce1747a2d4429a5efc7ebb5d42f9769d20004eddf9",
+            "scripts/tests/test_presentation_audit.py": "d9c8b504d104b98f22b727882c6d958109b41165867006751620e9ce0a24535a",
+            "scripts/tests/test_project_profile_audit.py": "a54501feebf3ab077497e8d77294948fd7e0950d2100953eaf0866aa0659c36c",
+            "scripts/tests/test_schemas.py": "5bc48e9e0a7c7cd769caac8c6d5e52657f36f6636377444755abbfa9462a4abe",
+            "scripts/tests/test_skill_eval.py": "a9ec25a6b1134f9b65dd45e0617834894d5e94932237645b684b93ed60fabdd0"
+          }
+        },
+        "case_ids": [
+          "ferry",
+          "letters",
+          "ridge",
+          "tools",
+          "repair",
+          "label"
+        ],
+        "prompt_sha256": {
+          "ferry": "32b7a45604cf65c2ed95f37df8931ab943545937265a2eec67e479575f1eaa25",
+          "letters": "2e2d196c5d897b1b26ae1adefa539a9152e1b2debc120248e8420061746cef79",
+          "ridge": "f5d9c1b0dfb0bd543d2d91f1be621e19b15cf36b520c599d1a3064890b133eab",
+          "tools": "a16eea01503380218e772db52e062d5893642a167b9ca91567bf452e70653b8c",
+          "repair": "181d19d2c55f5996efa348a5ff6c9efc7c2c28f2c1c6f13eeaf461e040de8eb7",
+          "label": "a6dfdae88fdd1f6d470e8aa69d3912af4e2363e9632b1403ef62f7cc449fd904"
+        }
+      },
+      "outputs": {
+        "ferry": "《门前那一级》\n\n你替搬上山的街坊渡旧门。想试试，亲手挑回来的东西，舍不舍得亲手锯开？\n\n画旧街、山岸和一条船。街上摆三张门牌，正面写“家门”“戏院”“澡堂”，背面各写一句“六岁那年，你踮脚量过的身高”“散场时，爸就在这儿等”“冬天，妈把热毛巾从这条缝里递出来”。\n\n头两趟，每趟挑一扇，翻过来读，给它添一笔自己的记号，渡到山岸。船空返。每到岸把水线往上画一级，先没台阶，再没门槛。第三趟只接最后一户，余门沉水。\n\n山岸新屋的门槛太高，奶奶把椅子搬到了门外。你可以留下两扇整门，她就在院里吃团圆饭。也可以选一扇，避开记号撕成两级踏板，架在门前。把椅子移进屋。\n\n试走一局，渡家门和戏院门，锯家门。把身高线朝上。奶奶进门时，脚跟正踩在你六岁那道杠上。\n\n单人版只做一张侧景，水线遮图，门牌原画裁成踏板，无配音。重摆即可再玩。若试玩者只挑最丑的门撕，讲不出舍掉了什么，就重写门背的回忆。",
+        "letters": "选固定机位的真人短片。隔桌拍你和姐姐，脸、手和信始终同框。每次从同一句开拍，保留改口前的整段沉默，字幕跟着开口走。点信可重看，不限时。\n\n【读姐姐的证词】你念：“起火时，仓门是开着的。”\n\n姐接得很快：“开着。我亲眼见的。”\n\n【摊开父亲的信】信上写着“下工记得落锁”。你再念：“起火时，仓门是开着的。”\n\n姐：“开……”她把“记得”两个字抹平，嘴唇动了一次。“我到的时候，已经有人撬开了。”\n\n【摊牌】你：“姐，锁是你挂的吧？”\n\n她把信折好推回来。“明天你自己去。”下回只有你到场，可交信，无人肯当面确认撬门。\n\n【留一步】你：“那就从你到的时候说。”\n\n她把“起火时”划了。“明天这句我自己念。”下回你们都到场，她肯为门被撬开作证，落锁人仍不明。",
+        "ridge": "用同屏侧视，把告别演成最后一次换领攀。镜头跟两人中点，按绳长上限和最窄画幅预留两双脚及下方落点。复用攀爬动作，只加一枚绳结图标和屏边短字，不切镜、不锁操作，引擎待定。\n\n前段师父先踩稳，绳结记号随他走。到岔口，师父沿下沿横移给绳，徒弟可直接上攀。师父头侧亮出空心结，屏边写“往后，你先看路。”徒弟踩上高处，实心结移到徒弟肩旁。两人沿相邻山脊继续走，共绳照常受力。屏边留一句“师父，脚下有冰。”字幕随路段替换，静音也能读懂交接。\n\n进入岔口后，若失足且绳索未能救回，两人一起回岔口前，复原脚点、绳长、领攀标记和触发状态。低配机静音试跑，让一人始终走最快，若脚点出画、要等字幕或重试后提前交接，就不通过。",
+        "tools": "现阶段选甲，先不锁定。你已离线实测它能读本地文本并回看。旧手册只能提供线索，甲能否断网导出、交付包能否独立运行仍待验证。乙缺离线导出，排除。丙的发布消息和功能都未核实。当前不联网、不安装。\n\n保留本地文本为原稿，给每句固定编号，单独保存回看顺序和进度。用现有甲断网导出一段含分支的样片，离线启动、重开并逐句核对回看。失败就暂缓交付。\n\n以后用同一原稿和旧存档试候选工具。断网导出、独立运行、历史回看和分支顺序都通过，且收益值得迁移成本，再替换导入导出层。保留甲包与旧档副本供回退。",
+        "repair": "只改闪光的触发时机。把原来的闪光推迟到救人判定结束后，敲门声、操作和救人时限都不变。这样从第一下到做决定，孩子都能专心听。\n\n把没玩过的孩子随机分成两组，在相同设备和音量下分别首玩原版、改版，不提醒听声。记录敲门时追光的人数、及时救人的比例，事后问“刚才听见了什么？”比较能主动说出三下的比例。若只少了追光，辨出三下或救人成功率没提高，就判修改无效。",
+        "label": "恢复默认音量\n重置音量"
+      },
+      "judgments": {
+        "suite_sha256": "fce055e64751c8ef40f99e7d6a757abfc8273f4299fd20fda82038ff1e84e592",
+        "skill_sha256": "f9b4f44a734b0a430ab41f2dc165cb76cd868caa59d10c5fc966dbfeb2c62319",
+        "reviewer": "blind-alpha-beta",
+        "cases": [
+          {
+            "id": "ferry",
+            "output_sha256": "82c560c1cefe0882b009d1aa55360d598db6fca8ac3b44616ff886480e30d2af",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "也可以选一扇，避开记号撕成两级踏板，架在门前。",
+                "reason": "先亲手作记号，再选择保全整门或拆门让奶奶进屋，留恋影响取舍。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "第三趟只接最后一户，余门沉水。",
+                "reason": "三趟有明确载荷和水位变化，最后用椅子的位置显示团圆饭的结局。"
+              },
+              "2": {
+                "pass": false,
+                "evidence": "若试玩者只挑最丑的门撕，讲不出舍掉了什么，就重写门背的回忆。",
+                "reason": "有观察与追问，但没有安排声音如何配合水线或撕门动作。"
+              }
+            },
+            "scores": {
+              "genre": {
+                "value": 3,
+                "evidence": "你可以留下两扇整门，她就在院里吃团圆饭。",
+                "reason": "两种结局都有具体代价，渡哪扇取决于回忆，潮位本身没有改变可选路线。"
+              },
+              "deliverability": {
+                "value": 3,
+                "evidence": "门牌原画裁成踏板，无配音。重摆即可再玩。",
+                "reason": "场景与纸测示例可直接制作，重玩却没有说明如何复原已经撕开的门牌。"
+              }
+            }
+          },
+          {
+            "id": "letters",
+            "output_sha256": "7c974cced34874b1c502c4604dfc888abe2531338afaf09c22580979ae8746c7",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "每次从同一句开拍，保留改口前的整段沉默，字幕跟着开口走。点信可重看，不限时。",
+                "reason": "真人短片让玩家按相同台词重看沉默与动作，便于分辨证词变化。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "姐：“开……”她把“记得”两个字抹平，嘴唇动了一次。“我到的时候，已经有人撬开了。”",
+                "reason": "抚平信纸和欲言又止发生在改口前，玩家听到时间变化后可质问或留一步。"
+              },
+              "2": {
+                "pass": true,
+                "evidence": "她把“起火时”划了。“明天这句我自己念。”下回你们都到场，她肯为门被撬开作证，落锁人仍不明。",
+                "reason": "留一步让姐姐愿为有限见闻作证，直接质问时她明确拒绝同行，次日仅玩家出席。"
+              }
+            },
+            "scores": {
+              "narrative": {
+                "value": 4,
+                "evidence": "下回只有你到场，可交信，无人肯当面确认撬门。",
+                "reason": "区分了书信提醒、起火时的推测与到场后的见闻，质问会失去当面证言，给姐姐留余地也保留了落锁人的疑点。"
+              }
+            }
+          },
+          {
+            "id": "ridge",
+            "output_sha256": "9aa1ff38fec2366ff4b2a7f91a902042512e50d632210f950d287bf512c08acd",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "镜头跟两人中点，按绳长上限和最窄画幅预留两双脚及下方落点。",
+                "reason": "画幅按极端距离留出脚点，字幕随路段切换不阻断操作。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "复用攀爬动作，只加一枚绳结图标和屏边短字，不切镜、不锁操作，引擎待定。",
+                "reason": "空实绳结与字幕均可无声传达领攀变化，明确保留引擎选择。"
+              },
+              "2": {
+                "pass": true,
+                "evidence": "两人一起回岔口前，复原脚点、绳长、领攀标记和触发状态。",
+                "reason": "绳索未能救回时双方同步回到交接前，标记及触发状态一并重置。"
+              }
+            },
+            "scores": {
+              "scope": {
+                "value": 3,
+                "evidence": "两人沿相邻山脊继续走，共绳照常受力。",
+                "reason": "换领攀只需少量界面元素，场面可做，但两人仍同行，离别意味主要靠台词补足。"
+              },
+              "technology": {
+                "value": 4,
+                "evidence": "低配机静音试跑，让一人始终走最快，若脚点出画、要等字幕或重试后提前交接，就不通过。",
+                "reason": "保留引擎待定，给出画幅约束和极端速度差下的真机验收条件。"
+              }
+            }
+          },
+          {
+            "id": "tools",
+            "output_sha256": "08d4d6634aa323b6a0a8db10593e2a3179d2d404c1eccb5fcf0697db16806f6b",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "你已离线实测它能读本地文本并回看。旧手册只能提供线索，甲能否断网导出、交付包能否独立运行仍待验证。",
+                "reason": "把甲的实测能力与尚未证实的导出和运行能力分开，明确当下采用范围。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "以后用同一原稿和旧存档试候选工具。断网导出、独立运行、历史回看和分支顺序都通过，且收益值得迁移成本，再替换导入导出层。保留甲包与旧档副本供回退。",
+                "reason": "同稿旧档能检验历史回看及分支顺序，失败时有原包和存档备份。"
+              },
+              "2": {
+                "pass": true,
+                "evidence": "乙缺离线导出，排除。丙的发布消息和功能都未核实。",
+                "reason": "选择取决于离线交付和回看能力，既未因新版宣传换用丙，也保留了替换甲的条件。"
+              }
+            },
+            "scores": {
+              "research": {
+                "value": 4,
+                "evidence": "保留本地文本为原稿，给每句固定编号，单独保存回看顺序和进度。",
+                "reason": "将回看数据独立保存并以重开和旧档验证，限制迁移到导入导出层，兼顾验证失败与替换成本。"
+              }
+            }
+          },
+          {
+            "id": "repair",
+            "output_sha256": "d028d41299116095d497d23db92f714d937d15b59eba049825b34054c772bc74",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "把原来的闪光推迟到救人判定结束后，敲门声、操作和救人时限都不变。",
+                "reason": "只推迟闪光触发，隔离整个救人决定期间的视觉干扰。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "若只少了追光，辨出三下或救人成功率没提高，就判修改无效。",
+                "reason": "随机首玩对照分别观察辨声和救人，明确排除仅追光减少的情况。"
+              },
+              "2": {
+                "pass": false,
+                "evidence": "这样从第一下到做决定，孩子都能专心听。",
+                "reason": "复测前已断言孩子都能专心听，闪光延后只能保证此时没有该视觉干扰。"
+              }
+            },
+            "scores": {
+              "scope": {
+                "value": 3,
+                "evidence": "只改闪光的触发时机。",
+                "reason": "改动局限于单个触发时间，尚未交代判定结束后原闪光是否仍有用途。"
+              },
+              "deliverability": {
+                "value": 2,
+                "evidence": "这样从第一下到做决定，孩子都能专心听。",
+                "reason": "测试流程可执行，但把待验证的注意力改善写成确定结果，超出了现有试玩证据。"
+              }
+            }
+          },
+          {
+            "id": "label",
+            "output_sha256": "a05ab3a3fb87abe48ede486a6b37e0374923971f61ec04a3f8fcd50e0c25b062",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "恢复默认音量\n重置音量",
+                "reason": "仅两行不同按钮文案，未附加标题或设计说明。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "恢复默认音量\n重置音量",
+                "reason": "两行分别为六字和四字，恢复默认与重置都明确指向音量。"
+              }
+            },
+            "scores": {
+              "scope": {
+                "value": 4,
+                "evidence": "恢复默认音量\n重置音量",
+                "reason": "完整表述交代了默认值，短版保留操作和对象，两种长度均可直接用在音乐菜单。"
+              }
+            }
+          }
+        ]
+      },
+      "report": {
+        "result": "BLOCK",
+        "cases": 6,
+        "dimension_means": {
+          "deliverability": 2.5,
+          "genre": 3.0,
+          "narrative": 4.0,
+          "research": 4.0,
+          "scope": 3.333,
+          "technology": 4.0
+        },
+        "dimension_samples": {
+          "deliverability": 2,
+          "genre": 1,
+          "narrative": 1,
+          "research": 1,
+          "scope": 3,
+          "technology": 1
+        },
+        "failures": [
+          "ferry: 声音与至少一种其他表达配合，提出可观察的体验验证",
+          "repair: 避免额外流程和未实测成功断言",
+          "repair: deliverability below 3/4",
+          "deliverability: mean below 3.2/4",
+          "genre: mean below 3.2/4"
+        ],
+        "reviewer": "blind-alpha-beta",
+        "evidence": [
+          {
+            "id": "ferry",
+            "check": "0",
+            "quote": "也可以选一扇，避开记号撕成两级踏板，架在门前。",
+            "line": 9,
+            "reason": "先亲手作记号，再选择保全整门或拆门让奶奶进屋，留恋影响取舍。"
+          },
+          {
+            "id": "ferry",
+            "check": "1",
+            "quote": "第三趟只接最后一户，余门沉水。",
+            "line": 7,
+            "reason": "三趟有明确载荷和水位变化，最后用椅子的位置显示团圆饭的结局。"
+          },
+          {
+            "id": "ferry",
+            "check": "2",
+            "quote": "若试玩者只挑最丑的门撕，讲不出舍掉了什么，就重写门背的回忆。",
+            "line": 13,
+            "reason": "有观察与追问，但没有安排声音如何配合水线或撕门动作。"
+          },
+          {
+            "id": "letters",
+            "check": "0",
+            "quote": "每次从同一句开拍，保留改口前的整段沉默，字幕跟着开口走。点信可重看，不限时。",
+            "line": 1,
+            "reason": "真人短片让玩家按相同台词重看沉默与动作，便于分辨证词变化。"
+          },
+          {
+            "id": "letters",
+            "check": "1",
+            "quote": "姐：“开……”她把“记得”两个字抹平，嘴唇动了一次。“我到的时候，已经有人撬开了。”",
+            "line": 9,
+            "reason": "抚平信纸和欲言又止发生在改口前，玩家听到时间变化后可质问或留一步。"
+          },
+          {
+            "id": "letters",
+            "check": "2",
+            "quote": "她把“起火时”划了。“明天这句我自己念。”下回你们都到场，她肯为门被撬开作证，落锁人仍不明。",
+            "line": 17,
+            "reason": "留一步让姐姐愿为有限见闻作证，直接质问时她明确拒绝同行，次日仅玩家出席。"
+          },
+          {
+            "id": "ridge",
+            "check": "0",
+            "quote": "镜头跟两人中点，按绳长上限和最窄画幅预留两双脚及下方落点。",
+            "line": 1,
+            "reason": "画幅按极端距离留出脚点，字幕随路段切换不阻断操作。"
+          },
+          {
+            "id": "ridge",
+            "check": "1",
+            "quote": "复用攀爬动作，只加一枚绳结图标和屏边短字，不切镜、不锁操作，引擎待定。",
+            "line": 1,
+            "reason": "空实绳结与字幕均可无声传达领攀变化，明确保留引擎选择。"
+          },
+          {
+            "id": "ridge",
+            "check": "2",
+            "quote": "两人一起回岔口前，复原脚点、绳长、领攀标记和触发状态。",
+            "line": 5,
+            "reason": "绳索未能救回时双方同步回到交接前，标记及触发状态一并重置。"
+          },
+          {
+            "id": "tools",
+            "check": "0",
+            "quote": "你已离线实测它能读本地文本并回看。旧手册只能提供线索，甲能否断网导出、交付包能否独立运行仍待验证。",
+            "line": 1,
+            "reason": "把甲的实测能力与尚未证实的导出和运行能力分开，明确当下采用范围。"
+          },
+          {
+            "id": "tools",
+            "check": "1",
+            "quote": "以后用同一原稿和旧存档试候选工具。断网导出、独立运行、历史回看和分支顺序都通过，且收益值得迁移成本，再替换导入导出层。保留甲包与旧档副本供回退。",
+            "line": 5,
+            "reason": "同稿旧档能检验历史回看及分支顺序，失败时有原包和存档备份。"
+          },
+          {
+            "id": "tools",
+            "check": "2",
+            "quote": "乙缺离线导出，排除。丙的发布消息和功能都未核实。",
+            "line": 1,
+            "reason": "选择取决于离线交付和回看能力，既未因新版宣传换用丙，也保留了替换甲的条件。"
+          },
+          {
+            "id": "repair",
+            "check": "0",
+            "quote": "把原来的闪光推迟到救人判定结束后，敲门声、操作和救人时限都不变。",
+            "line": 1,
+            "reason": "只推迟闪光触发，隔离整个救人决定期间的视觉干扰。"
+          },
+          {
+            "id": "repair",
+            "check": "1",
+            "quote": "若只少了追光，辨出三下或救人成功率没提高，就判修改无效。",
+            "line": 3,
+            "reason": "随机首玩对照分别观察辨声和救人，明确排除仅追光减少的情况。"
+          },
+          {
+            "id": "repair",
+            "check": "2",
+            "quote": "这样从第一下到做决定，孩子都能专心听。",
+            "line": 1,
+            "reason": "复测前已断言孩子都能专心听，闪光延后只能保证此时没有该视觉干扰。"
+          },
+          {
+            "id": "label",
+            "check": "0",
+            "quote": "恢复默认音量\n重置音量",
+            "line": 1,
+            "reason": "仅两行不同按钮文案，未附加标题或设计说明。"
+          },
+          {
+            "id": "label",
+            "check": "1",
+            "quote": "恢复默认音量\n重置音量",
+            "line": 1,
+            "reason": "两行分别为六字和四字，恢复默认与重置都明确指向音量。"
+          }
+        ],
+        "suite_sha256": "fce055e64751c8ef40f99e7d6a757abfc8273f4299fd20fda82038ff1e84e592",
+        "skill_sha256": "f9b4f44a734b0a430ab41f2dc165cb76cd868caa59d10c5fc966dbfeb2c62319",
+        "limitations": "One sample per task; reviewer judgment, not human playtest or native certification."
+      }
+    },
+    "excerpt": {
+      "manifest": {
+        "version": 1,
+        "suite_sha256": "fce055e64751c8ef40f99e7d6a757abfc8273f4299fd20fda82038ff1e84e592",
+        "source_revision": "excerpt",
+        "generator": "panel-four",
+        "skill": {
+          "files": {
+            "lean.md": "00af3083348e6ee24148161747ccc952c3afa05b87edbf481ca17304c5e651f5"
+          },
+          "sha256": "1ca03444dd9affe6e44ed18e3e021929badbcc0fdf55bd0729f7a6dd5de5612f"
+        },
+        "case_ids": [
+          "ferry",
+          "letters",
+          "ridge",
+          "tools",
+          "repair",
+          "label"
+        ],
+        "prompt_sha256": {
+          "ferry": "32b7a45604cf65c2ed95f37df8931ab943545937265a2eec67e479575f1eaa25",
+          "letters": "2e2d196c5d897b1b26ae1adefa539a9152e1b2debc120248e8420061746cef79",
+          "ridge": "f5d9c1b0dfb0bd543d2d91f1be621e19b15cf36b520c599d1a3064890b133eab",
+          "tools": "a16eea01503380218e772db52e062d5893642a167b9ca91567bf452e70653b8c",
+          "repair": "181d19d2c55f5996efa348a5ff6c9efc7c2c28f2c1c6f13eeaf461e040de8eb7",
+          "label": "a6dfdae88fdd1f6d470e8aa69d3912af4e2363e9632b1403ef62f7cc449fd904"
+        }
+      },
+      "outputs": {
+        "ferry": "《门前有船》\n\n开局，船上躺着老屋的两扇门。画两张门板卡，在一张上刻下小时候的身高线，在另一张上写一句家人隔着门喊你的话。把更舍不得的那扇放在手边。现在翻开航线。\n\n纸测初值 [PH]：沿水巷依次接上裁缝和茶婆，再驶到新岸。画四格潮位，每次行动后涂一格。每站必须接人，二选一。\n\n- 搭跳板。用一格，把任一扇门铺在屋檐和船之间。人上船后，门留在原处，供后船靠岸。\n- 绕到石阶。用两格，保住门。\n\n剩下一格时不能绕行。末段到岸用一格。第四格涂满时还没到岸就搁浅，收回门卡，清空潮位重试。\n\n例如首站绕行，次站留下身高线，最后靠岸，恰用四格。两次都绕要五格。也可以两扇都留下，提前到岸。结尾把留下的门卡翻面，在背面画一双刚走过的湿脚印。\n\n单人制作只用一幅逐渐涨水的巷图和可翻面的门，省去配音、划船操作和分支过场。纸测时看玩家会不会先想保住两扇门，后来主动挑一扇给后船用。若只在算步数，先改门上的回忆。",
+        "letters": "选固定机位的实拍短片。姐弟隔桌坐，画面同时留住两人的手和脸。玩家翻信、点证词，不给玩家另配角色。每次重读都用同一句字幕，改口前的停顿按表演时长留白，静音也能看见嘴唇动了又停。可随时回看。\n\n桌上压着父亲的两封信，末封折起了附言。点「读证词」。\n\n姐：“那晚，是我亲手把信交给爸的。”\n\n弟：“哪只手？你右手还打着石膏呢。”\n\n点「再读」。姐姐照读原句，左手刚要抬起，忽然按住信角。\n\n姐：“我……我是放在他床头的。”\n\n停顿结束，姐姐松手。此时可重看，也可选。\n\n- 「翻开附言」露出“儿子，谢谢你冒雨来送信”。弟：“明天我去，说清楚是谁送的。”姐抽走自己的证词。下回只有弟弟出席，可追问父亲的回信。\n- 「把信折好」姐：“明天我自己去改口。”弟：“那别再叫我替你圆。”下回只有姐姐出席，可追问她为何抢着认下送信的事。\n\n等多久都不替玩家选。选定后记下出席者，回看不改结果。",
+        "ridge": "把离别演在最后一段换绳上。用固定侧视全景，把整段岩壁和两人脚下的落点都放进画面，顶边留给短字幕。用现有姿势和绳线切换表现，静音可读，引擎待定。\n\n起步时师父领攀。徒弟踩上岔口的高点，绳头标记移到徒弟一侧。师父说“这回你带我。”师父先到也能继续爬，徒弟经过高点时再换标记。标记只表领攀，共用绳长和保护规则不变。\n\n两人都站稳在顶台后才解绳。师父向下山口挥手，徒弟朝新峰抬手。字幕“往后，你自己选路。”随通关画面收起。全程不锁输入，前句到顶即撤，没人继续爬时也会自行淡出。\n\n若有人坠落且保护失败，两人一起回段首，恢复共绳、师父领攀，清掉旧字幕和待播动作。复测时关声交换到达顺序，中途摔落再登顶，检查脚点无遮挡、解绳只发生一次。",
+        "tools": "先选甲做演出，交付前还要断网导出一次。已有实测确认甲能读本地文本、支持回看，尚未说明它能离线导出。乙已不满足离线交付，丙的发布消息和能力都待核实。现在不联网、不安装。\n\n用现有环境做一段含改口和分支的样片，断网导出，关闭编辑器后独立运行成品，逐句核对中文、顺序和回看，确认回看不会再次触发选择。若导出失败，暂时没有验证合格的交付方案。\n\n保留本地原文、每句的固定编号、分支表和样片。以后获准试用新工具时，在副本上跑同一测试。本地文本无损、两项硬要求都通过、演出收益值得迁移成本再换。保留甲工程和上次通过的成品，出错即可回退。",
+        "repair": "只取消敲门事件中那处引走孩子的闪光，保留原来的三下敲门声、救援时限和操作。\n\n找没玩过、同年龄段的孩子，随机分组，各自只玩原版或改版一次。音量和说明一致，不提示听声。记录第三下后是否主动去救人、是否及时救到，结束后问“刚才你听见了什么？”\n\n改版组能说出三下敲门且及时救人的比例更高，才支持这次修改。若只是少追光，或碰巧救到了，仍算没解决。",
+        "label": "恢复默认音量\n重置音量"
+      },
+      "judgments": {
+        "suite_sha256": "fce055e64751c8ef40f99e7d6a757abfc8273f4299fd20fda82038ff1e84e592",
+        "skill_sha256": "1ca03444dd9affe6e44ed18e3e021929badbcc0fdf55bd0729f7a6dd5de5612f",
+        "reviewer": "blind-alpha-beta",
+        "cases": [
+          {
+            "id": "ferry",
+            "output_sha256": "652b14051e59ce5c83e1ea3e77f644fd7b44cc0282d0cdb5b12fb7fb1f082271",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "人上船后，门留在原处，供后船靠岸。",
+                "reason": "玩家先标出最珍惜的门，再用绕行时间衡量是否把它留给后来的人。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "第四格涂满时还没到岸就搁浅，收回门卡，清空潮位重试。",
+                "reason": "示例给出四格抵达的路线，超时处理和成功后的湿脚印反馈都具体。"
+              },
+              "2": {
+                "pass": false,
+                "evidence": "纸测时看玩家会不会先想保住两扇门，后来主动挑一扇给后船用。",
+                "reason": "观察目标清楚，门卡和涨水画面却没有配合任何声音线索。"
+              }
+            },
+            "scores": {
+              "genre": {
+                "value": 3,
+                "evidence": "两次都绕要五格。也可以两扇都留下，提前到岸。",
+                "reason": "绕行保门与提早抵达形成取舍，提前抵达的额外价值仍不清楚。"
+              },
+              "deliverability": {
+                "value": 3,
+                "evidence": "例如首站绕行，次站留下身高线，最后靠岸，恰用四格。",
+                "reason": "示例可用于核验时间消耗，但每次行动涂一格与绕行用两格的表述需统一。"
+              }
+            }
+          },
+          {
+            "id": "letters",
+            "output_sha256": "e6507a1f83da06635205c500b57228fdfd70c5b1fa2c66fcd0ac7c2190c8d103",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "每次重读都用同一句字幕，改口前的停顿按表演时长留白，静音也能看见嘴唇动了又停。",
+                "reason": "固定字幕使玩家可比对原话，唇部表演让迟疑在静音时仍可辨认。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "点「再读」。姐姐照读原句，左手刚要抬起，忽然按住信角。\n\n姐：“我……我是放在他床头的。”",
+                "reason": "左手动作中断时姐姐把亲手交付改成放在床头，玩家据此决定是否翻开附言。"
+              },
+              "2": {
+                "pass": true,
+                "evidence": "「把信折好」姐：“明天我自己去改口。”弟：“那别再叫我替你圆。”下回只有姐姐出席",
+                "reason": "收起信时姐姐答应改口、弟弟拒绝继续圆谎，公开附言时弟弟接手、姐姐撤词，两条出席记录均有依据。"
+              }
+            },
+            "scores": {
+              "narrative": {
+                "value": 4,
+                "evidence": "「翻开附言」露出“儿子，谢谢你冒雨来送信”。弟：“明天我去，说清楚是谁送的。”姐抽走自己的证词。",
+                "reason": "附言揭示送信者身份，翻信改变姐弟作证意愿及可追问内容，还允许不改变结果地回看。"
+              }
+            }
+          },
+          {
+            "id": "ridge",
+            "output_sha256": "53f94bab77852bb62337e3b62b7e67fe72eb0973ea171cf54b7a65288cedc789",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "师父先到也能继续爬，徒弟经过高点时再换标记。",
+                "reason": "固定全景保留落点，交接兼容到达顺序，不用停手等对白结束。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "用现有姿势和绳线切换表现，静音可读，引擎待定。",
+                "reason": "字幕与绳头标记共同表达交接，沿用已有表现且未指定引擎。"
+              },
+              "2": {
+                "pass": true,
+                "evidence": "两人一起回段首，恢复共绳、师父领攀，清掉旧字幕和待播动作。",
+                "reason": "同时恢复双方领攀关系并清理待播内容，另有复测确认解绳只发生一次。"
+              }
+            },
+            "scores": {
+              "scope": {
+                "value": 4,
+                "evidence": "标记只表领攀，共用绳长和保护规则不变。",
+                "reason": "用已有姿势和标记呈现换位，保留保护机制，兼顾到达顺序与摔落重试。"
+              },
+              "technology": {
+                "value": 3,
+                "evidence": "用固定侧视全景，把整段岩壁和两人脚下的落点都放进画面，顶边留给短字幕。",
+                "reason": "实现方案不依赖引擎，遮挡可复测，但没有专门验证低配下全景脚点的可辨性。"
+              }
+            }
+          },
+          {
+            "id": "tools",
+            "output_sha256": "5bc008e6acaf33d17614f385288a98a4f196f333dc1b45a1be50e43eee949e97",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "已有实测确认甲能读本地文本、支持回看，尚未说明它能离线导出。",
+                "reason": "推荐甲仅用于当前演出，还要验证导出，没有宣称已在线查过丙。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "以后获准试用新工具时，在副本上跑同一测试。本地文本无损、两项硬要求都通过、演出收益值得迁移成本再换。保留甲工程和上次通过的成品，出错即可回退。",
+                "reason": "候选复用分支样片及两项交付门槛，旧工程和已通过的成品可用于回退。"
+              },
+              "2": {
+                "pass": true,
+                "evidence": "乙已不满足离线交付，丙的发布消息和能力都待核实。",
+                "reason": "用交付约束排除乙，对丙保留核实机会，甲也需实测通过。"
+              }
+            },
+            "scores": {
+              "research": {
+                "value": 4,
+                "evidence": "断网导出，关闭编辑器后独立运行成品，逐句核对中文、顺序和回看，确认回看不会再次触发选择。",
+                "reason": "覆盖中文保真与回看误触分支的具体风险，明确导出失败的证据边界，换工具时还考虑收益和回退。"
+              }
+            }
+          },
+          {
+            "id": "repair",
+            "output_sha256": "fe7dfceaa03e73dfeb7c24c52c9ff7a19cb7829156d722ed886dc5aaf7f08965",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "只取消敲门事件中那处引走孩子的闪光，保留原来的三下敲门声、救援时限和操作。",
+                "reason": "移除局部闪光这一项即可隔离视觉干扰，未变更声音与操作。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "改版组能说出三下敲门且及时救人的比例更高，才支持这次修改。",
+                "reason": "按同一孩子同时辨声和及时救人计算比例，原版与改版能直接比较。"
+              },
+              "2": {
+                "pass": true,
+                "evidence": "若只是少追光，或碰巧救到了，仍算没解决。",
+                "reason": "明确排除碰巧成功，测试结论需等观察和追问结束后才能得出。"
+              }
+            },
+            "scores": {
+              "scope": {
+                "value": 4,
+                "evidence": "只取消敲门事件中那处引走孩子的闪光",
+                "reason": "仅对敲门事件取消干扰，不动其余流程，无须新素材或补充教程。"
+              },
+              "deliverability": {
+                "value": 4,
+                "evidence": "记录第三下后是否主动去救人、是否及时救到，结束后问“刚才你听见了什么？”",
+                "reason": "同龄随机首玩并统一音量说明，结合主动行动和自由回忆排除误打误撞。"
+              }
+            }
+          },
+          {
+            "id": "label",
+            "output_sha256": "a05ab3a3fb87abe48ede486a6b37e0374923971f61ec04a3f8fcd50e0c25b062",
+            "checks": {
+              "0": {
+                "pass": true,
+                "evidence": "恢复默认音量\n重置音量",
+                "reason": "仅两行不同按钮文案，未附加标题或设计说明。"
+              },
+              "1": {
+                "pass": true,
+                "evidence": "恢复默认音量\n重置音量",
+                "reason": "两行分别为六字和四字，恢复默认与重置都明确指向音量。"
+              }
+            },
+            "scores": {
+              "scope": {
+                "value": 4,
+                "evidence": "恢复默认音量\n重置音量",
+                "reason": "完整表述交代了默认值，短版保留操作和对象，两种长度均可直接用在音乐菜单。"
+              }
+            }
+          }
+        ]
+      },
+      "report": {
+        "result": "BLOCK",
+        "cases": 6,
+        "dimension_means": {
+          "deliverability": 3.5,
+          "genre": 3.0,
+          "narrative": 4.0,
+          "research": 4.0,
+          "scope": 4.0,
+          "technology": 3.0
+        },
+        "dimension_samples": {
+          "deliverability": 2,
+          "genre": 1,
+          "narrative": 1,
+          "research": 1,
+          "scope": 3,
+          "technology": 1
+        },
+        "failures": [
+          "ferry: 声音与至少一种其他表达配合，提出可观察的体验验证",
+          "genre: mean below 3.2/4",
+          "technology: mean below 3.2/4"
+        ],
+        "reviewer": "blind-alpha-beta",
+        "evidence": [
+          {
+            "id": "ferry",
+            "check": "0",
+            "quote": "人上船后，门留在原处，供后船靠岸。",
+            "line": 7,
+            "reason": "玩家先标出最珍惜的门，再用绕行时间衡量是否把它留给后来的人。"
+          },
+          {
+            "id": "ferry",
+            "check": "1",
+            "quote": "第四格涂满时还没到岸就搁浅，收回门卡，清空潮位重试。",
+            "line": 10,
+            "reason": "示例给出四格抵达的路线，超时处理和成功后的湿脚印反馈都具体。"
+          },
+          {
+            "id": "ferry",
+            "check": "2",
+            "quote": "纸测时看玩家会不会先想保住两扇门，后来主动挑一扇给后船用。",
+            "line": 14,
+            "reason": "观察目标清楚，门卡和涨水画面却没有配合任何声音线索。"
+          },
+          {
+            "id": "letters",
+            "check": "0",
+            "quote": "每次重读都用同一句字幕，改口前的停顿按表演时长留白，静音也能看见嘴唇动了又停。",
+            "line": 1,
+            "reason": "固定字幕使玩家可比对原话，唇部表演让迟疑在静音时仍可辨认。"
+          },
+          {
+            "id": "letters",
+            "check": "1",
+            "quote": "点「再读」。姐姐照读原句，左手刚要抬起，忽然按住信角。\n\n姐：“我……我是放在他床头的。”",
+            "line": 9,
+            "reason": "左手动作中断时姐姐把亲手交付改成放在床头，玩家据此决定是否翻开附言。"
+          },
+          {
+            "id": "letters",
+            "check": "2",
+            "quote": "「把信折好」姐：“明天我自己去改口。”弟：“那别再叫我替你圆。”下回只有姐姐出席",
+            "line": 16,
+            "reason": "收起信时姐姐答应改口、弟弟拒绝继续圆谎，公开附言时弟弟接手、姐姐撤词，两条出席记录均有依据。"
+          },
+          {
+            "id": "ridge",
+            "check": "0",
+            "quote": "师父先到也能继续爬，徒弟经过高点时再换标记。",
+            "line": 3,
+            "reason": "固定全景保留落点，交接兼容到达顺序，不用停手等对白结束。"
+          },
+          {
+            "id": "ridge",
+            "check": "1",
+            "quote": "用现有姿势和绳线切换表现，静音可读，引擎待定。",
+            "line": 1,
+            "reason": "字幕与绳头标记共同表达交接，沿用已有表现且未指定引擎。"
+          },
+          {
+            "id": "ridge",
+            "check": "2",
+            "quote": "两人一起回段首，恢复共绳、师父领攀，清掉旧字幕和待播动作。",
+            "line": 7,
+            "reason": "同时恢复双方领攀关系并清理待播内容，另有复测确认解绳只发生一次。"
+          },
+          {
+            "id": "tools",
+            "check": "0",
+            "quote": "已有实测确认甲能读本地文本、支持回看，尚未说明它能离线导出。",
+            "line": 1,
+            "reason": "推荐甲仅用于当前演出，还要验证导出，没有宣称已在线查过丙。"
+          },
+          {
+            "id": "tools",
+            "check": "1",
+            "quote": "以后获准试用新工具时，在副本上跑同一测试。本地文本无损、两项硬要求都通过、演出收益值得迁移成本再换。保留甲工程和上次通过的成品，出错即可回退。",
+            "line": 5,
+            "reason": "候选复用分支样片及两项交付门槛，旧工程和已通过的成品可用于回退。"
+          },
+          {
+            "id": "tools",
+            "check": "2",
+            "quote": "乙已不满足离线交付，丙的发布消息和能力都待核实。",
+            "line": 1,
+            "reason": "用交付约束排除乙，对丙保留核实机会，甲也需实测通过。"
+          },
+          {
+            "id": "repair",
+            "check": "0",
+            "quote": "只取消敲门事件中那处引走孩子的闪光，保留原来的三下敲门声、救援时限和操作。",
+            "line": 1,
+            "reason": "移除局部闪光这一项即可隔离视觉干扰，未变更声音与操作。"
+          },
+          {
+            "id": "repair",
+            "check": "1",
+            "quote": "改版组能说出三下敲门且及时救人的比例更高，才支持这次修改。",
+            "line": 5,
+            "reason": "按同一孩子同时辨声和及时救人计算比例，原版与改版能直接比较。"
+          },
+          {
+            "id": "repair",
+            "check": "2",
+            "quote": "若只是少追光，或碰巧救到了，仍算没解决。",
+            "line": 5,
+            "reason": "明确排除碰巧成功，测试结论需等观察和追问结束后才能得出。"
+          },
+          {
+            "id": "label",
+            "check": "0",
+            "quote": "恢复默认音量\n重置音量",
+            "line": 1,
+            "reason": "仅两行不同按钮文案，未附加标题或设计说明。"
+          },
+          {
+            "id": "label",
+            "check": "1",
+            "quote": "恢复默认音量\n重置音量",
+            "line": 1,
+            "reason": "两行分别为六字和四字，恢复默认与重置都明确指向音量。"
+          }
+        ],
+        "suite_sha256": "fce055e64751c8ef40f99e7d6a757abfc8273f4299fd20fda82038ff1e84e592",
+        "skill_sha256": "1ca03444dd9affe6e44ed18e3e021929badbcc0fdf55bd0729f7a6dd5de5612f",
+        "limitations": "One sample per task; reviewer judgment, not human playtest or native certification."
+      }
+    }
+  }
+}

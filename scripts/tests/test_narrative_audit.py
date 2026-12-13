@@ -73,6 +73,50 @@ class NarrativeAuditTests(unittest.TestCase):
         self.assertTrue(any("key counts do not match" in x for x in errors))
 
 
+    def test_unlisted_scene_and_duplicate_ownership(self):
+        data = valid_manifest()
+        data["scenes"].append(dict(data["scenes"][0], scene_id="s2"))
+        data["chapters"][0]["scene_ids"].append("s1")
+        errors = audit(data)[0]
+        self.assertTrue(any("not listed" in e for e in errors))
+        self.assertTrue(any("duplicate reference" in e for e in errors))
+
+    def test_invalid_links_and_duplicate_choices(self):
+        data = valid_manifest()
+        data["quests"].append(dict(data["quests"][0], quest_id="q2", main_story_links=["missing"]))
+        errors = audit(data)[0]
+        self.assertTrue(any("unknown chapter" in e for e in errors))
+        self.assertTrue(any("duplicate choice_id" in e for e in errors))
+
+    def test_linear_and_non_adversarial_are_independent(self):
+        data = valid_manifest()
+        data["quests"] = []
+        del data["chapters"][0]["choice"]
+        del data["story_bible"]["antagonist_plan"]
+        self.assertEqual(len(audit(data)[0]), 2)
+        data["narrative_policy"] = {"choices": False}
+        self.assertEqual(len(audit(data)[0]), 1)
+        data["narrative_policy"]["antagonist"] = False
+        self.assertEqual(audit(data)[0], [])
+
+    def test_disabled_does_not_hide_broken_data(self):
+        data = valid_manifest()
+        data["narrative_policy"] = dict(choices=False, antagonist=False)
+        data["quests"][0]["choice_points"] *= 2
+        self.assertTrue(any("duplicate choice" in e for e in audit(data)[0]))
+
+    def test_invalid_policy_and_container_types(self):
+        for bad in (None, "false", {"choices": 0}, {"choice": False}):
+            self.assertTrue(audit(dict(valid_manifest(), narrative_policy=bad))[0])
+        for field in ("main_story_links", "choice_points", "prerequisite_quest_ids"):
+            for invalid in (None, "s1", [None], [[]], [{}]):
+                data = valid_manifest()
+                data["quests"][0][field] = invalid
+                self.assertTrue(audit(data)[0], field)
+        for invalid in (None, [], {}, {"chapters": [None]}):
+            self.assertTrue(audit(invalid)[0])
+
+
 if __name__ == "__main__":
     unittest.main()
 

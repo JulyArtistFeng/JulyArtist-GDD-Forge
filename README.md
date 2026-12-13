@@ -1,18 +1,14 @@
-# GDD Forge v5.8.0
+# GDD Forge v5.9.0
 
 Evidence-driven game design, narrative production and documentation QA. GDD Forge creates concrete design artifacts and implementation handoffs; game implementation requires an explicit request.
 
-## What's new
+## What changed in 5.9
 
-- Document hygiene: exact/near duplicate candidates, literal historical residue, generated-book freshness and protected necessary repetition.
-- Reviewed exact-prose cleanup plans with source hashes, revalidated eligibility and candidate copies; semantic/current-baseline rewrites follow reference59.
-- An 18-task Skill Eval suite across puzzle, farming, cards, tactics, platforming, rhythm, narrative, research, technology, scope and AI delivery.
-- Retained baseline, candidate and preflight outputs, followed by a fresh frozen final run; separate reviewers and quote-backed judgments.
-- A provider-neutral eval CLI with snapshot/output hashes, complete-case gates and distinct PASS/BLOCK/INVALID exits.
-- A shorter core entry with conditional reference loading; worked-example arithmetic, mechanic-isolation and branch-evidence replay.
-- Independent technology/platform decisions. No default engine, language, PC/mobile target, companion, Boss or production-document quota.
-- Applicability policies for coverage/presentation audits; declared-platform music budgets and non-Boss event triggers.
-- Unit, adversarial, schema/example and stored-evaluation regression checks in CI.
+- [Choose features and staging](references/60-design-decisions.md) from player actions. A letter might call for an intimate visual novel scene. A shared climb may need a silent gesture that leaves both players in control.
+- [Direct the whole work](references/61-artistic-direction.md) through rules, image, sound, space, writing, pacing and interaction. Try the printable two-plate example. Compare the same moment with a layer removed and let uninstructed players describe the result.
+- [Reassess external skills](references/52-open-source-reference-distillation.md) against current alternatives and direct work. Names are replaceable fallbacks. No external skill is required.
+- Check chapter membership in both directions, main story links and choice identifiers. Linear or non-adversarial chapters can omit irrelevant requirements with an [explicit policy](references/58-applicability-and-platform-contracts.md).
+- Compare responses to six new prompts across four conditions. See [results and limits](evals/REPORT-v5.9.0.md). Earlier evaluation records stay available.
 
 ## Use
 
@@ -57,18 +53,22 @@ Without the development dependency, schema unit tests explicitly skip. CI instal
 
 ## Skill evaluation
 
-Read [the evaluation procedure](evals/README.md) and [fixed rubric](evals/rubric.md). Raw tasks, outputs, judgments, snapshots and reports are under `evals/`. The [current evaluation report](evals/REPORT-v5.8.0.md) records checks and practical limits; [v5.7.0](evals/REPORT-v5.7.0.md) remains historical evidence.
+See [procedure](evals/README.md), [rubric](evals/rubric.md) and [current report](evals/REPORT-v5.9.0.md). Run the current checks with:
 
-CI is configured for Windows/Linux with Python 3.12/3.13, schema checks, historical replay and the composite release gate. Its lineage check distinguishes17 retained reviewed outputs from one fresh targeted rhythm retest; this is not18 fresh generations under the final core. CI does not call a model or certify fresh generated quality on each push. The fingerprint includes SKILL.md, references and Python scripts. Actual prepared prompts must still match the frozen suite before generation and scoring. A changed fingerprint requires a new evaluated release snapshot. Byte-addressed sources and evidence retain their original line endings.
+```bash
+python evals/replay_direction.py
+```
+
+CI checks the current source snapshot, raw output hashes and review evidence. It also replays the historical [5.8.0 report](evals/REPORT-v5.8.0.md) and earlier failures. These replays never generate fresh model responses. Preserve byte-addressed sources and evidence. Source changes need a new evaluated snapshot.
 
 ## Layout
 
-For this release, a main-branch push whose commit message contains `[release v5.8.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
+For this release, a main-branch push whose commit message contains `[release v5.9.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
 
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | Compact entry and conditional routing |
-| `references/43–59` | Specialized design, narrative, research, workflow, applicability and document hygiene |
+| `references/43–61` | Specialized design, narrative, research, workflow, applicability document hygiene, feature selection and artistic direction |
 | `references/schemas`, `references/templates` | Data contracts and optional authoring starters |
 | `scripts`, `scripts/tests` | Auditors, eval runner, distribution checks and regressions |
 | `examples` | Unmodified legacy sample manifests |

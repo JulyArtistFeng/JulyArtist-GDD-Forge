@@ -23,6 +23,12 @@ For new audio manifests always declare targets. Legacy audio manifests without `
 
 `rarity_grades` and `required_traversal_modes` may express project-specific presentation contracts. With an explicit presentation policy, colors/modes are derived from the declared project data rather than imposing six colors or mounts. Pet progression auras still derive from the pet's own progression; their color is project-defined.
 
+## Chapter narrative applicability
+
+Legacy manifests retain required antagonist and chapter choice fields. For a chapter-based linear work, set root `narrative_policy.choices` to false to allow those choice beats to be absent. Set `narrative_policy.antagonist` to false for an impersonal or non-adversarial story. These switches only relax required fields. Supplied references are still checked. No authored chapter structure means skip this audit.
+
+Each scene belongs to exactly one chapter and appears once in its owner's scene_ids. Quest main_story_links resolve to chapter IDs. Choice IDs are globally unique. Distinct quest prerequisites, story links and scene lists must not contain duplicate references. A pass cannot prove arbitrary prose branches reachable. Replay inventory, flags, knowledge, missed clues, skip and save/reload from each actual branch entry.
+
 ## Persistent event resolution
 
 The legacy default is `resolution_kind: boss_defeat`, retaining region-final Boss linkage and `resolved_on_boss_defeat: true`. For a repair, quest or other approved trigger, use `resolution_kind: project_trigger`, `resolution_trigger_id` resolving in root `resolution_trigger_ids`, and `permanent_resolution: true`.

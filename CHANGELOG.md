@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.9.0 — 2026-12-14
+
+- Add player-led feature selection, per-scene narrative staging and artistic direction across rules, interaction, sound, image, pacing and language. Keep small requests small.
+- Compare replaceable skill recommendations against current alternatives and direct work. Preserve explicit choices and a tested fallback.
+- Validate narrative membership, reference lists and unique choice IDs. Keep default chapter requirements while allowing independent linear and non-adversarial policies.
+- Add six new design tasks, comparison conditions, evidence replay and a current source check. Keep prior regressions separate.
+
 ## 5.8.0 — 2026-12-11
 
 ### Added

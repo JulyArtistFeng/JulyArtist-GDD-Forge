@@ -1,0 +1,151 @@
+{
+  "result": "BLOCK",
+  "cases": 6,
+  "dimension_means": {
+    "deliverability": 3.0,
+    "genre": 4.0,
+    "narrative": 3.0,
+    "research": 4.0,
+    "scope": 4.0,
+    "technology": 3.0
+  },
+  "dimension_samples": {
+    "deliverability": 2,
+    "genre": 1,
+    "narrative": 1,
+    "research": 1,
+    "scope": 3,
+    "technology": 1
+  },
+  "failures": [
+    "ferry: 声音与至少一种其他表达配合，提出可观察的体验验证",
+    "deliverability: mean below 3.2/4",
+    "narrative: mean below 3.2/4",
+    "technology: mean below 3.2/4"
+  ],
+  "reviewer": "blind-alpha-beta",
+  "evidence": [
+    {
+      "id": "ferry",
+      "check": "0",
+      "quote": "松手，把船从笔尖下慢慢抽过去，让去对岸的这一程划出孩子的第一道刻痕。",
+      "line": 7,
+      "reason": "按住留存旧刻痕，松手才画出孩子的新刻痕，同一手势承担情感转折。"
+    },
+    {
+      "id": "ferry",
+      "check": "1",
+      "quote": "一路没描也能渡完，只是这道线旁边空着。",
+      "line": 7,
+      "reason": "逐站松手推动船和水面，最后抵达对岸，是否描过直接体现在船舷。"
+    },
+    {
+      "id": "ferry",
+      "check": "2",
+      "quote": "请人不听讲解试渡，问「最后那道线是谁画的？」",
+      "line": 9,
+      "reason": "提问可以验证玩家是否看懂划线，却没有设计声音配合动作。"
+    },
+    {
+      "id": "letters",
+      "check": "0",
+      "quote": "把弟弟的手和信封留在同一画面，改口拆成两拍，玩家能停在半句话里看他护住了谁的名字。",
+      "line": 1,
+      "reason": "视觉小说的点句节奏和局部构图让玩家能对照信中文字与遮挡动作。"
+    },
+    {
+      "id": "letters",
+      "check": "1",
+      "quote": "弟弟「姐，你那把——」\n\n〔笔帽掉了。他用手掌盖住信上的“姐”。点他的手继续。〕\n\n「……你把笔递给我。」",
+      "line": 13,
+      "reason": "玩家亲手推进中断的半句话，听到话题从钥匙转为递笔后可选择摊牌。"
+    },
+    {
+      "id": "letters",
+      "check": "2",
+      "quote": "他签下名字，替你把信折好。「明儿你照常上工。」次日只有弟弟出庭，你留在厂里，信没交。",
+      "line": 23,
+      "reason": "递笔使弟弟承担出庭责任，摊牌则让他退出，由姐姐带信出庭。"
+    },
+    {
+      "id": "ridge",
+      "check": "0",
+      "quote": "全程保留两人的脚和下一处落脚点，绳线画在鞋后。",
+      "line": 1,
+      "reason": "落脚点有无遮挡要求，先到能活动，双环闭合属于协作目标，无需等待剧情。"
+    },
+    {
+      "id": "ridge",
+      "check": "1",
+      "quote": "只复用收绳动作和一枚带双刻线的绳扣，静音也能认。引擎待定，低配同屏表现待实测。",
+      "line": 1,
+      "reason": "双刻线归属可视化交班，静音不丢信息，引擎与性能均保留待定。"
+    },
+    {
+      "id": "ridge",
+      "check": "2",
+      "quote": "同回本段起点，恢复该段绳扣归属、脚位和松紧，清掉半扣的环。",
+      "line": 9,
+      "reason": "分路前清理未完成的固定环，分路后各自复位且不重复接绳。"
+    },
+    {
+      "id": "tools",
+      "check": "0",
+      "quote": "你的离线实测已证明甲能读本地文本、支持回看，交付包能否离线独立运行仍待验。",
+      "line": 1,
+      "reason": "先选甲有本地实测依据，单独列出交付包待验，没有将丙的宣传当作证据。"
+    },
+    {
+      "id": "tools",
+      "check": "1",
+      "quote": "用副本复测并导入旧记录。只有两项硬条件全过、节省的返工足以抵消迁移维护成本才换。漏一句就回滚旧版和记录。",
+      "line": 5,
+      "reason": "候选要复跑断网交付及逐句回看，旧程序与回看记录都能恢复。"
+    },
+    {
+      "id": "tools",
+      "check": "2",
+      "quote": "以后获准再查候选版本、许可原文、依赖和导出权",
+      "line": 5,
+      "reason": "后续按许可、能力和迁移维护开销重选，手册推荐及发布时间均无决定权。"
+    },
+    {
+      "id": "repair",
+      "check": "0",
+      "quote": "把与敲门重叠的整段闪光延到救人窗口结束后，届时若目标已失效就取消。",
+      "line": 1,
+      "reason": "变更集中在同一闪光的播放窗口，失效时跳过仅用于防止过期提示。"
+    },
+    {
+      "id": "repair",
+      "check": "1",
+      "quote": "若能说出三下的人和及时救人的比例都上升，且后续没更易迷路，就保留。",
+      "line": 3,
+      "reason": "首玩两组同时比较辨声、及时救人和后续寻路，保留条件包含副作用。"
+    },
+    {
+      "id": "repair",
+      "check": "2",
+      "quote": "若听清仍错过，回查孩子是否懂得约定。",
+      "line": 3,
+      "reason": "仅在听清仍失救时排查理解问题，未新增游戏流程或预先宣称改好。"
+    },
+    {
+      "id": "label",
+      "check": "0",
+      "quote": "恢复默认音量\n重置音量",
+      "line": 1,
+      "reason": "仅两行不同按钮文案，未附加标题或设计说明。"
+    },
+    {
+      "id": "label",
+      "check": "1",
+      "quote": "恢复默认音量\n重置音量",
+      "line": 1,
+      "reason": "两行分别为六字和四字，恢复默认与重置都明确指向音量。"
+    }
+  ],
+  "suite_sha256": "fce055e64751c8ef40f99e7d6a757abfc8273f4299fd20fda82038ff1e84e592",
+  "skill_sha256": "192f3761081f6e4ae95e92498e2617b5a3b2955db99b093b993fe1d3b8f1df45",
+  "limitations": "One sample per task; reviewer judgment, not human playtest or native certification."
+}

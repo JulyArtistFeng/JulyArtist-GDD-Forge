@@ -38,10 +38,38 @@ def audit(data):
         if not ok:
             errors.append(message)
 
+    def valid_id(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    def refs(row, key, owner):
+        values = row.get(key, [])
+        if not isinstance(values, list) or not all(map(valid_id, values)):
+            errors.append(f"{owner}: {key} must be a list of nonempty IDs")
+            return []
+        require(len(values) == len(set(values)), f"{owner}: duplicate reference in {key}")
+        return values
+
+    if not isinstance(data, dict):
+        return ["manifest must be an object"], [], {}
+    for key in ("story_bible", "qa_policy", "localization", "narrative_policy"):
+        require(isinstance(data.get(key, {}), dict), f"{key} must be an object")
+    for key in ("chapters", "scenes", "characters", "quests"):
+        rows = data.get(key)
+        require(isinstance(rows, list) and all(isinstance(x, dict) for x in rows),
+                f"{key} must be a list of objects")
+    if errors:
+        return errors, warnings, {}
+
+    policy = data.get("narrative_policy", {})
+    for key, value in policy.items():
+        require(key in ("choices", "antagonist") and type(value) is bool,
+                f"invalid narrative_policy.{key}")
     bible = data.get("story_bible", {})
     for field in ("theme_question", "world_canon_ref", "protagonist_arc",
                   "antagonist_plan", "continuity_ledger_ref", "ending_states"):
-        require(bool(bible.get(field)), f"story_bible.{field} is required")
+        if field == "antagonist_plan" and policy.get("antagonist") is False and field not in bible:
+            continue
+        require(valid_id(bible.get(field)) if field == "antagonist_plan" else bool(bible.get(field)), f"story_bible.{field} is required")
 
     chapters = data.get("chapters", [])
     scenes = data.get("scenes", [])
@@ -50,10 +78,11 @@ def audit(data):
     require(bool(chapters), "at least one chapter is required")
 
     chapter_index = {}
+    chapter_scenes = {}
     for i, chapter in enumerate(chapters):
         cid = chapter.get("chapter_id")
-        require(bool(cid), f"chapters[{i}] is missing chapter_id")
-        if not cid:
+        require(valid_id(cid), f"chapters[{i}] is missing chapter_id")
+        if not valid_id(cid):
             continue
         require(cid not in chapter_index, f"duplicate chapter_id: {cid}")
         chapter_index[cid] = chapter
@@ -61,8 +90,11 @@ def audit(data):
                       "reveal", "choice", "cost", "aftermath", "exit_hook",
                       "non_boss_conflict", "relationship_change", "conflict_type",
                       "emotional_register"):
-            require(bool(chapter.get(field)), f"{cid}: {field} is required")
-        require(bool(chapter.get("scene_ids")), f"{cid}: scene_ids must not be empty")
+            if field == "choice" and policy.get("choices") is False and field not in chapter:
+                continue
+            require(valid_id(chapter.get(field)) if field == "choice" else bool(chapter.get(field)), f"{cid}: {field} is required")
+        chapter_scenes[cid] = refs(chapter, "scene_ids", cid)
+        require(bool(chapter_scenes[cid]), f"{cid}: scene_ids must not be empty")
 
     for left, right in zip(chapters, chapters[1:]):
         if (left.get("conflict_type") and left.get("conflict_type") == right.get("conflict_type")
@@ -75,48 +107,63 @@ def audit(data):
     scene_index = {}
     for i, scene in enumerate(scenes):
         sid = scene.get("scene_id")
-        require(bool(sid), f"scenes[{i}] is missing scene_id")
-        if not sid:
+        require(valid_id(sid), f"scenes[{i}] is missing scene_id")
+        if not valid_id(sid):
             continue
         require(sid not in scene_index, f"duplicate scene_id: {sid}")
         scene_index[sid] = scene
         cid = scene.get("chapter_id")
-        require(cid in chapter_index, f"{sid}: chapter_id does not resolve")
+        if valid_id(cid) and cid in chapter_index:
+            require(sid in chapter_scenes[cid], f"{sid}: not listed in owning chapter {cid}")
+        require(valid_id(cid) and cid in chapter_index, f"{sid}: chapter_id does not resolve")
         for field in ("purpose", "entry_state", "turn", "consequence", "exit_state"):
             require(bool(scene.get(field)), f"{sid}: {field} is required")
     for cid, chapter in chapter_index.items():
-        for sid in chapter.get("scene_ids", []):
+        for sid in chapter_scenes[cid]:
             require(sid in scene_index, f"{cid}: unknown scene_id {sid!r}")
             if sid in scene_index:
                 require(scene_index[sid].get("chapter_id") == cid,
                         f"{cid}: scene {sid} belongs to a different chapter")
 
     quest_index = {}
+    choice_ids = set()
     graph = {}
     for i, quest in enumerate(quests):
         qid = quest.get("quest_id")
-        require(bool(qid), f"quests[{i}] is missing quest_id")
-        if not qid:
+        require(valid_id(qid), f"quests[{i}] is missing quest_id")
+        if not valid_id(qid):
             continue
         require(qid not in quest_index, f"duplicate quest_id: {qid}")
         quest_index[qid] = quest
-        graph[qid] = list(quest.get("prerequisite_quest_ids", []))
+        graph[qid] = refs(quest, "prerequisite_quest_ids", qid)
+        for link in refs(quest, "main_story_links", qid):
+            require(link in chapter_index, f"{qid}: main_story_links unknown chapter {link!r}")
+        require(valid_id(quest.get("quest_type")), f"{qid}: invalid quest_type")
         for dep in graph[qid]:
             require(dep != qid, f"{qid}: cannot depend on itself")
         for field in ("quest_type", "trigger", "objective_contract", "fail_state"):
             require(bool(quest.get(field)), f"{qid}: {field} is required")
-        if quest.get("quest_type") in {"mainline", "character_story", "world_story"}:
+        if quest.get("quest_type") in ("mainline", "character_story", "world_story"):
             contribution = any(quest.get(k) for k in (
                 "main_story_links", "character_changes", "world_state_changes", "theme_questions"
             ))
             require(contribution, f"{qid}: narrative quest has no recorded narrative contribution")
-        for choice in quest.get("choice_points", []):
-            require(bool(choice.get("choice_id")), f"{qid}: choice point is missing choice_id")
+        points = quest.get("choice_points", [])
+        if not isinstance(points, list):
+            errors.append(f"{qid}: choice_points must be a list")
+            points = []
+        for choice in points:
+            if not isinstance(choice, dict) or not valid_id(choice.get("choice_id")):
+                errors.append(f"{qid}: choice point is missing choice_id")
+                continue
+            ident = choice["choice_id"]
+            require(ident not in choice_ids, f"{qid}: duplicate choice_id {ident}")
+            choice_ids.add(ident)
             require(bool(choice.get("immediate_feedback")),
                     f"{qid}: choice {choice.get('choice_id')} lacks immediate_feedback")
             if not choice.get("delayed_feedback"):
                 warnings.append(f"{qid}: choice {choice.get('choice_id')} has no delayed_feedback")
-        if quest.get("quest_type") in {"character_story", "world_story"}:
+        if quest.get("quest_type") in ("character_story", "world_story"):
             require(bool(quest.get("miss_compensation")),
                     f"{qid}: optional narrative quest must define miss_compensation")
 
@@ -128,20 +175,30 @@ def audit(data):
         errors.append(f"quest prerequisite cycle includes {qid}")
 
     min_lines = data.get("qa_policy", {}).get("min_voice_sample_lines", 12)
+    if type(min_lines) is not int or min_lines < 1:
+        errors.append("min_voice_sample_lines must be a positive integer")
+        min_lines = 12
     character_index = {}
     for i, character in enumerate(characters):
         char_id = character.get("character_id")
-        require(bool(char_id), f"characters[{i}] is missing character_id")
-        if not char_id:
+        require(valid_id(char_id), f"characters[{i}] is missing character_id")
+        if not valid_id(char_id):
             continue
         require(char_id not in character_index, f"duplicate character_id: {char_id}")
         character_index[char_id] = character
         voice = character.get("voice_profile", {})
+        if not isinstance(voice, dict):
+            errors.append(f"{char_id}: voice_profile must be an object")
+            continue
+        require(type(character.get("has_dialogue", True)) is bool, f"{char_id}: invalid has_dialogue")
         if character.get("has_dialogue", True):
             for field in ("sentence_rhythm", "vocabulary", "address_terms", "avoidances",
                           "knowledge_boundary"):
                 require(bool(voice.get(field)), f"{char_id}: voice_profile.{field} is required")
             lines = character.get("dialogue_sample_lines", [])
+            if not isinstance(lines, list):
+                errors.append(f"{char_id}: dialogue_sample_lines must be a list")
+                continue
             if len(lines) < min_lines:
                 warnings.append(
                     f"{char_id}: only {len(lines)} dialogue sample lines; "

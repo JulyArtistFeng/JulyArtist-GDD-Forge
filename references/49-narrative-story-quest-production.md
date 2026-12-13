@@ -4,6 +4,8 @@
 
 Prevent a strong premise and a handful of excellent scenes from being mistaken for a complete story. This module turns story intent into a maintainable, playable narrative package with traceable cause, character change, quest consequences and coverage.
 
+For a linear, environmental or non-adversarial work, preserve its form. Apply the choice and antagonist requirements below only when relevant. Use an authored change instead of a forced choice, and a pressure or passage of time in place of a villain. For chapter-based manifests see [58](58-applicability-and-platform-contracts.md). For non-chapter works test actual cues and transitions without inventing chapters.
+
 ## 1. N0–N3 completion contract
 
 - **N0 — Concept:** theme question, player fantasy, narrative pillars, tone, dramatic promise and anti-promises.

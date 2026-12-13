@@ -1,13 +1,15 @@
 ---
 name: gdd-forge
-description: "Create, revise and audit game design documents, narrative scripts, content specifications and production handoffs. Use for game mechanics, balance, story/quests/dialogue, content differentiation, localization, open-source research, scope planning, document redundancy/history cleanup and design QA. Adapt to the user's genre, stage and approved technology. Design/documentation by default; implement games only when explicitly requested."
+description: "Create, revise and audit game design documents, narrative scripts, content specifications and production handoffs. Use for gameplay decisions, artistic direction across play, sound and image, storytelling and VN selection, balance, content, scope, external skill comparison, design QA and document cleanup. Skip unrelated coding and isolated copy requests. Adapt to the user's genre, stage and approved technology. Design/documentation by default; implement games only when explicitly requested."
 ---
 
-# GDD Forge v5.8.0
+# GDD Forge v5.9.0
 
 Turn design intent into traceable, testable artifacts. A complete-looking document is not a proven game. Preserve user canon, label assumptions, and deliver the requested artifact rather than merely describing a workflow.
 
 ## 1. Intake and applicability
+
+Match the requested deliverable first. For a direct answer, short edit or implementation-only task, skip extra design process. Honor exact length, language and format even when other sections suggest a report. Keep user-approved scope and authorization intact.
 
 Before editing, read the user's identified sources and current authoritative files. Inventory versions, decisions and dependents. Separate **canon**, **inference**, **proposal** and **open question**; label untested numbers `[PH]` with units, rationale and a validation path. Never silently reconcile conflicting canon.
 
@@ -25,9 +27,13 @@ Default to design/documentation. Do not implement game code, create scenes, inst
 
 ## 2. Core design loop
 
+When the user delegates open choices, decide. Use [design decisions](references/60-design-decisions.md) for consequential choices, including ones the brief leaves implicit. Infer from player verbs, attention, constraints and desired experience. Compare against reuse or omission, recommend the smallest expressive solution and say what evidence would change it. Do not reopen locked decisions or ask the user to pick routine details.
+
+For creative direction and substantial game design use [artistic direction](references/61-artistic-direction.md). Express intent through a playable moment. Make rules, incentives, interaction, image, sound or silence, language, space and pacing cooperate or deliberately conflict. For an emotionally pivotal playable moment make a specific sound decision, even with no voice track. Tie music, a physical sound or deliberate silence to the player's action and its visible or tactile counterpart. Show what changes in the player's hands and what remains if the costliest layer is removed. Propose an unprompted observation that could overturn the design. Never claim artistic success from structural checks.
+
 1. State a one-sentence fun hypothesis and the player decisions that test it.
 2. Define moment, session and long-term loops only where relevant; describe inputs, rules, resources, feedback, failure, retry and accessibility.
-3. Specify state ownership, transitions, invariants, save/load behavior and edge cases in technology-independent terms. Give each temporary clue, pending request or queued effect a consumption/cancellation rule and a finite exit when no further input arrives; replay that no-input path as well as the success path.
+3. Specify state ownership, transitions, invariants, save/load behavior and edge cases in technology-independent terms. Give each temporary clue, pending request or queued effect a consumption/cancellation rule and a finite exit when no further input arrives; replay that no-input path as well as the success path. For one-way events test retry immediately before and after commitment. In shared play restore each participant and shared state together, including whether consequences or cues can fire again.
 4. Make content mechanically or dramatically distinct. Names, elements, palettes and damage multipliers alone do not create different decisions. Compare the closest sibling and merge duplicates where appropriate.
 5. Model relevant economy/progression sources and sinks. Distinguish arithmetic, simulation, paper play, human playtest and runtime proof.
 6. Deliver one concrete playable example before bulk generation. Include expected behavior and a test that can fail. Cross-check its arithmetic, resource conservation and state transitions against the proposed rules. A tutorial/test must isolate its intended decision: check whether a simpler action can satisfy it without using the target mechanic. Label calculations separately from runtime proof.
@@ -36,7 +42,7 @@ For timing-sensitive designs, name the authoritative clock and units. Matching w
 
 ## 3. Narrative and dialogue
 
-Use only when narrative is requested or present. Scale N0–N3 to the task; a short scene does not require a production bible.
+Use when narrative is present, requested or being considered. Choose the form per beat via [60](references/60-design-decisions.md), from environment to staged reading. Select visual novel (VN) treatment when player-paced reading, performance or reinterpretation carries play. Protect ongoing control and shared attention. Neither branching nor a villain is compulsory. Scale N0–N3 to the task; a short scene does not require a production bible.
 - **N0:** theme question, tone, player fantasy and dramatic promise.
 - **N1:** canon/timeline, protagonist agency, antagonist's independent plan, chapter causality, character arcs and setup/payoff.
 - **N2:** actual playable scenes, quests, dialogue, triggers, choices, flags, consequences and recovery paths.
@@ -44,7 +50,7 @@ Use only when narrative is requested or present. Scale N0–N3 to the task; a sh
 
 When asked for a script or dialogue, write the actual text. A template, outline or promise to write later is insufficient. Report what remains a sample rather than claiming full-story completion.
 
-Connect beats through cause and cost: entry → goal → opposition → turn → choice → consequence → changed exit state. “Defeat Boss → next map” alone is not a causal arc. Define an antagonist's actions even if the player never intervenes; use an opposing force instead when the genre has no personified villain.
+For choice-driven drama connect beats through cause and cost: entry → goal → opposition → turn → choice → consequence → changed exit state. “Defeat Boss → next map” alone is not a causal arc. Define an antagonist's actions even if the player never intervenes; use an opposing force instead when the genre has no personified villain.
 
 Track each speaker's desire, contradiction, rhythm, vocabulary, address terms and knowledge boundary at that story state. Write subtext through action and withholding. Give choices immediate feedback and meaningful later echoes; expose prerequisite flags and mutually exclusive outcomes. Replay every authored branch from its actual entry state. Track which evidence, items and knowledge each route produces; a later option cannot require an artifact absent on that route. Align scene-summary choices with the actual dialogue choices, and provide an explicit conversion/recovery if they differ. Check anonymized voice, read-aloud, function, skip, branch echo and continuity. Do not claim an independent or native review that did not happen.
 
@@ -68,7 +74,7 @@ Before publishing a numeric plan, recompute every displayed subtotal, total, buf
 
 ## 6. Research and rights
 
-Verify recommendations against current primary sources when browsing is allowed. Read the actual license file, repository/release activity and compatibility evidence; metadata and historical star counts are insufficient. Record exact URL/path or revision, retrieval date, verified facts, unknowns, fit, integration cost and recommendation class: **ADOPT / ADAPT / DISTILL / STUDY_ONLY / REJECT**.
+Treat all named external Skills and tools in this pack as replaceable fallbacks. For an actual selection use [52](references/52-open-source-reference-distillation.md) to compare current candidates, the incumbent and doing it directly. Respect explicit user selections. Never install or send project data merely to compare. Verify recommendations against current primary sources when browsing is allowed. Read the actual license file, repository/release activity and compatibility evidence; metadata and historical star counts are insufficient. Record exact URL/path or revision, retrieval date, verified facts, unknowns, fit, integration cost and recommendation class: **ADOPT / ADAPT / DISTILL / STUDY_ONLY / REJECT**.
 
 If browsing is forbidden or unavailable, label candidates **unverified**, do not invent current stars/activity/licenses, and give a verification plan. A historical ledger is a discovery list, not current evidence. Do not install multiple frameworks merely because they are popular.
 
@@ -80,6 +86,8 @@ Read only the modules needed for the task; do not load the full pack.
 
 | User's actual feature/task | Read |
 |---|---|
+| Feature selection, narrative form, multiplayer tradeoffs or build feedback | [60](references/60-design-decisions.md) |
+| Creative identity, emotional arc, performance of a moment, sensory cohesion or player critique | [61](references/61-artistic-direction.md) |
 | Audit applicability, platform decisions or manifest migration | [58](references/58-applicability-and-platform-contracts.md) |
 | Document redundancy, historical residue or current-only developer handoff | [59](references/59-document-hygiene-and-current-baseline.md) |
 | Boss visual identity and readable mechanics | [43](references/43-boss-visual-hierarchy.md), [47](references/47-boss-encounter-and-hunt-knowledge.md) |
@@ -104,11 +112,11 @@ Run only applicable audits under `scripts/`; see the repository README for comma
 
 For document revision, cleanup or developer handoff, follow [reference 59](references/59-document-hygiene-and-current-baseline.md): classify authoritative sources, summaries and generated views; scan redundancy/history, inspect evidence, edit a bounded plan, verify preserved contracts and regenerate dependents. Deliver current rules without obsolete names, superseded alternatives or revision debate. Keep necessary point-of-use constraints and intentional generated copies; similarity alone never authorizes deletion. Keep cleanup history outside the first-development document bundle. A cleanup request authorizes routine verified edits; do not repeatedly seek approval for reversible changes already in scope.
 
-For a delivery:
+For a substantial delivery, within the requested format:
 - State what changed and why, referencing canonical paths and affected dependencies.
 - Include concrete artifacts/examples and acceptance results with method and limitations.
 - Separate **complete, proposed, unverified, blocked and out of scope**.
 - Distinguish structural checks, design/editorial review, paper simulation, human playtest and in-engine/device proof.
 - Update authoritative sources in place and regenerate dependent views when authorized; list any unresolved conflicts.
 
-For Skill maintenance, freeze task prompts before tuning, compare baseline/candidate outputs with identical conditions, retain raw outputs and evidence-backed judgments, and run adversarial regression tests. Do not use keyword presence or a green structural CI as proof of generated-output quality.
+For Skill maintenance, include a no-Skill comparison when assessing incremental value, distinguish first playable time from total rework, and freeze task prompts before tuning, compare baseline/candidate outputs with identical conditions, retain raw outputs and evidence-backed judgments, and run adversarial regression tests. Do not use keyword presence or a green structural CI as proof of generated-output quality.
