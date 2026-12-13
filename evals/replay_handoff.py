@@ -12,7 +12,23 @@ from scripts.handoff_check import audit
 
 def main():
     expected = read_json(ROOT / "evals/handoff-snapshot.json")
-    require(skill_snapshot(ROOT)["sha256"] == expected["skill"], "skill drift")
+    from replay_feedback import handoff_files, fingerprint
+    from scripts.release_window import evaluate
+    require(fingerprint(handoff_files())["sha256"] == expected["skill"], "6.0 source")
+    current = read_json(ROOT / "evals/release-planning.json")
+    require(skill_snapshot(ROOT)["sha256"] == current["skill"], "6.1 source")
+    for p, sha in current["evidence"].items():
+        require(digest((ROOT / p).read_bytes()) == sha, p)
+    a = dict(id="first", start="2028-02-27", days=3, source="fiction")
+    b = dict(a, id="second", days=2)
+    require(evaluate([a, b])["bound"] == "2028-03-01", "parallel waits")
+    require(evaluate([a, dict(b, start=None)])["bound"] is None, "missing date")
+    for bad in ([a, a], [dict(a, days=True)]):
+        try:
+            evaluate(bad)
+        except ValueError:
+            continue
+        raise ValueError("invalid calendar accepted")
     for p, sha in expected["evidence"].items():
         require(digest((ROOT / p).read_bytes()) == sha, p)
     source = ROOT / "examples/handoff"

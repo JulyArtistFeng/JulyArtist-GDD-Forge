@@ -1,13 +1,15 @@
 ---
 name: gdd-forge
-description: "Create, revise and audit game design documents, narrative scripts, content specifications and production handoffs, including final baselines, migration and readiness checks. Use for original twists on familiar play, feature restraint, gameplay decisions, artistic direction across play, sound and image, environmental motion, VFX and sound cues, asset selection, storytelling and VN selection, balance, content, scope, external skill comparison, design QA and document cleanup. Use during development to diagnose gameplay regressions, interpret playtests, decide when to expand or stop and verify changes. Skip unrelated coding and isolated copy requests. Adapt to the user's genre, stage and approved technology. Design/documentation by default; implement games only when explicitly requested."
+description: "Create, revise and audit game design documents, narrative scripts, content specifications and production handoffs, including release planning, rendering budgets, final baselines, migration and readiness checks. Use for original twists on familiar play, feature restraint, gameplay decisions, artistic direction across play, sound and image, environmental motion, VFX and sound cues, asset selection, storytelling and VN selection, balance, content, scope, external skill comparison, design QA and document cleanup. Use during development to diagnose gameplay regressions, interpret playtests, decide when to expand or stop and verify changes. Skip unrelated coding and isolated copy requests. Adapt to the user's genre, stage and approved technology. Design/documentation by default; implement games only when explicitly requested."
 ---
 
-# GDD Forge v6.0.0
+# GDD Forge v6.1.0
 
 Turn design intent into traceable, testable artifacts. A complete-looking document is not a proven game. Preserve user canon, label assumptions, and deliver the requested artifact rather than merely describing a workflow.
 
 ## 1. Intake and applicability
+
+For a store launch, demo boundary or performance-sensitive signature scene, read [release and rendering](references/67-release-and-rendering.md). Use only the applicable section.
 
 For a final baseline, takeover or migration use [production handoff](references/66-production-handoff.md). The v6 handoff changes what counts as delivered. Resolve one source per fact, separate a stable identity from executable coverage, and demonstrate a complete playable dependency chain before claiming readiness. Distinguish ready to implement a named slice, ready to integrate all content, and verified in the target build. Report specific blocking gaps at their actual scope. Never discard accepted canon or declare a whole game ready by counting rows. Short requests still receive short answers.
 

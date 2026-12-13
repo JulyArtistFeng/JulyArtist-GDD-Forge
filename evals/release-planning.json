@@ -1,0 +1,10 @@
+{
+  "skill": "2a38bec5b38764a7c0efb1e7dc0fc123b3bb12e8b78a8d537932b45603c208d7",
+  "evidence": {
+    "evals/REPORT-v6.1.0.md": "b6e928e8f0ae3373701396ce825dbda5580d5108341718e35da4a487bdedb25b",
+    "examples/handoff/handoff.json": "d3d34c47c32be0570cbb26d437cc9cc273f2f9d5df543ef1fe3f9549dbb8f806",
+    "examples/handoff/receipt.json": "bc94511f821b8d1d4d9eb65dc57b12717518ddc31b62267bdedbab9509ebc2df",
+    "examples/handoff/recording.json": "7aea6ac7243c5ed6d20e8d4b29197a80d1c579c8252fdc0f0cf5867edda66599",
+    "examples/handoff/signal.json": "2478e90ff9d3aa7513ed45de4fa44872809d2586be7370172de4053fd253fb6c"
+  }
+}

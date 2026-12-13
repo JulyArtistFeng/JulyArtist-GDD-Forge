@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.1.0 · Release planning and rendering budgets
+
+- Plan store evidence, demo scope, independent platform launches and recovery alongside production.
+- Check overlapping calendar windows with unknown-date handling.
+- Translate procedural motion references into art inputs, fallback tiers and measurable tests.
+
+
 ## 6.0.0 — 2026-12-14
 
 - Change the final production handoff contract. Tie every readiness claim to its implementation, integration or runtime scope. Retain prior authoring and audit tools.

@@ -11,8 +11,16 @@ from scripts.skill_eval import digest, read_json, require, skill_snapshot
 from replay_direction import fingerprint
 
 
-def feedback_files():
+def handoff_files():
     files = skill_snapshot(ROOT)["files"].copy()
+    for name in ("references/67-release-and-rendering.md", "scripts/release_window.py"):
+        del files[name]
+    files["SKILL.md"] = digest((HERE / "snapshots/handoff-release.md").read_bytes())
+    return files
+
+
+def feedback_files():
+    files = handoff_files()
     for name in ("references/66-production-handoff.md", "scripts/handoff_check.py",
                  "scripts/tests/test_handoff.py"):
         del files[name]
