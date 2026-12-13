@@ -2,9 +2,9 @@
 
 **从一句游戏创意，到玩家手里真正发生的那一刻。**
 
-GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设计助手。把点子变成可玩的规则、剧情台本、视听方案和可验收的开发任务，帮助 AI 编程助手追查玩法回归、保护旧存档、控制制作规模。引擎中立，按需使用。v5.12.0 新增环境动效、音画反馈与关键提示检查。
+GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设计助手。把点子变成可玩的规则、剧情台本、视听方案和可验收的开发任务，帮助 AI 编程助手追查玩法回归、保护旧存档、控制制作规模。引擎中立，按需使用。v6.0.0 引入分阶段开发交付和依赖检查。
 
-[开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [评测与局限](evals/REPORT-v5.12.0.md) · [English guide](#english-guide) · [MIT](LICENSE)
+[开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [评测与局限](evals/REPORT-v6.0.0.md) · [English guide](#english-guide) · [MIT](LICENSE)
 
 ## 可以拿它做什么
 
@@ -51,7 +51,20 @@ GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设计助手。
 3. 给出目标、不可改的内容、现在所处的阶段和想收到的成果。已定的引擎和平台继续沿用，没定就先保持开放。可只要一段对白、一个玩法或一次开发审查。
 4. 只读设计无需安装 Python 或其他 Skill。运行下方工具时使用 Python 3.12 或更新版本。外部推荐均可替换，采用前重新核对许可、维护情况、兼容性与切换成本。
 
-## v5.12.0 更新
+## v6.0.0 · 怎样判断可以开工
+
+“已完成”在 v6 必须说清对哪个阶段成立。**能开始写第一个系统、全量数据可接入、已经在目标设备上跑通**，分别需要不同证据。进入正式交付时，AI 要给出唯一入口、事实归属、稳定 ID、依赖、可失败的验收、恢复路径与未覆盖范围。普通创意或短文案依旧可以直接回答。
+
+例如音乐游戏能通过一个和弦开门。重复弹奏和读档都不应多开一次门。规则测试通过后，程序可以先做逻辑，最终混音仍要等实际试听。下面的第一个命令只检查规则目标，第二个检查完整交付并按设计返回 1。
+
+```sh
+python scripts/handoff_check.py examples/handoff/handoff.json --target rules
+python scripts/handoff_check.py examples/handoff/handoff.json
+```
+
+**从 5.x 升级** 保留项目已有 ID、引擎、资产和测试。按[交付与迁移说明](references/66-production-handoff.md)在副本上整理权威来源。旧版检查仍可用，原来一句“全部通过”不能直接转成 v6 的跨阶段结论。机器清单可选，无需重写已有工程。
+
+## v5.12.0 环境与视听
 
 **风吹过树林时，树叶可以动。玩家正靠一片叶子的颤动找路时，整片林子一起动就会淹没线索。**
 
@@ -90,7 +103,9 @@ python scripts/trace_check.py examples/probes/bridge.json examples/probes/bridge
 
 GDD-Forge helps AI assistants turn a game idea into playable rules, scenes, audiovisual direction and implementation tasks. Use it throughout development to review a change against the intended player experience, compare recorded behavior and test recovery after interruption. It respects approved technology and scope. Request code changes explicitly. Start with [the entry point](SKILL.md) and load only the references relevant to your task.
 
-Version 5.12 adds [environmental motion, audiovisual feedback and asset decisions](references/65-environment-and-feedback.md). Test overlapping accessibility and quality settings with a small [cue availability checker](scripts/cue_check.py). No engine or external library is required.
+Version 6 changes the production handoff. Separate readiness to implement a slice, full integration and verified play on actual devices. See [migration](references/66-production-handoff.md) and the [scoped example](examples/handoff/handoff.json). Existing validators remain available.
+
+Version 5.12 added [environmental motion, audiovisual feedback and asset decisions](references/65-environment-and-feedback.md). Test overlapping accessibility and quality settings with a small [cue availability checker](scripts/cue_check.py). No engine or external library is required.
 
 Version 5.11 added [creative judgment](references/64-creative-judgment.md) and ordered trace comparison. Keep a moment that works, repair a specific gap, or spend more where scale is essential. For a small, well-specified programming task, direct implementation may be enough. The [previous coding trial](evals/REPORT-v5.10.0.md) found 412 successful transition checks in each arm. It established no general speed advantage.
 
@@ -134,9 +149,10 @@ Without the development dependency, schema unit tests explicitly skip. CI instal
 
 ## Evaluation
 
-Read the [procedure](evals/README.md) and [v5.12 scope](evals/REPORT-v5.12.0.md). To verify retained evidence and run the original programming exercise use the following commands.
+Read the [procedure](evals/README.md) and [v6.0 scope](evals/REPORT-v6.0.0.md). To verify retained evidence and run the original programming exercise use the following commands.
 
 ```sh
+python evals/replay_handoff.py
 python evals/replay_feedback.py
 python evals/replay_judgment.py
 python evals/replay_direction.py
@@ -149,12 +165,12 @@ Historical reviews use the sources that produced them. These commands never gene
 
 ## Layout
 
-For this release, a main-branch push whose commit message contains `[release v5.12.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
+For this release, a main-branch push whose commit message contains `[release v6.0.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
 
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | Compact entry and conditional routing |
-| `references/43–65` | Specialized design, narrative, research, workflow, applicability document hygiene, feature selection, artistic direction, invention, play trials, creative judgment and environmental feedback |
+| `references/43–66` | Specialized design, narrative, research, workflow, applicability document hygiene, feature selection, artistic direction, invention, play trials, creative judgment and environmental feedback |
 | `references/schemas`, `references/templates` | Data contracts and optional authoring starters |
 | `scripts`, `scripts/tests` | Auditors, eval runner, distribution checks and regressions |
 | `examples` | Legacy manifests and small playable models |

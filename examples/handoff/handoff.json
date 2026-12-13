@@ -1,0 +1,38 @@
+{
+  "format": "gdd-handoff/1",
+  "units": [
+    {
+      "id": "audition",
+      "owner": "progress",
+      "requires": [],
+      "artifacts": {
+        "signal.json": "2478e90ff9d3aa7513ed45de4fa44872809d2586be7370172de4053fd253fb6c",
+        "receipt.json": "bc94511f821b8d1d4d9eb65dc57b12717518ddc31b62267bdedbab9509ebc2df"
+      },
+      "evidence": "receipt.json",
+      "acceptance": "one unlock",
+      "recovery": "restore last phrase"
+    },
+    {
+      "id": "listening",
+      "owner": "sound",
+      "requires": [
+        "audition"
+      ],
+      "artifacts": {
+        "recording.json": "7aea6ac7243c5ed6d20e8d4b29197a80d1c579c8252fdc0f0cf5867edda66599"
+      },
+      "evidence": null,
+      "acceptance": "hear pickup after retry",
+      "recovery": "use a dry count-in"
+    }
+  ],
+  "targets": {
+    "rules": [
+      "audition"
+    ],
+    "package": [
+      "listening"
+    ]
+  }
+}

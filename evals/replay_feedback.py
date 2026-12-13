@@ -11,8 +11,19 @@ from scripts.skill_eval import digest, read_json, require, skill_snapshot
 from replay_direction import fingerprint
 
 
-def previous_files():
+def feedback_files():
     files = skill_snapshot(ROOT)["files"].copy()
+    for name in ("references/66-production-handoff.md", "scripts/handoff_check.py",
+                 "scripts/tests/test_handoff.py"):
+        del files[name]
+    files["SKILL.md"] = digest((HERE / "snapshots/feedback-release.md").read_bytes())
+    require(fingerprint(files)["sha256"] == read_json(HERE / "feedback-snapshot.json")["skill"],
+            "v5.12 source mismatch")
+    return files
+
+
+def previous_files():
+    files = feedback_files()
     for name in ("references/65-environment-and-feedback.md", "scripts/cue_check.py",
                  "scripts/tests/test_cue_check.py"):
         del files[name]
@@ -25,7 +36,7 @@ def previous_files():
 def main():
     previous_files()
     snapshot = read_json(HERE / "feedback-snapshot.json")
-    require(skill_snapshot(ROOT)["sha256"] == snapshot["skill"], "current source drift")
+    require(fingerprint(feedback_files())["sha256"] == snapshot["skill"], "feedback source drift")
     for path, sha in snapshot["evidence"].items():
         require(digest((ROOT / path).read_bytes()) == sha, "artifact changed: " + path)
     require(len(read_json(HERE / "feedback-prompts.json")) == 2, "wrong prompt count")

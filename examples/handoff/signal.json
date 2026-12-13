@@ -1,0 +1,13 @@
+{
+  "rule": "On the first correct chord, open the exit once.",
+  "inputs": [
+    "hit",
+    "hit",
+    "load"
+  ],
+  "exit_opens": [
+    1,
+    1,
+    1
+  ]
+}

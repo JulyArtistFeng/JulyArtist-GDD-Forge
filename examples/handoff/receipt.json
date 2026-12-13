@@ -1,0 +1,10 @@
+{
+  "unit": "audition",
+  "inputs": {
+    "signal.json": "2478e90ff9d3aa7513ed45de4fa44872809d2586be7370172de4053fd253fb6c"
+  },
+  "status": "pass",
+  "checks": [
+    "success, repeat and reload yield 1,1,1"
+  ]
+}

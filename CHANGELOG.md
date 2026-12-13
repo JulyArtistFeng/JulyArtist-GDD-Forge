@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.0.0 — 2026-12-14
+
+- Change the final production handoff contract. Tie every readiness claim to its implementation, integration or runtime scope. Retain prior authoring and audit tools.
+- Add a migration route for v5 packages, one canonical source per fact, shared permanent claims, explicit recovery and local failure isolation.
+- Add the optional gdd-handoff/1 manifest, file and receipt checks, dependency ordering, a deliberately incomplete example and regression tests.
+
 ## 5.12.0 — 2026-12-14
 
 - Tie environmental motion, effects and sound to player decisions. Protect useful silence, timing, contact and readable alternatives.
