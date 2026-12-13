@@ -1,0 +1,14 @@
+{
+  "vars": {"room": [0, 0, 3], "key": [0, 0, 1]},
+  "moves": {
+    "inspect": {"when": {"room": [0, 0]}, "add": {"room": 1, "key": 1}},
+    "skip": {"when": {"room": [0, 0]}, "add": {"room": 1}},
+    "recover": {"when": {"room": [1, 1], "key": [0, 0]}, "add": {"key": 1}},
+    "open": {"when": {"room": [1, 1], "key": [1, 1]}, "add": {"room": 2, "key": -1}},
+    "return": {"when": {"room": [1, 1], "key": [1, 1]}, "add": {"room": 1}}
+  },
+  "ends": {
+    "home": {"when": {"room": [3, 3]}, "goal": true},
+    "keeper": {"when": {"room": [2, 2]}, "goal": true}
+  }
+}

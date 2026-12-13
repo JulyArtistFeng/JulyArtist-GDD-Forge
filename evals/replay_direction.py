@@ -7,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
-from scripts.skill_eval import digest, read_json, require, score, skill_snapshot, write_json
+from scripts.skill_eval import digest, read_json, require, score, write_json
 
 SUITE = HERE / "direction.json"
 
@@ -52,7 +52,9 @@ def main():
                 (run / "prompts" / (cid + ".txt")).write_bytes((case["prompt"] + "\n").encode())
                 (run / "outputs" / (cid + ".md")).write_bytes(arm["outputs"][cid].encode())
             verify(run, snapshot)
-    current = skill_snapshot(ROOT)
+    current = read_json(HERE / "runs/v5.9.0/manifest.json")["skill"]
+    require(current["sha256"] == "58c1b8d8a8619ca5c7bdb6a72d9349188f8325dae447c257cf5b6f34a97a1c9b"
+            and current == fingerprint(current["files"]), "historical source snapshot drift")
     earlier = current["files"].copy()
     earlier["SKILL.md"] = digest((HERE / "snapshots/direction-initial.md").read_bytes())
     verify(HERE / "runs/direction-initial", fingerprint(earlier))
@@ -60,7 +62,7 @@ def main():
     full = HERE / "runs/direction-full"
     final = HERE / "runs/v5.9.0"
     verify(full, fingerprint(earlier))
-    require(verify(final, current) == "PASS", "current evaluation blocked")
+    require(verify(final, current) == "PASS", "v5.9.0 evaluation blocked")
     origin = read_json(full / "judgments.json")["cases"]
     retained = read_json(final / "judgments.json")["cases"]
     for prev, row in zip(origin, retained, strict=True):

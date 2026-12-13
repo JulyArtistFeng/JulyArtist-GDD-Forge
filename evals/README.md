@@ -1,6 +1,10 @@
 # Reproducing Skill Eval
 
-## Current direction evaluation
+## Invention and development
+
+See [5.10.0 results](REPORT-v5.10.0.md). Run `python evals/replay_invention.py` for judgments on invention.json, `python evals/trace_invention.py` for the paper traces and `python evals/dev-trial/replay.py` for the two checked-in implementations. The original rubric applies to every listed check and assigned dimension. The short classic request has two checks. Retain old failures. Developer fixtures use the Python standard library for reproducibility, with no stack prescription for game projects.
+
+## Historical direction evaluation
 
 Use [the direction suite](direction.json) with the same CLI and scoring anchors below, passing `--suite evals/direction.json`. The six cases cover all six dimensions. Five have three hard checks and the short button-label case has two. Quotes, minimum scores and dimension means use the original thresholds. Read [the report](REPORT-v5.9.0.md) for which comparisons were blind and which were fresh diagnostic retries. Run `python evals/replay_direction.py` for the local replay. No network or generation is needed. The control archive holds exact output text, including line endings. The direct condition has no Skill files. The excerpt condition uses only the stored excerpt.
 

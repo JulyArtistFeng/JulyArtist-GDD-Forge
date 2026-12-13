@@ -1,0 +1,48 @@
+{
+  "direct": [
+    {
+      "stage": 1,
+      "states": 11,
+      "transitions": 44,
+      "changed_lines": 27,
+      "sha256": "9873a63583e374e7155c3ecbc4ef6651addbc64086611b12877f1f672cde106a"
+    },
+    {
+      "stage": 2,
+      "states": 28,
+      "transitions": 112,
+      "changed_lines": 22,
+      "sha256": "c9ed667550986e8a929a02ba65189acc24a2d48228d0b936556ea4a46f439353"
+    },
+    {
+      "stage": 3,
+      "states": 64,
+      "transitions": 256,
+      "changed_lines": 16,
+      "sha256": "24a085598a7095f74cc70a5ab72f6707696ddebe935eeef4350f4007cb365994"
+    }
+  ],
+  "guided": [
+    {
+      "stage": 1,
+      "states": 11,
+      "transitions": 44,
+      "changed_lines": 27,
+      "sha256": "6f6a2367114ec80f6cb0ee22c4fa4d92910160c5c4cdad1d66df8a9c5d185698"
+    },
+    {
+      "stage": 2,
+      "states": 28,
+      "transitions": 112,
+      "changed_lines": 26,
+      "sha256": "39208ff2c1555dde3b36d072cda577fe7b6cc37095355fd7670eca4fc92d5594"
+    },
+    {
+      "stage": 3,
+      "states": 64,
+      "transitions": 256,
+      "changed_lines": 16,
+      "sha256": "e4942d793dec5aa975ebc239de02ec8e251aafb2553155693223a477dc0b6102"
+    }
+  ]
+}

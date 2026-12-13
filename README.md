@@ -1,14 +1,13 @@
-# GDD Forge v5.9.0
+# GDD Forge v5.10.0
 
 Evidence-driven game design, narrative production and documentation QA. GDD Forge creates concrete design artifacts and implementation handoffs; game implementation requires an explicit request.
 
-## What changed in 5.9
+## What changed in 5.10
 
-- [Choose features and staging](references/60-design-decisions.md) from player actions. A letter might call for an intimate visual novel scene. A shared climb may need a silent gesture that leaves both players in control.
-- [Direct the whole work](references/61-artistic-direction.md) through rules, image, sound, space, writing, pacing and interaction. Try the printable two-plate example. Compare the same moment with a layer removed and let uninstructed players describe the result.
-- [Reassess external skills](references/52-open-source-reference-distillation.md) against current alternatives and direct work. Names are replaceable fallbacks. No external skill is required.
-- Check chapter membership in both directions, main story links and choice identifiers. Linear or non-adversarial chapters can omit irrelevant requirements with an [explicit policy](references/58-applicability-and-platform-contracts.md).
-- Compare responses to six new prompts across four conditions. See [results and limits](evals/REPORT-v5.9.0.md). Earlier evaluation records stay available.
+- [Invent within a recognizable promise](references/62-original-play.md). Try a small change to a decision, rhythm or relationship. Keep the classic rules when requested. Give an open brief one concrete recommendation, a playable example and a reason to revert.
+- [Test small models](references/63-play-evidence.md). Check finite quest routes, resource strategies, traps, visual sheet geometry and change compatibility. Apply these selectively.
+- [Compare actual results](evals/REPORT-v5.10.0.md) across six design prompts and a separate three-stage implementation exercise. The previous [direction tests](evals/REPORT-v5.9.0.md) remain historical evidence.
+- Existing [artistic direction](references/61-artistic-direction.md), [feature selection](references/60-design-decisions.md), [dialogue craft](references/50-dialogue-voice-and-localization-qa.md) and [replaceable external skills](references/52-open-source-reference-distillation.md) remain available. No external skill, specific engine or platform is required.
 
 ## Use
 
@@ -39,6 +38,8 @@ Use UTF-8 Python I/O when running the evidence scorer on Windows (`$env:PYTHONUT
 ```bash
 python -m pip install -r requirements-dev.txt
 python scripts/repo_audit.py
+python scripts/play_probe.py --input examples/probes/key.json
+python scripts/play_probe.py --input examples/probes/orchard.json
 python -m compileall -q scripts
 python -m unittest discover -s scripts/tests -v
 python scripts/presentation_audit.py --input examples/presentation/lingyou-presentation.sample.json
@@ -53,25 +54,28 @@ Without the development dependency, schema unit tests explicitly skip. CI instal
 
 ## Skill evaluation
 
-See [procedure](evals/README.md), [rubric](evals/rubric.md) and [current report](evals/REPORT-v5.9.0.md). Run the current checks with:
+See [procedure](evals/README.md), [rubric](evals/rubric.md) and [current report](evals/REPORT-v5.10.0.md). Run the current checks with:
 
 ```bash
 python evals/replay_direction.py
+python evals/replay_invention.py
+python evals/dev-trial/replay.py
+python evals/trace_invention.py
 ```
 
 CI checks the current source snapshot, raw output hashes and review evidence. It also replays the historical [5.8.0 report](evals/REPORT-v5.8.0.md) and earlier failures. These replays never generate fresh model responses. Preserve byte-addressed sources and evidence. Source changes need a new evaluated snapshot.
 
 ## Layout
 
-For this release, a main-branch push whose commit message contains `[release v5.9.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
+For this release, a main-branch push whose commit message contains `[release v5.10.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
 
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | Compact entry and conditional routing |
-| `references/43–61` | Specialized design, narrative, research, workflow, applicability document hygiene, feature selection and artistic direction |
+| `references/43–63` | Specialized design, narrative, research, workflow, applicability document hygiene, feature selection, artistic direction, invention and play trials |
 | `references/schemas`, `references/templates` | Data contracts and optional authoring starters |
 | `scripts`, `scripts/tests` | Auditors, eval runner, distribution checks and regressions |
-| `examples` | Unmodified legacy sample manifests |
+| `examples` | Legacy manifests and small playable models |
 | `evals` | Prompts, rubric, original generated artifacts and evidence-backed reviews |
 | `.github/workflows/quality.yml` | Cross-platform Python and eval regression CI |
 

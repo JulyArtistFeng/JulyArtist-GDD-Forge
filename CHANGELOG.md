@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.10.0 — 2026-12-14
+
+- Choose a distinctive, testable action for an open brief and protect simple or locked rules. Check counterplay and reversion criteria.
+- Add bounded state exploration, resource-policy comparison and optional PNG header/anchor checks with independent fixtures.
+- Add paired design reviews, replayable counterexamples and an original headless development exercise with two rule changes and old saves.
+- Preserve the existing writing guidance, technology neutrality and replaceable external recommendations.
+
 ## 5.9.0 — 2026-12-14
 
 - Add player-led feature selection, per-scene narrative staging and artistic direction across rules, interaction, sound, image, pacing and language. Keep small requests small.

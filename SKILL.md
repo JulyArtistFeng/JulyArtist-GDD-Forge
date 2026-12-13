@@ -1,9 +1,9 @@
 ---
 name: gdd-forge
-description: "Create, revise and audit game design documents, narrative scripts, content specifications and production handoffs. Use for gameplay decisions, artistic direction across play, sound and image, storytelling and VN selection, balance, content, scope, external skill comparison, design QA and document cleanup. Skip unrelated coding and isolated copy requests. Adapt to the user's genre, stage and approved technology. Design/documentation by default; implement games only when explicitly requested."
+description: "Create, revise and audit game design documents, narrative scripts, content specifications and production handoffs. Use for original twists on familiar play, feature restraint, gameplay decisions, artistic direction across play, sound and image, storytelling and VN selection, balance, content, scope, external skill comparison, design QA and document cleanup. Skip unrelated coding and isolated copy requests. Adapt to the user's genre, stage and approved technology. Design/documentation by default; implement games only when explicitly requested."
 ---
 
-# GDD Forge v5.9.0
+# GDD Forge v5.10.0
 
 Turn design intent into traceable, testable artifacts. A complete-looking document is not a proven game. Preserve user canon, label assumptions, and deliver the requested artifact rather than merely describing a workflow.
 
@@ -26,6 +26,8 @@ Treat genre and feature modules as opt-in. Do not add combat, Bosses, companions
 Default to design/documentation. Do not implement game code, create scenes, install dependencies or modify a game repository without authorization. An authorized Skill maintenance task may edit its own repository.
 
 ## 2. Core design loop
+
+For open game briefs, familiar genres or a named inspiration, use [original play](references/62-original-play.md). Keep the promised pleasure and controls. Explore different ideas privately, then choose a small expressive change when it improves a real decision or feeling. Show one legal play sequence, counterplay or shortcut, and how to compare with the simpler version. In a small competitive decision, enumerate the replies to each move before recommending it. Prove how a trailing side can gain ground against repeated safe play. If a lead can be locked by repeating one move, fix and replay the rules now rather than promising a future test. Keep the scope of the proof explicit. Respect explicit classic rules and exact-output requests. Avoid feature inflation and unsupported originality claims.
 
 When the user delegates open choices, decide. Use [design decisions](references/60-design-decisions.md) for consequential choices, including ones the brief leaves implicit. Infer from player verbs, attention, constraints and desired experience. Compare against reuse or omission, recommend the smallest expressive solution and say what evidence would change it. Do not reopen locked decisions or ask the user to pick routine details.
 
@@ -86,6 +88,8 @@ Read only the modules needed for the task; do not load the full pack.
 
 | User's actual feature/task | Read |
 |---|---|
+| Familiar prompt, originality, creative restraint or competitive counterplay | [62](references/62-original-play.md) |
+| Finite quest paths, economy trials, sprite grid consistency, blind play or change regression | [63](references/63-play-evidence.md) |
 | Feature selection, narrative form, multiplayer tradeoffs or build feedback | [60](references/60-design-decisions.md) |
 | Creative identity, emotional arc, performance of a moment, sensory cohesion or player critique | [61](references/61-artistic-direction.md) |
 | Audit applicability, platform decisions or manifest migration | [58](references/58-applicability-and-platform-contracts.md) |
