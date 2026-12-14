@@ -1,0 +1,7 @@
+{
+  "skill": "6e4da256c9f589b7f662cdfcd0db8efa4eec9f093e1b8823b567f94b0544e67b",
+  "evidence": {
+    "evals/REPORT-v6.2.0.md": "14096ca4568706fc4707464a347959863d398e75eb99f14db154576bbd2af293",
+    "examples/preview/preview.json": "7742d24a2cef55f5a0ff92b8785ee3e7c803a21ce4fbecb5a1de2e49bcaff8fb"
+  }
+}

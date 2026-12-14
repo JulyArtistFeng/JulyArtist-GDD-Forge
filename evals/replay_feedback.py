@@ -11,8 +11,18 @@ from scripts.skill_eval import digest, read_json, require, skill_snapshot
 from replay_direction import fingerprint
 
 
-def handoff_files():
+def planning_files():
     files = skill_snapshot(ROOT)["files"].copy()
+    for name in ("references/68-first-player-preview.md", "scripts/preview_check.py",
+                 "scripts/tests/test_preview.py"):
+        del files[name]
+    files["SKILL.md"] = digest((HERE / "snapshots/planning-release.md").read_bytes())
+    files["references/67-release-and-rendering.md"] = digest((HERE / "snapshots/planning-guide.md").read_bytes())
+    return files
+
+
+def handoff_files():
+    files = planning_files()
     for name in ("references/67-release-and-rendering.md", "scripts/release_window.py"):
         del files[name]
     files["SKILL.md"] = digest((HERE / "snapshots/handoff-release.md").read_bytes())

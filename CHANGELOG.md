@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.2.0 · First player preview
+
+- Carry presentation quality into downstream prompts, milestones and acceptance criteria.
+- Add a blocked example and optional build-specific review checks. Preserve requested prototype studies.
+
+
 ## v6.1.0 · Release planning and rendering budgets
 
 - Plan store evidence, demo scope, independent platform launches and recovery alongside production.

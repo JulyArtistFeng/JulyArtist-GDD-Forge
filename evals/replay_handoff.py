@@ -16,7 +16,12 @@ def main():
     from scripts.release_window import evaluate
     require(fingerprint(handoff_files())["sha256"] == expected["skill"], "6.0 source")
     current = read_json(ROOT / "evals/release-planning.json")
-    require(skill_snapshot(ROOT)["sha256"] == current["skill"], "6.1 source")
+    from replay_feedback import planning_files
+    require(fingerprint(planning_files())["sha256"] == current["skill"], "6.1 source")
+    preview = read_json(ROOT / "evals/preview-snapshot.json")
+    require(skill_snapshot(ROOT)["sha256"] == preview["skill"], "6.2 source")
+    for p, sha in preview["evidence"].items():
+        require(digest((ROOT / p).read_bytes()) == sha, p)
     for p, sha in current["evidence"].items():
         require(digest((ROOT / p).read_bytes()) == sha, p)
     a = dict(id="first", start="2028-02-27", days=3, source="fiction")

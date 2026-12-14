@@ -1,13 +1,15 @@
 ---
 name: gdd-forge
-description: "Create, revise and audit game design documents, narrative scripts, content specifications and production handoffs, including release planning, rendering budgets, final baselines, migration and readiness checks. Use for original twists on familiar play, feature restraint, gameplay decisions, artistic direction across play, sound and image, environmental motion, VFX and sound cues, asset selection, storytelling and VN selection, balance, content, scope, external skill comparison, design QA and document cleanup. Use during development to diagnose gameplay regressions, interpret playtests, decide when to expand or stop and verify changes. Skip unrelated coding and isolated copy requests. Adapt to the user's genre, stage and approved technology. Design/documentation by default; implement games only when explicitly requested."
+description: "Create, revise and audit game design documents, narrative scripts, content specifications and production handoffs, including first playable quality, demo review, release planning, rendering budgets, final baselines, migration and readiness checks. Use for original twists on familiar play, feature restraint, gameplay decisions, artistic direction across play, sound and image, environmental motion, VFX and sound cues, asset selection, storytelling and VN selection, balance, content, scope, external skill comparison, design QA and document cleanup. Use during development to diagnose gameplay regressions, interpret playtests, decide when to expand or stop and verify changes. Skip unrelated coding and isolated copy requests. Adapt to the user's genre, stage and approved technology. Design/documentation by default; implement games only when explicitly requested."
 ---
 
-# GDD Forge v6.1.0
+# GDD Forge v6.2.0
 
 Turn design intent into traceable, testable artifacts. A complete-looking document is not a proven game. Preserve user canon, label assumptions, and deliver the requested artifact rather than merely describing a workflow.
 
 ## 1. Intake and applicability
+
+For a staged GDD, playable build or invitation to test, apply [first player preview](references/68-first-player-preview.md) before scheduling or stopping. Carry the rule into the project entry, first developer prompt, milestone and acceptance checks even when this skill will be absent downstream. Internal progress never triggers a player invitation by itself. Unless the user requests an early rough review, the first hands-on build must demonstrate the intended art, music, sound, UI, motion and controls in one complete moment. Cut preview scope first. Review actual gameplay and sound, fix and retest within authorization. If blocked, report the precise gap without asking the user to play unfinished work. Respect explicit technical-only tasks and design-only scope.
 
 For a store launch, demo boundary or performance-sensitive signature scene, read [release and rendering](references/67-release-and-rendering.md). Use only the applicable section.
 
@@ -22,7 +24,7 @@ Establish genre, player experience, stage, approved platforms, team/time, availa
 Select the smallest useful documentation profile:
 - **Concept:** fantasy, fun hypothesis, pillars, loops, risks and decisions.
 - **Prototype:** executable rules, a worked round/example and falsifiable test.
-- **Vertical slice:** compact GDD, bounded content, state/data contracts and acceptance.
+- **Vertical slice:** representative first experience, compact GDD, bounded content, state/data contracts and acceptance.
 - **Production:** canonical GDD, content/narrative specifications, schemas, handoff and QA, scaled to the approved scope.
 
 Treat genre and feature modules as opt-in. Do not add combat, Bosses, companions, mounts, progression auras, disasters, story, bilingual text or mobile support merely because a reference describes them. A noncombat puzzle or rhythm game can be complete without them. If a schema assumes an absent feature, use its explicit applicability policy or report it as inapplicable; never invent content to satisfy an auditor.

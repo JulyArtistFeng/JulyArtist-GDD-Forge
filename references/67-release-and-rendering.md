@@ -2,6 +2,8 @@
 
 Use each section independently. Store launch planning applies when public distribution is in scope. Keep a complete game design alongside the smaller build schedule. Preserve the requested platforms and content. A prototype need not acquire a storefront.
 
+An internal prototype stays internal. Apply [first player preview](68-first-player-preview.md) before asking the owner, testers or public to play, except for an explicitly requested rough study. Keep store approval separate.
+
 ## Work backwards from the player promise
 
 Write one sentence that a buyer can test. Bind every store claim, language, platform, control method and screenshot to a build, a scene, an owner and a falsifying check. Remove unverified claims before publishing. Record the current official channel documentation, date, region and account applicability. Keep platform rules, optional tactics and internal buffers distinct. Never infer authorization to purchase, upload or release from planning.
