@@ -15,6 +15,14 @@ class Preview(unittest.TestCase):
         self.p = Path(temp.name) / "example.json"
         self.d = read(SAMPLE)
         self.d.update(placeholders=[], open_defects=[], audience="first_player", sound="integrated")
+        self.d["reuse"] = "reuse.json"
+        self.reuse = self.p.parent / "reuse.json"
+        inventory = {k: dict(id=k, sha256=hashlib.sha256(k.encode()).hexdigest())
+                     for k in ("art", "motion", "interface", "music", "sound")}
+        self.reuse.write_text(json.dumps(dict(build=self.d["build"], scene="pier",
+                              second_context="evening", clean_import="fixture import",
+                              rights_cleared=True, planned_rebuilds=[], preview=inventory,
+                              production=inventory, probe=inventory)), encoding="utf8")
         for k, row in self.d["reviews"].items():
             row.update({"pass": True, "observed": "Synthetic record for " + k})
         for k, row in self.d["captures"].items():
@@ -60,3 +68,21 @@ class Preview(unittest.TestCase):
     def test_reused_frame(self):
         self.d["captures"]["opening"] = self.d["captures"]["action"]
         self.assertIn("action", self.gaps())
+
+    def test_polished_throwaway(self):
+        row = read(self.reuse)
+        row["planned_rebuilds"] = ["redraw houses after demo"]
+        self.reuse.write_text(json.dumps(row), encoding="utf8")
+        self.assertIn("production_reuse", self.gaps())
+
+    def test_demo_music_fork(self):
+        row = read(self.reuse)
+        row["production"]["music"]["id"] = "different"
+        self.reuse.write_text(json.dumps(row), encoding="utf8")
+        self.assertIn("production_reuse", self.gaps())
+
+    def test_fake_second_context(self):
+        row = read(self.reuse)
+        row["second_context"] = row["scene"]
+        self.reuse.write_text(json.dumps(row), encoding="utf8")
+        self.assertIn("production_reuse", self.gaps())

@@ -19,7 +19,15 @@ def main():
     from replay_feedback import planning_files
     require(fingerprint(planning_files())["sha256"] == current["skill"], "6.1 source")
     preview = read_json(ROOT / "evals/preview-snapshot.json")
-    require(skill_snapshot(ROOT)["sha256"] == preview["skill"], "6.2 source")
+    old = skill_snapshot(ROOT)["files"].copy()
+    for path in ("SKILL.md", "references/68-first-player-preview.md",
+                 "scripts/preview_check.py", "scripts/tests/test_preview.py"):
+        old[path] = digest((ROOT / "evals/snapshots" / ("preview-" + Path(path).name + ".txt")).read_bytes())
+    require(fingerprint(old)["sha256"] == preview["skill"], "6.2 source")
+    reuse = read_json(ROOT / "evals/reuse-snapshot.json")
+    require(skill_snapshot(ROOT)["sha256"] == reuse["skill"], "6.2.1 source")
+    for p, sha in reuse["evidence"].items():
+        require(digest((ROOT / p).read_bytes()) == sha, p)
     for p, sha in preview["evidence"].items():
         require(digest((ROOT / p).read_bytes()) == sha, p)
     for p, sha in current["evidence"].items():

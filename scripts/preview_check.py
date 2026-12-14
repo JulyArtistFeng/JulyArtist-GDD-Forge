@@ -1,6 +1,7 @@
 """Check recorded first-play evidence. Does not judge art, audio or release readiness."""
 import argparse
 import hashlib
+import re
 import json
 from pathlib import Path
 if __package__:
@@ -10,6 +11,36 @@ else:
 
 REVIEWS = ("first_frame", "motion", "interface", "music", "mix", "agency", "retry", "performance", "rights")
 CAPTURES = ("opening", "action", "playthrough", "game_audio")
+
+
+def reused(root, data, silent):
+    if not name(data.get("reuse")):
+        return False
+    path = local(root, data["reuse"])
+    if not path.is_file():
+        return False
+    doc = read(path)
+    if type(doc) is not dict or doc.get("build") != data.get("build"):
+        return False
+    if doc.get("planned_rebuilds") != [] or doc.get("rights_cleared") is not True:
+        return False
+    if not all(name(doc.get(k)) for k in ("clean_import", "scene", "second_context")):
+        return False
+    if doc["scene"] == doc["second_context"]:
+        return False
+    families = ["art", "motion", "interface"] + ([] if silent else ["music", "sound"])
+    for k in ("preview", "production", "probe"):
+        if type(doc.get(k)) is not dict:
+            return False
+    for family in families:
+        row = doc["preview"].get(family)
+        if type(row) is not dict or not name(row.get("id")):
+            return False
+        if not name(row.get("sha256")) or not re.fullmatch("[a-f0-9]{64}", row["sha256"]):
+            return False
+        if any(doc[k].get(family) != row for k in ("production", "probe")):
+            return False
+    return True
 
 
 def check(path):
@@ -30,6 +61,8 @@ def check(path):
             gaps.append("intentional silence needs design basis")
     elif data.get("sound") != "integrated":
         gaps.append("sound")
+    if not reused(path.resolve().parent, data, silent):
+        gaps.append("production_reuse")
     for section, keys in (("reviews", REVIEWS), ("captures", CAPTURES)):
         entries = data.get(section, {})
         need(type(entries) is dict, section)

@@ -1,5 +1,9 @@
 # Changelog
 
+## v6.2.1 · Production assets from the first invitation
+
+- Establish art and music before expanding mechanics. Reject demo-only replacements and require evidence of reuse from shared sources.
+
 ## v6.2.0 · First player preview
 
 - Carry presentation quality into downstream prompts, milestones and acceptance criteria.

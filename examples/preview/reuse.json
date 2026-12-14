@@ -1,0 +1,34 @@
+{
+  "build": "study-01",
+  "scene": "pier",
+  "second_context": "",
+  "clean_import": "",
+  "rights_cleared": false,
+  "planned_rebuilds": [
+    "replace the temporary score"
+  ],
+  "preview": {
+    "art": {
+      "id": "",
+      "sha256": ""
+    },
+    "motion": {
+      "id": "",
+      "sha256": ""
+    },
+    "interface": {
+      "id": "",
+      "sha256": ""
+    },
+    "music": {
+      "id": "",
+      "sha256": ""
+    },
+    "sound": {
+      "id": "",
+      "sha256": ""
+    }
+  },
+  "production": {},
+  "probe": {}
+}

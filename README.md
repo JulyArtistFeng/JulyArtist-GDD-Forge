@@ -2,13 +2,13 @@
 
 **从一句游戏创意，到玩家手里真正发生的那一刻。**
 
-GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设计助手。把点子变成可玩的规则、剧情台本、视听方案和可验收的开发任务，帮助 AI 编程助手追查玩法回归、保护旧存档、控制制作规模。引擎中立，按需使用。v6.2.0 把首次试玩的视听品质写进开发交接。此前新增[从商店承诺倒推开发计划、试玩边界与场景性能预算](references/67-release-and-rendering.md)。v6 系列引入分阶段开发交付和依赖检查。
+GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设计助手。把点子变成可玩的规则、剧情台本、视听方案和可验收的开发任务，帮助 AI 编程助手追查玩法回归、保护旧存档、控制制作规模。引擎中立，按需使用。v6.2.1 把首次试玩的视听品质写进开发交接。此前新增[从商店承诺倒推开发计划、试玩边界与场景性能预算](references/67-release-and-rendering.md)。v6 系列引入分阶段开发交付和依赖检查。
 
-[开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [评测与局限](evals/REPORT-v6.2.0.md) · [English guide](#english-guide) · [MIT](LICENSE)
+[开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [评测与局限](evals/REPORT-v6.2.1.md) · [English guide](#english-guide) · [MIT](LICENSE)
 
-## v6.2.0 · 第一次请人试玩之前
+## v6.2.1 · 第一次请人试玩之前
 
-灰盒用于内部验证。默认先交一个小而完整的体验，让首屏、动作、音乐、音效、界面和操控都体现作品想达到的水准。时间不够就缩小试玩范围，保留完整游戏计划。用户明确想先看粗模时，按约定提供专项评审。
+首个可玩场景直接用正式版美术、音乐和制作管线。先定首屏与第一段声音，再围绕它做最小交互。用第二个场景验证同一资源无需重做就能继续用。专为试玩搭建、计划推倒重来的包装不能通过。灰盒用于内部验证。默认先交一个小而完整的体验，让首屏、动作、音乐、音效、界面和操控都体现作品想达到的水准。时间不够就缩小试玩范围，保留完整游戏计划。用户明确想先看粗模时，按约定提供专项评审。
 
 [首次试玩交付规则](references/68-first-player-preview.md) 会进入 GDD、AI 开工指令和阶段验收。开发者先亲自检查同一版本的实机画面、连续操作与游戏内声音。缺件时继续打磨或说明阻塞，不以“后面会换正式素材”代替完成。
 
@@ -111,7 +111,7 @@ python scripts/trace_check.py examples/probes/bridge.json examples/probes/bridge
 
 GDD-Forge helps AI assistants turn a game idea into playable rules, scenes, audiovisual direction and implementation tasks. Use it throughout development to review a change against the intended player experience, compare recorded behavior and test recovery after interruption. It respects approved technology and scope. Request code changes explicitly. Start with [the entry point](SKILL.md) and load only the references relevant to your task.
 
-Version 6.2 distinguishes internal builds from a crafted first player experience. Version 6.1 adds release planning, calendar checks and profiling guidance for signature scenes. Version 6 changes the production handoff. Separate readiness to implement a slice, full integration and verified play on actual devices. See [migration](references/66-production-handoff.md) and the [scoped example](examples/handoff/handoff.json). Existing validators remain available.
+Version 6.2.1 requires production asset reuse. Version 6.2 distinguishes internal builds from a crafted first player experience. Version 6.1 adds release planning, calendar checks and profiling guidance for signature scenes. Version 6 changes the production handoff. Separate readiness to implement a slice, full integration and verified play on actual devices. See [migration](references/66-production-handoff.md) and the [scoped example](examples/handoff/handoff.json). Existing validators remain available.
 
 Version 5.12 added [environmental motion, audiovisual feedback and asset decisions](references/65-environment-and-feedback.md). Test overlapping accessibility and quality settings with a small [cue availability checker](scripts/cue_check.py). No engine or external library is required.
 
@@ -157,7 +157,7 @@ Without the development dependency, schema unit tests explicitly skip. CI instal
 
 ## Evaluation
 
-Read the [procedure](evals/README.md) and [v6.2 scope](evals/REPORT-v6.2.0.md). To verify retained evidence and run the original programming exercise use the following commands.
+Read the [procedure](evals/README.md) and [v6.2 scope](evals/REPORT-v6.2.1.md). To verify retained evidence and run the original programming exercise use the following commands.
 
 ```sh
 python evals/replay_handoff.py
@@ -173,7 +173,7 @@ Historical reviews use the sources that produced them. These commands never gene
 
 ## Layout
 
-For this release, a main-branch push whose commit message contains `[release v6.2.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
+For this release, a main-branch push whose commit message contains `[release v6.2.1]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
 
 | Path | Purpose |
 |---|---|
