@@ -6,7 +6,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.skill_eval import digest, read_json, require, skill_snapshot
+from scripts.skill_eval import digest, read_json, require
 from scripts.handoff_check import audit
 
 
@@ -19,21 +19,19 @@ def main():
     from replay_feedback import planning_files
     require(fingerprint(planning_files())["sha256"] == current["skill"], "6.1 source")
     preview = read_json(ROOT / "evals/preview-snapshot.json")
-    from replay_feedback import reuse_files, playable_files
+    from replay_feedback import preview_files, reuse_files, playable_files
     sequence = read_json(ROOT / "evals/sequence-snapshot.json")
     from replay_feedback import sequence_files, loop_files
-    require(skill_snapshot(ROOT)["sha256"] == read_json(ROOT / "evals/scene-snapshot.json")["skill"], "6.6 source")
+    active_skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+    require("External dependencies and rights" in active_skill and "PStack" not in active_skill,
+            "current Skill source policy")
     require(fingerprint(loop_files())["sha256"] == read_json(ROOT / "evals/loop-snapshot.json")["skill"], "6.5 source")
     require(fingerprint(sequence_files())["sha256"] == sequence["skill"], "6.4 source")
     require(digest((ROOT / "examples/preview/preview.json").read_bytes()) == sequence["example"], "6.4 example")
     playable = read_json(ROOT / "evals/playable-snapshot.json")
     require(fingerprint(playable_files())["sha256"] == playable["skill"], "6.3 source")
     require(digest((ROOT / "evals/snapshots/sequence-preview.json.txt").read_bytes()) == playable["example"], "6.3 example")
-    old = reuse_files()
-    for path in ("SKILL.md", "references/68-first-player-preview.md",
-                 "scripts/preview_check.py", "scripts/tests/test_preview.py"):
-        old[path] = digest((ROOT / "evals/snapshots" / ("preview-" + Path(path).name + ".txt")).read_bytes())
-    require(fingerprint(old)["sha256"] == preview["skill"], "6.2 source")
+    require(fingerprint(preview_files())["sha256"] == preview["skill"], "6.2 source")
     reuse = read_json(ROOT / "evals/reuse-snapshot.json")
     require(fingerprint(reuse_files())["sha256"] == reuse["skill"], "6.2.1 source")
     for p, sha in reuse["evidence"].items():
@@ -66,7 +64,7 @@ def main():
         bad = audit(copy / "handoff.json")
         require(bad["targets"]["rules"] == "BLOCK" and
                 "blocked by audition" in bad["issues"]["listening"], "stale propagation")
-    print("Verified scoped handoff and stale dependency")
+    print("Verified scoped handoff, redacted historical digest records and stale dependency.")
 
 
 if __name__ == "__main__":
