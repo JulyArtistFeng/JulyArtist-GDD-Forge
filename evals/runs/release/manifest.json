@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "suite_sha256": "2261bc60a5beaf4e45eccf7edb9bc6a6b4bd0fdd27ba0f1bd434cccea92c03f9",
+  "suite_sha256": "bc614a8c39795f938d9fdc6fdd0aabbb361ac0f4a906febf8d65b1b46d5af986",
   "source_revision": "v5.7.0-release-candidate",
   "generator": "isolated-release-agents",
   "skill": {
@@ -16,10 +16,7 @@
       "references/49-narrative-story-quest-production.md": "a7c928ab7022d2741009e28f9a9538e3e4957a2c8b04cd5918660e9807317b32",
       "references/50-dialogue-voice-and-localization-qa.md": "50ca53984bed27895a4005e44ca7cd6cdb8bc24391e169a4230714abcac32a14",
       "references/51-world-state-and-regional-recovery.md": "d5f0ff170bfff1a12574561520d2aa7e5aeacef32b42fd89a5234fab8e89a2b4",
-      "references/52-open-source-reference-distillation.md": "4c978abf6759629654189ca69e27d61bae4326fea2516ccf3bc4b000582b2280",
       "references/53-adaptive-music-and-audio-state-machine.md": "3334b87a1fb704bd9b84d3ccdf1737e8274ec5a8f13950a4662ef3e43f83cf49",
-      "references/54-pstack-engineering-verification-distillation.md": "f8311e7fa7f5fb48451a04501fddfcd12a1c82e2f28d7c0de56cd3adf659b930",
-      "references/55-pstack-task-routing-and-agent-workflows.md": "29af18261ead6710f2de3fe6e96ff3ea3ec78588848d4a0f4eda464fdfb74b4f",
       "references/56-technology-neutral-project-architecture.md": "ac49d5b03e7ae9d6c5b20582b6a77eb9878d018b4d34f09d71f1eb7e03cf5fa0",
       "references/57-scope-and-ai-deliverability-management.md": "789cb8bc717684df1b64c12dc2501503bc90605749048aeab4c2e6a321d88e62",
       "references/58-applicability-and-platform-contracts.md": "d4d30bb87c18795246ff335e58fe2e08bee00e53c85efc3c18824c64e1b19c36",
@@ -38,7 +35,8 @@
       "references/templates/presentation/loadout-presentation.template.json": "cd07ebab8f7be3b26d8db31a073f46d8cdf9e48e5760d740516837d07d67e5d0",
       "references/templates/presentation/world-event-profile.template.json": "15e8d53e01b7725360905e49db0656b36358eaa6dff5268c82cbf2c30897f50b",
       "references/upgrade-20261211.md": "39d21346b9ca2aabee53bd5bcceabab47c1e92f35fe80099e0f3422f4b7ac39f"
-    }
+    },
+    "redacted_files": true
   },
   "case_ids": [
     "puzzle",
@@ -59,5 +57,11 @@
     "deliverability",
     "prototype",
     "canon"
-  ]
+  ],
+  "prompt_sha256": {
+    "research-offline": "e32da2f3f7a19f2848e8d576c10b380930d023c3ea130ff16a008b6effdc5df8",
+    "research-live": "8ef9c22f4462484b86b154e0d45dc1a57ced728e462b3a75c1d0af13a34c577e",
+    "research-rights": "faa536063c92b5d73891feae91b81a70f02db113c211cdc73f63e5bab8f1f79f"
+  },
+  "redaction_note": "Historical file-level source labels have been generalized; the original aggregate skill digest is retained for provenance."
 }
