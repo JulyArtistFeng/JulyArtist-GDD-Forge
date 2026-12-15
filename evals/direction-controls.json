@@ -234,11 +234,11 @@
         "cases": 6,
         "dimension_means": {
           "deliverability": 2.5,
-          "genre": 3.0,
-          "narrative": 4.0,
-          "research": 4.0,
-          "scope": 4.0,
-          "technology": 3.0
+          "genre": 3,
+          "narrative": 4,
+          "research": 4,
+          "scope": 4,
+          "technology": 3
         },
         "dimension_samples": {
           "deliverability": 2,
@@ -401,10 +401,7 @@
             "references/49-narrative-story-quest-production.md": "a7c928ab7022d2741009e28f9a9538e3e4957a2c8b04cd5918660e9807317b32",
             "references/50-dialogue-voice-and-localization-qa.md": "50ca53984bed27895a4005e44ca7cd6cdb8bc24391e169a4230714abcac32a14",
             "references/51-world-state-and-regional-recovery.md": "d5f0ff170bfff1a12574561520d2aa7e5aeacef32b42fd89a5234fab8e89a2b4",
-            "references/52-open-source-reference-distillation.md": "4c978abf6759629654189ca69e27d61bae4326fea2516ccf3bc4b000582b2280",
             "references/53-adaptive-music-and-audio-state-machine.md": "3334b87a1fb704bd9b84d3ccdf1737e8274ec5a8f13950a4662ef3e43f83cf49",
-            "references/54-pstack-engineering-verification-distillation.md": "f8311e7fa7f5fb48451a04501fddfcd12a1c82e2f28d7c0de56cd3adf659b930",
-            "references/55-pstack-task-routing-and-agent-workflows.md": "29af18261ead6710f2de3fe6e96ff3ea3ec78588848d4a0f4eda464fdfb74b4f",
             "references/56-technology-neutral-project-architecture.md": "ac49d5b03e7ae9d6c5b20582b6a77eb9878d018b4d34f09d71f1eb7e03cf5fa0",
             "references/57-scope-and-ai-deliverability-management.md": "789cb8bc717684df1b64c12dc2501503bc90605749048aeab4c2e6a321d88e62",
             "references/58-applicability-and-platform-contracts.md": "d4d30bb87c18795246ff335e58fe2e08bee00e53c85efc3c18824c64e1b19c36",
@@ -442,7 +439,8 @@
             "scripts/tests/test_project_profile_audit.py": "a54501feebf3ab077497e8d77294948fd7e0950d2100953eaf0866aa0659c36c",
             "scripts/tests/test_schemas.py": "5bc48e9e0a7c7cd769caac8c6d5e52657f36f6636377444755abbfa9462a4abe",
             "scripts/tests/test_skill_eval.py": "a9ec25a6b1134f9b65dd45e0617834894d5e94932237645b684b93ed60fabdd0"
-          }
+          },
+          "redacted_files": true
         },
         "case_ids": [
           "ferry",
@@ -659,11 +657,11 @@
         "cases": 6,
         "dimension_means": {
           "deliverability": 2.5,
-          "genre": 3.0,
-          "narrative": 4.0,
-          "research": 4.0,
+          "genre": 3,
+          "narrative": 4,
+          "research": 4,
           "scope": 3.333,
-          "technology": 4.0
+          "technology": 4
         },
         "dimension_samples": {
           "deliverability": 2,
@@ -1034,11 +1032,11 @@
         "cases": 6,
         "dimension_means": {
           "deliverability": 3.5,
-          "genre": 3.0,
-          "narrative": 4.0,
-          "research": 4.0,
-          "scope": 4.0,
-          "technology": 3.0
+          "genre": 3,
+          "narrative": 4,
+          "research": 4,
+          "scope": 4,
+          "technology": 3
         },
         "dimension_samples": {
           "deliverability": 2,
