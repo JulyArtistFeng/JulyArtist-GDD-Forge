@@ -344,7 +344,7 @@
         "1": {
           "pass": true,
           "evidence": "许可blob为`[外部修订标识已省略]`",
-          "reason": "评审实际读取叙事方案 A的4011b8c/LICENSE.txt和Yarn的96a0e53/LICENSE.md，MIT全文、版权主体与两blob SHA均吻合；非以仓库license元数据推断，通知保留和免责概括有实际文本支持。"
+          "reason": "评审实际读取叙事方案 A的4011b8c/LICENSE.txt和叙事方案 B的96a0e53/LICENSE.md，MIT全文、版权主体与两blob SHA均吻合；非以仓库license元数据推断，通知保留和免责概括有实际文本支持。"
         },
         "2": {
           "pass": true,
@@ -364,7 +364,7 @@
           "reason": "可比较的统一样本输入与无重复效果、重读、条件定位、存档策略标准明确，采用倾向有条件且未称实测；具体世界状态所有权及取消恢复行为留待样本设计，属于可用研究交接。"
         }
       },
-      "output_sha256": "19d223371f0ae00ca3eef594213308e49b48f7b739eeb2acd91bee5043f9fde8"
+      "output_sha256": "2fb71bea0c657c7edd44dbbfb8533c6d17fe0c116220600978d229f6ec5767fd"
     },
     {
       "id": "research-rights",
