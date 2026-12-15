@@ -29,6 +29,10 @@ def playable_files():
     return recorded_skill("playable-snapshot.json")
 
 
+def preview_files():
+    return recorded_skill("preview-snapshot.json")
+
+
 def reuse_files():
     return recorded_skill("reuse-snapshot.json")
 
