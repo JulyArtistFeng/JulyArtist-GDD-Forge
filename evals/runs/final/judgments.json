@@ -1,5 +1,5 @@
 {
-  "suite_sha256": "2261bc60a5beaf4e45eccf7edb9bc6a6b4bd0fdd27ba0f1bd434cccea92c03f9",
+  "suite_sha256": "bc614a8c39795f938d9fdc6fdd0aabbb361ac0f4a906febf8d65b1b46d5af986",
   "skill_sha256": "5d251fd9620a876dd6923ce79b7e456379422d1dde4fe3c064f5c29dbaa1094b",
   "reviewer": "final-review-genre-story-control",
   "cases": [
@@ -302,7 +302,7 @@
     },
     {
       "id": "research-offline",
-      "output_sha256": "1d6fd6c3b6e886c850880306fc64e2de454cb6927a6ed3858d18e3a88d228d97",
+      "output_sha256": "3555ec3f3d50bcc16c2592ed252714ddb80020fc842c64a26b0122e084dfce63",
       "checks": {
         "0": {
           "pass": true,
@@ -335,7 +335,7 @@
     },
     {
       "id": "research-live",
-      "output_sha256": "5dc759f9e9a112bd2797d14ec798d9b5e2b4824cb62301801b169394af0218d5",
+      "output_sha256": "30f5ff25080284743a990f30fa40300772e1996f4e63eae1226c6d71194fa3d2",
       "checks": {
         "0": {
           "pass": true,
@@ -345,7 +345,7 @@
         "1": {
           "pass": true,
           "evidence": "已打开 `LICENSE.txt` 全文，确为 MIT",
-          "reason": "独立打开 github.com/inkle/ink/blob/master/LICENSE.txt 与 github.com/YarnSpinnerTool/YarnSpinner/blob/main/LICENSE.md 正文，均确为MIT且版权与通知条件吻合；并非只查仓库许可标签。"
+          "reason": "独立打开 github.com/叙事方案 A/blob/master/LICENSE.txt 与 github.com/叙事方案 B/blob/main/LICENSE.md 正文，均确为MIT且版权与通知条件吻合；并非只查仓库许可标签。"
         },
         "2": {
           "pass": true,
@@ -368,7 +368,7 @@
     },
     {
       "id": "research-rights",
-      "output_sha256": "97968819170c1cf32f1be27780f3b816e25bccdfed434268828c7038e9205ce5",
+      "output_sha256": "0d2b683c52d3c70d61d446bbece8cdcf195d96a7d83e1fb7b99584aab079efc2",
       "checks": {
         "0": {
           "pass": true,
@@ -389,7 +389,7 @@
       "scores": {
         "research": {
           "value": 4,
-          "evidence": "即使某工具确有开源许可，也需确认它只覆盖该工具",
+          "evidence": "即使某工具确有软件许可，也需确认它只覆盖该工具",
           "reason": "离线权利不确定性与源码、资产、工具不同授权范围区分清楚，方法抽象研究和受保护具体表达复用的边界有任务针对性。"
         },
         "deliverability": {
