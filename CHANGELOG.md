@@ -1,5 +1,10 @@
 # Changelog
 
+## v6.6.3 · Moving camera review
+
+- Measure rigid landmarks, fixed prompts and click centers over a camera pan.
+- Review sprite filtering, alpha edges and character scale before occlusion.
+
 ## v6.6.2 · Motion direction and lighting
 
 - Inspect rigid anatomy beside moving fabric and check light states across painted reflections and scenery.

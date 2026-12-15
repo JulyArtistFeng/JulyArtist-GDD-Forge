@@ -22,7 +22,7 @@ def main():
     from replay_feedback import preview_files, reuse_files, playable_files
     sequence = read_json(ROOT / "evals/sequence-snapshot.json")
     from replay_feedback import sequence_files, loop_files
-    require(skill_snapshot(ROOT)["sha256"] == read_json(ROOT / "evals/flow-snapshot.json")["skill"], "6.6.2 source")
+    require(skill_snapshot(ROOT)["sha256"] == read_json(ROOT / "evals/pan-snapshot.json")["skill"], "6.6.3 source")
     active_skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     require("External dependencies and rights" in active_skill and "PStack" not in active_skill,
             "current Skill source policy")

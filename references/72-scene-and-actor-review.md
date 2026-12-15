@@ -84,3 +84,17 @@ python scripts/projection_check.py trace.json --point landing --view 1280x720 --
 ```
 
 The tool compares supplied coordinates only. Keep the screenshots. It cannot measure image content, verify that measurements are independent, or assess style.
+
+## Follow a moving camera
+
+Play the exported build at walking speed, stop, reverse and cross a camera limit. Repeat at a smaller window size. Compare rigid scenery with independently drawn props, a visible prompt and its actual click region. A world label may follow its subject. A fixed prompt must keep its screen anchor when the nearest action changes. Test hover and keyboard focus while moving. Save the worst frame and its neighbors, repair the responsible layer and replay the same route.
+
+For a fixed-zoom orthographic pan, run `python scripts/pan_check.py frames.json --world post --world stone --tolerance 0.5`. Choose tolerance in output pixels for the project. Each of at least five consecutive frames needs a record like this.
+
+```json
+{"pan":[10.5,0],"post":[20,30],"stone":[80,70],"hud":[100,12],"hit":[100,13]}
+```
+
+Use camera displacement in output pixels, positive toward the right and down. Track visible landmarks independently in the rendered frames. Export the hit center from the input layer. The checker compensates world points for camera travel and compares each track with its first sample. It only detects drift. Click near both edges to check initial alignment. Exclude parallax, animated features and zoom changes from this model. Check frame pacing separately.
+
+If details crawl, compare layer snapping, shader displacement, texture minification and camera update order. Compare native pose crops with their largest displayed size. Inspect alpha fringes on light and dark fields, especially after cutting out moving parts. Compare same-depth characters from sole to crown before masking them with a counter. Check selected, hovered, unavailable and unfocused inventory actions at the smallest supported size.

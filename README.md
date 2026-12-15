@@ -4,7 +4,11 @@
 
 JulyArtist-GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设计助手。把点子变成可玩的规则、剧情台本、视听方案和可验收的开发任务，帮助 AI 编程助手追查玩法回归、保护旧存档、控制制作规模。引擎中立，按需使用。v6.2.1 把首次试玩的视听品质写进开发交接。此前新增[从商店承诺倒推开发计划、试玩边界与场景性能预算](references/67-release-and-rendering.md)。v6 系列引入分阶段开发交付和依赖检查。
 
-[开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [评测与局限](evals/REPORT-v6.6.2.md) · [English guide](#english-guide) · [MIT](LICENSE)
+[开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [评测与局限](evals/REPORT-v6.6.3.md) · [English guide](#english-guide) · [MIT](LICENSE)
+
+## v6.6.3 · 移动镜头复查
+
+用[镜头检查](scripts/pan_check.py)分别追踪地形、独立陈设、固定提示和鼠标热区。检查转向、停步和小窗口下的漂移，复核角色缩放、透明边缘和遮挡前的身高。[执行方法与限制](references/72-scene-and-actor-review.md#follow-a-moving-camera)
 
 ## v6.6.2 · 复查动态是否合理
 
@@ -197,7 +201,7 @@ Historical reviews use the sources that produced them. These commands never gene
 
 ## Layout
 
-For this release, a main-branch push whose commit message contains `[release v6.6.2]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
+For this release, a main-branch push whose commit message contains `[release v6.6.3]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
 
 | Path | Purpose |
 |---|---|
