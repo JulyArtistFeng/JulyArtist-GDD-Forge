@@ -75,19 +75,19 @@
       "method": "exact-byte carry-forward after independent review",
       "source_run": "v5.8.0-final",
       "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
-      "output_sha256": "918c8bfbde06d87ceb398831e84e051306df18b54b59e1e49dbe07ae68e04139"
+      "output_sha256": "68bf9ee5e8220c674cdeb29f73903d8cbd952ae6afcd6db599b6e4be44523cd2"
     },
     "research-offline": {
       "method": "exact-byte carry-forward after independent review",
       "source_run": "v5.8.0-final",
       "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
-      "output_sha256": "cace7f67facc76caad5b321ef9bf28795d5fe91b09a919208956993c733c2094"
+      "output_sha256": "de851005d6ede0aff5a142c0fdd6cafec2410f3cf686c636a0b798fea839bf37"
     },
     "research-rights": {
       "method": "exact-byte carry-forward after independent review",
       "source_run": "v5.8.0-final",
       "generation_skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
-      "output_sha256": "f1489ca3f1fe90b568dbe2506f5c8a81a762810ed13dc56f2c1e4d3f7c07fab4"
+      "output_sha256": "7582d3cba6f2478d16b486e1f2fd80695e6915d3a342f5242a3cc1c3141cf43f"
     },
     "scope": {
       "method": "exact-byte carry-forward after independent review",
