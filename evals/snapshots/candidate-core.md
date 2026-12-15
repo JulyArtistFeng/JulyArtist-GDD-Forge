@@ -1,6 +1,6 @@
 ---
 name: gdd-forge
-description: "Create, revise and audit game design documents, narrative scripts, content specifications and production handoffs. Use for game mechanics, balance, story/quests/dialogue, content differentiation, localization, open-source research, scope planning and design QA. Adapt to the user's genre, stage and approved technology. Design/documentation by default; implement games only when explicitly requested."
+description: "Create, revise and audit game design documents, narrative scripts, content specifications and production handoffs. Use for game mechanics, balance, story/quests/dialogue, content differentiation, localization, external dependency evaluation, scope planning and design QA. Adapt to the user's genre, stage and approved technology. Design/documentation by default; implement games only when explicitly requested."
 ---
 
 # GDD Forge v5.7.0
@@ -62,13 +62,13 @@ Evaluate player value, uniqueness, content/asset cost, integration, context load
 
 For solo/AI work, do not promise completion from “AI is fast.” Use the actual tools, task boundaries and verification capacity. Sequence P0–P3 slices with inputs, output paths, dependencies, owner/tool, acceptance, failure/recovery and exit criteria. Estimate ranges with confidence and unresolved risks. Use [reference 57](references/57-scope-and-ai-deliverability-management.md) for production baselines and major changes.
 
-## 6. Research and rights
+## 6. External dependencies and rights
 
-Verify recommendations against current primary sources when browsing is allowed. Read the actual license file, repository/release activity and compatibility evidence; metadata and historical star counts are insufficient. Record exact URL/path or revision, retrieval date, verified facts, unknowns, fit, integration cost and recommendation class: **ADOPT / ADAPT / DISTILL / STUDY_ONLY / REJECT**.
+External libraries, services, editors, asset sources and tools are optional. Evaluate them only when a demonstrated project need cannot be met adequately by the current stack. Respect explicit user selections and approved technology. Do not install, purchase, connect an account, upload project data or migrate files merely to compare options.
 
-If browsing is forbidden or unavailable, label candidates **unverified**, do not invent current stars/activity/licenses, and give a verification plan. A historical ledger is a discovery list, not current evidence. Do not install multiple frameworks merely because they are popular.
+Before recommending or adopting an external dependency, verify the exact version, first-party documentation, actual license scope, maintenance evidence, compatibility, dependencies, security, privacy, integration cost, export path and rollback. Separate verified facts, observed trial results and unknowns. Popularity and repository metadata are not proof of suitability. If current verification is unavailable, say so and provide the checks still required.
 
-Distinguish learning a pattern from copying source or expression. Separate code, assets, music and story rights. Unclear-license/decompilation repositories provide no default permission for commercial reuse. Offer original designs and verified alternatives. Consult [reference 52](references/52-open-source-reference-distillation.md) selectively.
+Distinguish learning a general design or engineering concept from reusing source code, assets, music, fonts, characters, maps, stories, dialogue, model weights or datasets. Each material type requires its own permission check. Public visibility, decompilation or an absent/unclear license does not grant commercial reuse rights. Prefer original implementation and original content when rights are unclear. See [52](references/52-external-tool-selection-and-rights.md) when an external selection or rights decision materially affects the project.
 
 ## 7. Conditional reference routing
 
@@ -84,11 +84,11 @@ Read only the modules needed for the task; do not load the full pack.
 | Narrative architecture, playable quests and coverage | [49](references/49-narrative-story-quest-production.md) |
 | Dialogue voices and localization | [50](references/50-dialogue-voice-and-localization-qa.md) |
 | Adaptive music for declared events/platforms | [53](references/53-adaptive-music-and-audio-state-machine.md) |
-| Implementation evidence or repository maintenance | [54](references/54-pstack-engineering-verification-distillation.md), [55](references/55-pstack-task-routing-and-agent-workflows.md) |
+| Implementation evidence or repository maintenance | [54](references/54-engineering-verification-and-delivery.md), [55](references/55-task-routing-and-agent-workflows.md) |
 
 References describe specialized contracts, not permission to override user canon. Event resolution uses the project's approved trigger, which may be a repair, quest or Boss victory. A permanent resolution must work from every prior state, clear active effects/timers and survive save/load. Turn-based telegraphs communicate turn/target information rather than real-time dodge windows. Approved platform identity and gameplay invariants remain consistent; resource budgets apply only to actual target platforms.
 
-### PStack-derived task routing
+### Task routing
 
 For non-trivial engineering/QA work, choose the relevant investigation, design, bug, refactor, prototype, measurement, evaluation or release route from reference 55. State a falsifiable definition of done, verify each useful slice, and inspect the final artifact. Use only available harness capabilities; work sequentially when appropriate. Never copy Cursor-specific commands, model names, agent types, plugins or path conventions into the core workflow.
 
