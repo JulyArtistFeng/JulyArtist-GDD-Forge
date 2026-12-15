@@ -25,7 +25,7 @@ def main():
     assert old["skill"].get("redacted_files") is True and new["skill"].get("redacted_files") is True
     assert old["skill"]["sha256"] == "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96"
     assert new["skill"]["sha256"] == "f9b4f44a734b0a430ab41f2dc165cb76cd868caa59d10c5fc966dbfeb2c62319"
-    assert old["skill"].get("redaction_note") and new["skill"].get("redaction_note")
+    assert old.get("redaction_note") and new.get("redaction_note")
     changed = {p for p in new["skill"]["files"] if new["skill"]["files"][p] != old["skill"]["files"].get(p)}
     assert changed == {"SKILL.md"}
     for cid, origin in provenance["origins"].items():
