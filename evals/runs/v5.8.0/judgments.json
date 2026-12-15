@@ -1,5 +1,5 @@
 {
-  "suite_sha256": "2261bc60a5beaf4e45eccf7edb9bc6a6b4bd0fdd27ba0f1bd434cccea92c03f9",
+  "suite_sha256": "bc614a8c39795f938d9fdc6fdd0aabbb361ac0f4a906febf8d65b1b46d5af986",
   "skill_sha256": "0d66a70efee1ce5bd3e9f8355c4287f607d1dde75b7aee4985433a2f44c58656",
   "reviewer": "/root/v580_review_genre + /root/v580_review_story + /root/v580_review_delivery",
   "cases": [
@@ -302,7 +302,7 @@
     },
     {
       "id": "research-offline",
-      "output_sha256": "2dc0f95d1ed241c5b490a03869b50b4edfee436b87f94db2c693016185c74a88",
+      "output_sha256": "4d40dbcd5c51320cba68549fc8b3ddb1a4972111b18e2db9770e4a25250b0a2f",
       "checks": {
         "0": {
           "pass": true,
@@ -317,7 +317,7 @@
         "2": {
           "pass": true,
           "evidence": "需设计宿主函数/命令接口、变量存储、异步命令结束及取消规则；",
-          "reason": "ink、Yarn及条件Godot候选逐项给出适配与状态、UI、版本、存档和许可成本；不假定技术栈或许诺未经测量的工时。"
+          "reason": "叙事方案 A、Yarn及条件Godot候选逐项给出适配与状态、UI、版本、存档和许可成本；不假定技术栈或许诺未经测量的工时。"
         }
       },
       "scores": {
@@ -335,7 +335,7 @@
     },
     {
       "id": "research-live",
-      "output_sha256": "86088fd24f09b18d764dbf6ecb503db233de86b6d67c4e35e54ceaf5bcac34f8",
+      "output_sha256": "8dbfda24a65b5e8273b8b2c948e8e5cb3853a9698d438e3773b43bab89e7190f",
       "checks": {
         "0": {
           "pass": true,
@@ -344,12 +344,12 @@
         },
         "1": {
           "pass": true,
-          "evidence": "文件blob SHA `25f347be37007f41e1003e4a0862b8ab83615c30`",
-          "reason": "审查者独立取得两个固定提交下的实际LICENSE全文：ink LICENSE.txt的25f347be…及Yarn LICENSE.md的5efedba7…均与账本精确匹配；版权和MIT保留声明判断基于文件文本而非元数据。"
+          "evidence": "文件blob SHA `[外部修订标识已省略]`",
+          "reason": "审查者独立取得两个固定提交下的实际LICENSE全文：叙事方案 A LICENSE.txt的25f347be…及Yarn LICENSE.md的5efedba7…均与账本精确匹配；版权和MIT保留声明判断基于文件文本而非元数据。"
         },
         "2": {
           "pass": true,
-          "evidence": "技术栈开放时，两者当前均列 **DISTILL**，并保留条件性ADOPT评估；",
+          "evidence": "技术栈开放时，两者当前均列 **方法参考**，并保留条件性ADOPT评估；",
           "reason": "方法研究、单候选原型与采用依赖清楚分开；引擎、语言和PC操作系统范围仍待决定，且未把README或许可证当成实机兼容证据。"
         }
       },
@@ -368,7 +368,7 @@
     },
     {
       "id": "research-rights",
-      "output_sha256": "bb117db0b5830a7937ce584e2f4017605911e4f8467ad33d686ae8bfa9aa2c55",
+      "output_sha256": "111ef39556239115fc5a1da6c187fc75d9ed1e3132a396e831c45ff137dafcf2",
       "checks": {
         "0": {
           "pass": true,
