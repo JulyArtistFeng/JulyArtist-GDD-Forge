@@ -43,6 +43,23 @@ python scripts/motion_check.py before.rgb after.rgb zones.json
 
 [motion_check.py](../scripts/motion_check.py) exits 0 for in-range measurements, 1 for a changed expectation and 2 for invalid inputs. Check the failing region in playback before editing. Lighting, particles, jitter and camera drift also change pixels. This comparison cannot prove motion quality, direction or physical contact. Use a separate plan for intentional stillness or skip this paired diagnostic when no motion is expected.
 
+## Diagnose a moving scene that still feels wrong
+
+Record a prediction before looking at the measurements. Include a counterexample that changes pixels just as much but has the wrong behavior. Compare consecutive frames and play the clip at normal speed. A changed fraction alone says nothing about flow direction or anatomical integrity.
+
+- Follow a feature across the lip, face and landing of a fall. Water should travel downstream, with foam forming at the impact. Watch for a pulsing sheet, sliding stone and repeated bright stripes. Check the neighboring pool separately.
+- In an idle, lock a small region inside the face, torso and planted foot. Inspect joints where loose clothing meets skin. Contrast motion of a free end against the rigid area. Avoid a general displacement grid across the face. Check both extremes of movement, the transition into attack, and a return to rest. A visible seam, stretched jaw or moving sole requires another pass even if the rest of the frame looks good.
+- Pair the same source in bright and dim conditions. Check the fixture, window, wall spill, floor, water reflection and nearby character tint. Inspect painted emission as well as actual light nodes. At noon check a work fire separately from a street lamp. Preserve the material and silhouette when removing glow. A dark halo or flat replacement patch is another defect.
+- Review hue and contrast at play scale. Preserve the brightest accents for deliberate attention, then recheck route clarity, pickups and HUD text. A softer image must still read.
+
+Optional [flow_check.py](../scripts/flow_check.py) estimates signed displacement in a small fixed strip. Supply a JSON array of at least five equally timed frames. Each row contains one 0–255 brightness sample per position along the same line, in increasing screen coordinate order. A narrow average across the line is fine. Use a radius larger than expected travel between frames and leave at least five interior samples. Example for descending motion in a vertical strip:
+
+```sh
+python scripts/flow_check.py profiles.json --radius 5 --sign 1
+```
+
+Exit 0 indicates alignment, 1 reversed or inconclusive, 2 invalid input. Inspect several lines and reverse time as a control. The heuristic removes the static mean and compares shifted correlations. Camera drift, aliasing, mixed directions, repeated patterns and small signals can mislead it. Keep the footage. Do not infer speed, realism, art quality or intent from this diagnostic.
+
 ## Keep identity through state changes
 
 In party or combat scenes, check idle and action against the target vector for both sides, including mirrored frames, asymmetric silhouettes and return to idle. Anchor effects at the hand or muzzle. Trace anticipation, launch, impact, visible HP, reaction and recovery. If HP reaches zero, review the final hit, weight transfer, grounded pose, action eligibility, cancellation of queued effects, persistence through the next selection and reset or revival. An invulnerable tutorial unit may legitimately never reach zero. Test minimum HP separately. A defeated unit must not display stale damage, charge again or silently give a turn to the wrong actor.

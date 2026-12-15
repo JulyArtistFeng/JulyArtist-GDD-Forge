@@ -1,5 +1,10 @@
 # Changelog
 
+## v6.6.2 · Motion direction and lighting
+
+- Inspect rigid anatomy beside moving fabric and check light states across painted reflections and scenery.
+- Add a directional brightness profile check with reverse, freeze and flicker controls.
+
 ## v6.6.1 · Environmental motion review
 
 - Compare a moving detail and a stable control in fixed-camera footage with a dependency-free RGB24 check.
