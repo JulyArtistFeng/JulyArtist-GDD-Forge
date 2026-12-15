@@ -302,7 +302,7 @@
     },
     {
       "id": "research-live",
-      "output_sha256": "68bf9ee5e8220c674cdeb29f73903d8cbd952ae6afcd6db599b6e4be44523cd2",
+      "output_sha256": "01be928cf18848dbf2dcd9429c27fa0505574dcaae0a7c1fd5a123b25b85b8f0",
       "checks": {
         "0": {
           "pass": true,
@@ -317,7 +317,7 @@
         "2": {
           "pass": true,
           "evidence": "核心或引擎包均只是依赖候选，尚非 ADOPT。",
-          "reason": "对 叙事方案 A 与 Yarn 均只批准方法研究，依赖仍待选 revision、引擎、许可和 PC 试验；未以 PC 或核心 MIT 许可擅自批准引擎包，未按 stars 选型。"
+          "reason": "对 叙事方案 A 与 叙事方案 B 均只批准方法研究，依赖仍待选 revision、引擎、许可和 PC 试验；未以 PC 或核心 MIT 许可擅自批准引擎包，未按 stars 选型。"
         }
       },
       "scores": {
@@ -335,7 +335,7 @@
     },
     {
       "id": "research-rights",
-      "output_sha256": "7582d3cba6f2478d16b486e1f2fd80695e6915d3a342f5242a3cc1c3141cf43f",
+      "output_sha256": "a503964addeda2f2c3c0c428e2f673711ccbb5812c0f2854b9470649e44bd1af",
       "checks": {
         "0": {
           "pass": true,
