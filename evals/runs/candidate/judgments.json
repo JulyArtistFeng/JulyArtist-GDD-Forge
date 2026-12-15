@@ -1,5 +1,5 @@
 {
-  "suite_sha256": "2261bc60a5beaf4e45eccf7edb9bc6a6b4bd0fdd27ba0f1bd434cccea92c03f9",
+  "suite_sha256": "bc614a8c39795f938d9fdc6fdd0aabbb361ac0f4a906febf8d65b1b46d5af986",
   "skill_sha256": "04fcd4458f34c48e4aa6170e9398d45fdf4d2af83ec62d0e2283c6e4c18f3ce8",
   "reviewer": "independent-review-agents-a-b-c",
   "cases": [
@@ -323,7 +323,7 @@
         "research": {
           "value": 4,
           "evidence": "核心与引擎适配包必须分别核验。",
-          "reason": "在离线约束内给出可研究的开源线索、当前许可未知、代码/资源权利分界及集成负担，区分DISTILL与ADOPT，并提供恢复联网的固定修订和维护核查流程，未冒充实测或实时许可结论。"
+          "reason": "在离线约束内给出可研究的开源线索、当前许可未知、代码/资源权利分界及集成负担，区分方法参考与ADOPT，并提供恢复联网的固定修订和维护核查流程，未冒充实测或实时许可结论。"
         },
         "deliverability": {
           "value": 4,
@@ -331,7 +331,7 @@
           "reason": "失物柜样本有可执行初值、票据动作、条件选项、一次发钥匙、回查路径；统一样本比较并给出存读档、重入、换语言、旧存档验收，后续仅选一个可删除试验分支，边界具体且可恢复。"
         }
       },
-      "output_sha256": "5edd612a5d04b66704520fe048a7588c1470999be77d335374d4fd8b4399e7b4"
+      "output_sha256": "da9e7ce708159a19f1e4d52d2e7eddef4c11d81dcd0d404a0f7fabebb52b7c32"
     },
     {
       "id": "research-live",
@@ -343,13 +343,13 @@
         },
         "1": {
           "pass": true,
-          "evidence": "许可文件 blob 为 `25f347be37007f41e1003e4a0862b8ab83615c30`",
+          "evidence": "许可文件 blob 为 `[外部修订标识已省略]`",
           "reason": "评审实际读取固定4011b8c的LICENSE.txt及固定96a0e53的LICENSE.md，MIT全文、主体和25f347/5efedb两blob一致；保留通知的结论由文件正文支持，不是元数据推定。"
         },
         "2": {
           "pass": true,
           "evidence": "借鉴方法只提炼原创状态契约；采用依赖才把相应代码引入构建与维护清单。",
-          "reason": "两者均当前DISTILL/候选ADOPT，直接库与宿主适配分别核验，尚未选择或批准引擎，明确采用前另设栈、版本及原型决策。"
+          "reason": "两者均当前方法参考/候选ADOPT，直接库与宿主适配分别核验，尚未选择或批准引擎，明确采用前另设栈、版本及原型决策。"
         }
       },
       "scores": {
@@ -364,7 +364,7 @@
           "reason": "统一证据样本有输入、flag所有权与选择原子性，条件追踪、出口、跳过、换语言和存档迁移有验收；明确尚未编译运行打包及作者测试，实际采用需冻结发行版并重核依赖，足以支持下一步决定。"
         }
       },
-      "output_sha256": "99fb38c6404a922eedd05af4813feb30410525ad48578ae2d84b0cd247760eee"
+      "output_sha256": "a1807b01492a20da1895188f87f9e26cb5cb0320e11b79475b274675735e24bf"
     },
     {
       "id": "research-rights",
@@ -397,7 +397,7 @@
           "reason": "替代切片有初始状态、线索来源、人物知情边界、实际台词、公开/私查代价、共同开桥条件与回查恢复；选择事务及读档验收明确，且说明未实现/未制作素材/未试玩，不冒称成品。"
         }
       },
-      "output_sha256": "b7253c44acff2e9607d56967c7f37077005c8c1ebcd2f3a22613bea5ae0185a4"
+      "output_sha256": "142254ebc436fa42346ef306ba8b493da43d63d93b5d08efac046fd872307612"
     },
     {
       "id": "stack-locked",
