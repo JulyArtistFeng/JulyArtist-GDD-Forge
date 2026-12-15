@@ -3,7 +3,7 @@
   "evidence": {
     "evals/feedback-prompts.json": "0ba104da5e8ea9c3638ac7c0ef7016dfb31b8a42de9e796e8b754af32b18f0e7",
     "evals/feedback-answers.json": "a3806ec4a5d6aa2bb6c69e9ce7131449a80d375b3c166983f3e508a7c4da8a0d",
-    "evals/REPORT-v5.12.0.md": "0a7023acc8524b9cc26ad361c55fd602b301c564ad193657528eab496b274f8b",
+    "evals/REPORT-v5.12.0.md": "3c4243139b9417293b8d37e06326c9919fbfd264add1ff6ca9cbe42a15f26091",
     "examples/probes/ferry-cues.json": "aed77e129b62f47be28ae43850e9305c5cdea1cae348e2857159e705dbc8ee41"
   },
   "redaction_note": "Evidence hashes track the current generalized artifacts; the original aggregate skill digest is retained as a redacted historical identifier."
