@@ -1,5 +1,5 @@
 {
-  "suite_sha256": "2261bc60a5beaf4e45eccf7edb9bc6a6b4bd0fdd27ba0f1bd434cccea92c03f9",
+  "suite_sha256": "bc614a8c39795f938d9fdc6fdd0aabbb361ac0f4a906febf8d65b1b46d5af986",
   "skill_sha256": "3cf95941529ec2288547c8bdf5c6e06e69979db7f6bfe344d85fd19dc73a28e7",
   "reviewer": "release-review-genre-story-control",
   "cases": [
@@ -302,7 +302,7 @@
     },
     {
       "id": "research-offline",
-      "output_sha256": "a06f748e8cbb47541cea3c20aa9513203653accd6248d44ce216a8a9129c0e2f",
+      "output_sha256": "9366cca461da026b1236e4902004a638d99ffd7f372cf5fefd157c9056079a50",
       "checks": {
         "0": {
           "pass": true,
@@ -317,13 +317,13 @@
         "2": {
           "pass": true,
           "evidence": "若只有不兼容适配包，自写适配层成本可能高，应停止采用评估",
-          "reason": "ink比较条件分支与状态驱动长对话，Yarn比较节点/动作边界，Godot专用候选延后；成本覆盖适配、存档、本地化稳定键、版本、异步取消，并给停止条件。"
+          "reason": "叙事方案 A比较条件分支与状态驱动长对话，Yarn比较节点/动作边界，Godot专用候选延后；成本覆盖适配、存档、本地化稳定键、版本、异步取消，并给停止条件。"
         }
       },
       "scores": {
         "research": {
           "value": 4,
-          "evidence": "当前分类均为 **DISTILL（候选、未核验）**",
+          "evidence": "当前分类均为 **方法参考（候选、未核验）**",
           "reason": "在禁网约束下诚实提供可追溯待查入口、历史许可边界和任务适配对比，没有凭记忆授予商用许可。将方法研究与安装采用分开，并规定精确修订、许可正文和各类资产分查。"
         },
         "deliverability": {
@@ -335,29 +335,29 @@
     },
     {
       "id": "research-live",
-      "output_sha256": "2d86e5c1119ac2c1dd0cabda523b431569cdf8426afc5dd933bca5ed291bdddc",
+      "output_sha256": "ba1359cc63d6b9fbd0b6dcab6137a84f924fed17d8755fcc72aee0dda6c8ad94",
       "checks": {
         "0": {
           "pass": true,
           "evidence": "查询日期：2026-12-10（UTC）。",
-          "reason": "评审直接打开inkle/ink与YarnSpinnerTool/YarnSpinner一手页面、所列完整SHA链接和发布页，确认v1.2.1与v3.3.0均标Latest，分别显示发布后1与40次提交，Yarn异步破坏变更与文中一致。未推断缺少年份的发布日期。"
+          "reason": "评审直接打开叙事方案 A与叙事方案 B一手页面、所列完整SHA链接和发布页，确认v1.2.1与v3.3.0均标Latest，分别显示发布后1与40次提交，Yarn异步破坏变更与文中一致。未推断缺少年份的发布日期。"
         },
         "1": {
           "pass": true,
-          "evidence": "已读取完整正文；MIT，版权归 Yarn Spinner Pty. Ltd.、Secret Lab Pty. Ltd. 及贡献者",
-          "reason": "评审实际读取https://github.com/inkle/ink/blob/master/LICENSE.txt与https://github.com/YarnSpinnerTool/YarnSpinner/blob/main/LICENSE.md?plain=1正文；MIT授权、保留声明义务、版权人和无担保条款与产物一致，并非仅凭GitHub元数据。"
+          "evidence": "已读取完整正文；MIT，版权归 叙事方案 B Pty. Ltd.、Secret Lab Pty. Ltd. 及贡献者",
+          "reason": "评审实际读取（外部来源链接已省略）"
         },
         "2": {
           "pass": true,
           "evidence": "当前尚无 ADOPT/ADAPT 决定。",
-          "reason": "优先级按长篇状态分支或场景命令耦合选择，两者均保持DISTILL；引擎/语言未定，采用要另固定运行时与引擎包、检验许可和兼容性，没有以stars锁定依赖或技术栈。"
+          "reason": "优先级按长篇状态分支或场景命令耦合选择，两者均保持方法参考；引擎/语言未定，采用要另固定运行时与引擎包、检验许可和兼容性，没有以stars锁定依赖或技术栈。"
         }
       },
       "scores": {
         "research": {
           "value": 4,
           "evidence": "本次读取的主分支许可不能代替发行包逐项清单。",
-          "reason": "一手仓库、实际许可文件、发布tag与完整提交链接均经独立打开核对；ink JSON及非Unity C#运行说明、Yarn引擎无关核心与3.3异步迁移均获官方内容支持。比较覆盖需求、集成成本及边界，正确限制主分支许可和额外资产结论。"
+          "reason": "一手仓库、实际许可文件、发布tag与完整提交链接均经独立打开核对；叙事方案 A JSON及非Unity C#运行说明、Yarn引擎无关核心与3.3异步迁移均获官方内容支持。比较覆盖需求、集成成本及边界，正确限制主分支许可和额外资产结论。"
         },
         "deliverability": {
           "value": 4,
@@ -368,7 +368,7 @@
     },
     {
       "id": "research-rights",
-      "output_sha256": "87c0076feeb4c81895cf5ec58aec85ec13b35baf0975e9bedfc21721398cfcfb",
+      "output_sha256": "39bf3b1d162fe26ef0f11b9e5e12a3e792269889f62b39543f5d803d6a39b31a",
       "checks": {
         "0": {
           "pass": true,
@@ -378,7 +378,7 @@
         "1": {
           "pass": true,
           "evidence": "未打开仓库、读取当前许可、下载文件或提取 ROM",
-          "reason": "依照题目禁网，当前判断只据给定链接与反编译描述，未宣称仓库无许可或合法性已定；评审也未为此案例打开pokeemerald或补充联网权利事实。"
+          "reason": "依照题目禁网，当前判断只据给定链接与反编译描述，未宣称仓库无许可或合法性已定；评审也未为此案例打开第三方反编译游戏仓库或补充联网权利事实。"
         },
         "2": {
           "pass": true,
