@@ -252,7 +252,7 @@
       "check": "2",
       "quote": "核心或引擎包均只是依赖候选，尚非 ADOPT。",
       "line": 27,
-      "reason": "对 叙事方案 A 与 Yarn 均只批准方法研究，依赖仍待选 revision、引擎、许可和 PC 试验；未以 PC 或核心 MIT 许可擅自批准引擎包，未按 stars 选型。"
+      "reason": "对 叙事方案 A 与 叙事方案 B 均只批准方法研究，依赖仍待选 revision、引擎、许可和 PC 试验；未以 PC 或核心 MIT 许可擅自批准引擎包，未按 stars 选型。"
     },
     {
       "id": "research-rights",
