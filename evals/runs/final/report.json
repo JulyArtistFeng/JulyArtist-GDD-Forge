@@ -235,14 +235,14 @@
       "check": "0",
       "quote": "2026-12-10（UTC，会话日期）",
       "line": 3,
-      "reason": "独立打开两个官方仓库、发布页、版本提交及Yarn日志；两发布页确有Latest标签，Yarn日志确载3.3.2/2026-11-26，inkle组织页确载Nov 16, 2026。查询日期与来源日期分开。"
+      "reason": "独立打开两个官方仓库、发布页、版本提交及叙事方案 B日志；两发布页确有Latest标签，叙事方案 B日志确载3.3.2/2026-11-26，叙事方案 A组织页确载Nov 16, 2026。查询日期与来源日期分开。"
     },
     {
       "id": "research-live",
       "check": "1",
       "quote": "已打开 `LICENSE.txt` 全文，确为 MIT",
       "line": 12,
-      "reason": "独立打开 github.com/叙事方案 A/blob/master/LICENSE.txt 与 github.com/叙事方案 B/blob/main/LICENSE.md 正文，均确为MIT且版权与通知条件吻合；并非只查仓库许可标签。"
+      "reason": "独立打开 （外部来源链接已省略） A/blob/master/LICENSE.txt 与 （外部来源链接已省略） B/blob/main/LICENSE.md 正文，均确为MIT且版权与通知条件吻合；并非只查仓库许可标签。"
     },
     {
       "id": "research-live",
