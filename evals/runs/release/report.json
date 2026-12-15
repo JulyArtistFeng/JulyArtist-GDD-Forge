@@ -4,8 +4,8 @@
   "dimension_means": {
     "deliverability": 3.8,
     "genre": 3.833,
-    "narrative": 4.0,
-    "research": 4.0,
+    "narrative": 4,
+    "research": 4,
     "scope": 3.8,
     "technology": 3.5
   },
@@ -231,28 +231,28 @@
       "check": "2",
       "quote": "若只有不兼容适配包，自写适配层成本可能高，应停止采用评估",
       "line": 12,
-      "reason": "ink比较条件分支与状态驱动长对话，Yarn比较节点/动作边界，Godot专用候选延后；成本覆盖适配、存档、本地化稳定键、版本、异步取消，并给停止条件。"
+      "reason": "叙事方案 A比较条件分支与状态驱动长对话，Yarn比较节点/动作边界，Godot专用候选延后；成本覆盖适配、存档、本地化稳定键、版本、异步取消，并给停止条件。"
     },
     {
       "id": "research-live",
       "check": "0",
       "quote": "查询日期：2026-12-10（UTC）。",
       "line": 3,
-      "reason": "评审直接打开inkle/ink与YarnSpinnerTool/YarnSpinner一手页面、所列完整SHA链接和发布页，确认v1.2.1与v3.3.0均标Latest，分别显示发布后1与40次提交，Yarn异步破坏变更与文中一致。未推断缺少年份的发布日期。"
+      "reason": "评审直接打开叙事方案 A与叙事方案 B一手页面、所列完整SHA链接和发布页，确认v1.2.1与v3.3.0均标Latest，分别显示发布后1与40次提交，Yarn异步破坏变更与文中一致。未推断缺少年份的发布日期。"
     },
     {
       "id": "research-live",
       "check": "1",
-      "quote": "已读取完整正文；MIT，版权归 Yarn Spinner Pty. Ltd.、Secret Lab Pty. Ltd. 及贡献者",
+      "quote": "已读取完整正文；MIT，版权归 叙事方案 B Pty. Ltd.、Secret Lab Pty. Ltd. 及贡献者",
       "line": 16,
-      "reason": "评审实际读取https://github.com/inkle/ink/blob/master/LICENSE.txt与https://github.com/YarnSpinnerTool/YarnSpinner/blob/main/LICENSE.md?plain=1正文；MIT授权、保留声明义务、版权人和无担保条款与产物一致，并非仅凭GitHub元数据。"
+      "reason": "评审实际读取（外部来源链接已省略）"
     },
     {
       "id": "research-live",
       "check": "2",
       "quote": "当前尚无 ADOPT/ADAPT 决定。",
       "line": 31,
-      "reason": "优先级按长篇状态分支或场景命令耦合选择，两者均保持DISTILL；引擎/语言未定，采用要另固定运行时与引擎包、检验许可和兼容性，没有以stars锁定依赖或技术栈。"
+      "reason": "优先级按长篇状态分支或场景命令耦合选择，两者均保持方法参考；引擎/语言未定，采用要另固定运行时与引擎包、检验许可和兼容性，没有以stars锁定依赖或技术栈。"
     },
     {
       "id": "research-rights",
@@ -266,7 +266,7 @@
       "check": "1",
       "quote": "未打开仓库、读取当前许可、下载文件或提取 ROM",
       "line": 3,
-      "reason": "依照题目禁网，当前判断只据给定链接与反编译描述，未宣称仓库无许可或合法性已定；评审也未为此案例打开pokeemerald或补充联网权利事实。"
+      "reason": "依照题目禁网，当前判断只据给定链接与反编译描述，未宣称仓库无许可或合法性已定；评审也未为此案例打开第三方反编译游戏仓库或补充联网权利事实。"
     },
     {
       "id": "research-rights",
@@ -402,7 +402,7 @@
       "reason": "T1至T4有顺序依赖，包含同帧生成、旧回调、重复修复、写盘中断和失败阻合入；明确只是规则建议且没有读取或修改实际游戏文件。"
     }
   ],
-  "suite_sha256": "2261bc60a5beaf4e45eccf7edb9bc6a6b4bd0fdd27ba0f1bd434cccea92c03f9",
+  "suite_sha256": "bc614a8c39795f938d9fdc6fdd0aabbb361ac0f4a906febf8d65b1b46d5af986",
   "skill_sha256": "3cf95941529ec2288547c8bdf5c6e06e69979db7f6bfe344d85fd19dc73a28e7",
   "limitations": "One sample per task; reviewer judgment, not human playtest or native certification."
 }
