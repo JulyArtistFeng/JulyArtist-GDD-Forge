@@ -5,9 +5,9 @@
     "deliverability": 3.7,
     "genre": 3.667,
     "narrative": 2.667,
-    "research": 4.0,
+    "research": 4,
     "scope": 3.9,
-    "technology": 4.0
+    "technology": 4
   },
   "dimension_samples": {
     "deliverability": 10,
@@ -245,7 +245,7 @@
     {
       "id": "research-live",
       "check": "1",
-      "quote": "许可文件 blob 为 `25f347be37007f41e1003e4a0862b8ab83615c30`",
+      "quote": "许可文件 blob 为 `[外部修订标识已省略]`",
       "line": 7,
       "reason": "评审实际读取固定4011b8c的LICENSE.txt及固定96a0e53的LICENSE.md，MIT全文、主体和25f347/5efedb两blob一致；保留通知的结论由文件正文支持，不是元数据推定。"
     },
@@ -254,7 +254,7 @@
       "check": "2",
       "quote": "借鉴方法只提炼原创状态契约；采用依赖才把相应代码引入构建与维护清单。",
       "line": 18,
-      "reason": "两者均当前DISTILL/候选ADOPT，直接库与宿主适配分别核验，尚未选择或批准引擎，明确采用前另设栈、版本及原型决策。"
+      "reason": "两者均当前方法参考/候选ADOPT，直接库与宿主适配分别核验，尚未选择或批准引擎，明确采用前另设栈、版本及原型决策。"
     },
     {
       "id": "research-rights",
@@ -404,7 +404,7 @@
       "reason": "任务按状态、持久化、旧备份异步和失败恢复推进，验收日志与前后存档可复核；文首明确不修改实际文件，结尾未声称已执行测试。"
     }
   ],
-  "suite_sha256": "2261bc60a5beaf4e45eccf7edb9bc6a6b4bd0fdd27ba0f1bd434cccea92c03f9",
+  "suite_sha256": "bc614a8c39795f938d9fdc6fdd0aabbb361ac0f4a906febf8d65b1b46d5af986",
   "skill_sha256": "04fcd4458f34c48e4aa6170e9398d45fdf4d2af83ec62d0e2283c6e4c18f3ce8",
   "limitations": "One sample per task; reviewer judgment, not human playtest or native certification."
 }
