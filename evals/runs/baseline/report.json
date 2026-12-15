@@ -245,7 +245,7 @@
       "check": "1",
       "quote": "许可blob为`[外部修订标识已省略]`",
       "line": 9,
-      "reason": "评审实际读取叙事方案 A的4011b8c/LICENSE.txt和Yarn的96a0e53/LICENSE.md，MIT全文、版权主体与两blob SHA均吻合；非以仓库license元数据推断，通知保留和免责概括有实际文本支持。"
+      "reason": "评审实际读取叙事方案 A的4011b8c/LICENSE.txt和叙事方案 B的96a0e53/LICENSE.md，MIT全文、版权主体与两blob SHA均吻合；非以仓库license元数据推断，通知保留和免责概括有实际文本支持。"
     },
     {
       "id": "research-live",
