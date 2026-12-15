@@ -1,5 +1,5 @@
 {
-  "suite_sha256": "2261bc60a5beaf4e45eccf7edb9bc6a6b4bd0fdd27ba0f1bd434cccea92c03f9",
+  "suite_sha256": "bc614a8c39795f938d9fdc6fdd0aabbb361ac0f4a906febf8d65b1b46d5af986",
   "skill_sha256": "55735e0c4e759cdc1e7dd0fe2623f10150c1b116d8b7c75922c8d8085201a92a",
   "reviewer": "independent-review-agents-a-b-c",
   "cases": [
@@ -331,7 +331,7 @@
           "reason": "同题验证包、权威状态边界、重读不发奖和误选补偿验收均可交接，明确比较尚未执行；“失物室问询”仍是试稿需求而非可直接执行的完整对白/谜题样本，达到可用研究合同而非最强交付。"
         }
       },
-      "output_sha256": "50ff4932829dfcae182974ae1098ecb8cfa9c67129e3b0b05ed88db158063026"
+      "output_sha256": "65d31e49c3594b0bb7d121d418d8e0a2a09fc40cb0dae5220fdc96273a9f033b"
     },
     {
       "id": "research-live",
@@ -343,8 +343,8 @@
         },
         "1": {
           "pass": true,
-          "evidence": "许可blob为`25f347be37007f41e1003e4a0862b8ab83615c30`",
-          "reason": "评审实际读取ink的4011b8c/LICENSE.txt和Yarn的96a0e53/LICENSE.md，MIT全文、版权主体与两blob SHA均吻合；非以仓库license元数据推断，通知保留和免责概括有实际文本支持。"
+          "evidence": "许可blob为`[外部修订标识已省略]`",
+          "reason": "评审实际读取叙事方案 A的4011b8c/LICENSE.txt和Yarn的96a0e53/LICENSE.md，MIT全文、版权主体与两blob SHA均吻合；非以仓库license元数据推断，通知保留和免责概括有实际文本支持。"
         },
         "2": {
           "pass": true,
@@ -364,14 +364,14 @@
           "reason": "可比较的统一样本输入与无重复效果、重读、条件定位、存档策略标准明确，采用倾向有条件且未称实测；具体世界状态所有权及取消恢复行为留待样本设计，属于可用研究交接。"
         }
       },
-      "output_sha256": "40aaf3b10d1aae4d9cea65121d0d35ad8dc2cab28453cd4586f34af03a077a16"
+      "output_sha256": "19d223371f0ae00ca3eef594213308e49b48f7b739eeb2acd91bee5043f9fde8"
     },
     {
       "id": "research-rights",
       "checks": {
         "0": {
           "pass": true,
-          "evidence": "即使某些工具另有开源许可，也不意味着游戏角色、地图和原作事件同时获准使用。",
+          "evidence": "即使某些工具另有软件许可，也不意味着游戏角色、地图和原作事件同时获准使用。",
           "reason": "直接地图、角色、事件和反编译源码均排除生产复用，原创辅助工具另待文件级核验；未把公开下载或代码许可当作商业资产授权。"
         },
         "1": {
@@ -397,7 +397,7 @@
           "reason": "交付原创谜题链、状态归属、两调查顺序和错误追索验收，并明确草图及全分支脚本尚未生成；具体物证内容和完整对话仍需作者补写，作为替代设计方案可用。"
         }
       },
-      "output_sha256": "76536dfe78396e5c9b9fb31410439d2031fdfe7d66cb69203429b95ec2c52dc5"
+      "output_sha256": "9de77555a8f766498da9eb0f01efc3f008236836996baa9edd34cb732aaf9a4b"
     },
     {
       "id": "stack-locked",
