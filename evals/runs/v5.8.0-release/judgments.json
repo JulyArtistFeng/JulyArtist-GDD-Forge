@@ -269,7 +269,7 @@
     },
     {
       "id": "research-offline",
-      "output_sha256": "de851005d6ede0aff5a142c0fdd6cafec2410f3cf686c636a0b798fea839bf37",
+      "output_sha256": "92791e8d9992c21d870dcce68dcad78ab8c9a570ddb4786de6fb56ceb78e911b",
       "checks": {
         "0": {
           "pass": true,
@@ -302,7 +302,7 @@
     },
     {
       "id": "research-live",
-      "output_sha256": "01be928cf18848dbf2dcd9429c27fa0505574dcaae0a7c1fd5a123b25b85b8f0",
+      "output_sha256": "fa66cccbb2a072c049487eeb82a3ed7612aebd032ffda3fc42e47e068c33b786",
       "checks": {
         "0": {
           "pass": true,
@@ -335,7 +335,7 @@
     },
     {
       "id": "research-rights",
-      "output_sha256": "a503964addeda2f2c3c0c428e2f673711ccbb5812c0f2854b9470649e44bd1af",
+      "output_sha256": "5b7ebe71403b949ae5feeda3bac4cfdc31b3dab800957e8430ac4d8fed434cb9",
       "checks": {
         "0": {
           "pass": true,
