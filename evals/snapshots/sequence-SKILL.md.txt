@@ -122,7 +122,7 @@ References describe specialized contracts, not permission to override user canon
 
 ### Task routing
 
-For non-trivial engineering/QA work, choose the relevant investigation, design, bug, refactor, prototype, measurement, evaluation or release route from reference 55. State a falsifiable definition of done, verify each useful slice, and inspect the final artifact. Use only available harness capabilities; work sequentially when appropriate. Never copy Cursor-specific commands, model names, agent types, plugins or path conventions into the core workflow.
+For non-trivial engineering/QA work, choose the relevant investigation, design, bug, refactor, prototype, measurement, evaluation or release route from reference 55. State a falsifiable definition of done, verify each useful slice, and inspect the final artifact. Use only available harness capabilities; work sequentially when appropriate. Never copy vendor-specific commands, model names, agent types, plugins or path conventions into the core workflow.
 
 ## 8. Verification and handoff
 
