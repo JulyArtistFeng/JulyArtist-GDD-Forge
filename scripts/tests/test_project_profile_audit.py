@@ -136,10 +136,10 @@ class CorePolicyTests(unittest.TestCase):
         self.assertIn("reuse/merge/defer", text)
         self.assertIn("there are no universal limits", text)
 
-    def test_pstack_task_routing_is_in_core_workflow(self):
+    def test_task_routing_is_in_core_workflow(self):
         text = Path("SKILL.md").read_text(encoding="utf-8").lower()
-        self.assertIn("pstack-derived task routing", text)
-        self.assertIn("never copy cursor-specific commands", text)
+        self.assertIn("### task routing", text)
+        self.assertIn("never copy vendor-specific commands", text)
 
 
 if __name__ == "__main__":
