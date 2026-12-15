@@ -194,7 +194,7 @@ For this release, a main-branch push whose commit message contains `[release v6.
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | Compact entry and conditional routing |
-| `references/43–66` | Specialized design, narrative, research, workflow, applicability document hygiene, feature selection, artistic direction, invention, play trials, creative judgment and environmental feedback |
+| `references/43–72` | Specialized design, narrative, research, workflow, applicability, document hygiene, feature selection, artistic direction, invention, play trials, creative judgment, environmental feedback, production handoff and playable review |
 | `references/schemas`, `references/templates` | Data contracts and optional authoring starters |
 | `scripts`, `scripts/tests` | Auditors, eval runner, distribution checks and regressions |
 | `examples` | Legacy manifests and small playable models |
@@ -203,7 +203,7 @@ For this release, a main-branch push whose commit message contains `[release v6.
 
 ## Research and rights
 
-[Reference 52](references/52-open-source-reference-distillation.md) is a dated discovery ledger, not current verification or an adoption list. Before recommending dependencies, verify first-party repository activity, actual license files, compatibility and integration cost. Stars are a discovery signal only. With browsing forbidden/unavailable, disclose unverified candidates and unknowns.
+External dependencies and services are optional. Evaluate them only when a project has a demonstrated capability gap. Verify the exact version, first-party documentation, license scope, compatibility, security, privacy and integration cost before approval. Keep original implementation and existing project capabilities as the default; disclose unknowns when verification is unavailable.
 
 Separate pattern learning from source/asset/story reuse. Decompilation or missing/unclear licenses confer no default copying or commercial distribution permission.
 
