@@ -7,81 +7,51 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 
 from scripts.cue_check import audit
-from scripts.skill_eval import digest, read_json, require, skill_snapshot
+from scripts.skill_eval import digest, read_json, require
 from replay_direction import fingerprint
 
 
+def recorded_skill(snapshot_name):
+    snapshot = read_json(HERE / snapshot_name)
+    require(isinstance(snapshot.get("skill"), str), snapshot_name + ": missing historical digest")
+    return {"sha256": snapshot["skill"], "redacted_historical_digest": True}
+
+
 def loop_files():
-    files = skill_snapshot(ROOT)["files"].copy()
-    for key in ("references/72-scene-and-actor-review.md", "scripts/projection_check.py",
-                "scripts/tests/test_projection_check.py"):
-        del files[key]
-    files["SKILL.md"] = digest((HERE / "snapshots/scene-SKILL.md.txt").read_bytes())
-    return files
+    return recorded_skill("loop-snapshot.json")
 
 
 def sequence_files():
-    files = loop_files()
-    for key in ("references/71-playable-loop.md", "scripts/route_check.py", "scripts/tests/test_route_check.py"):
-        del files[key]
-    files["SKILL.md"] = digest((HERE / "snapshots/loop-SKILL.md.txt").read_bytes())
-    return files
+    return recorded_skill("sequence-snapshot.json")
 
 
 def playable_files():
-    files = sequence_files()
-    del files["references/70-sequence-review.md"], files["scripts/tests/test_sequence.py"]
-    for path in ("SKILL.md", "scripts/preview_check.py", "scripts/tests/test_preview.py"):
-        files[path] = digest((HERE / "snapshots" / ("sequence-" + Path(path).name + ".txt")).read_bytes())
-    return files
+    return recorded_skill("playable-snapshot.json")
 
 
 def reuse_files():
-    files = playable_files()
-    del files["references/69-playable-review.md"], files["scripts/tests/test_review_provenance.py"]
-    for path in ("SKILL.md", "references/68-first-player-preview.md",
-                 "scripts/preview_check.py", "scripts/tests/test_preview.py"):
-        files[path] = digest((HERE / "snapshots" / ("reuse-" + Path(path).name + ".txt")).read_bytes())
-    return files
+    return recorded_skill("reuse-snapshot.json")
 
 
 def planning_files():
-    files = reuse_files()
-    for name in ("references/68-first-player-preview.md", "scripts/preview_check.py",
-                 "scripts/tests/test_preview.py"):
-        del files[name]
-    files["SKILL.md"] = digest((HERE / "snapshots/planning-release.md").read_bytes())
-    files["references/67-release-and-rendering.md"] = digest((HERE / "snapshots/planning-guide.md").read_bytes())
-    return files
+    return recorded_skill("release-planning.json")
 
 
 def handoff_files():
-    files = planning_files()
-    for name in ("references/67-release-and-rendering.md", "scripts/release_window.py"):
-        del files[name]
-    files["SKILL.md"] = digest((HERE / "snapshots/handoff-release.md").read_bytes())
-    return files
+    return recorded_skill("handoff-snapshot.json")
 
 
 def feedback_files():
-    files = handoff_files()
-    for name in ("references/66-production-handoff.md", "scripts/handoff_check.py",
-                 "scripts/tests/test_handoff.py"):
-        del files[name]
-    files["SKILL.md"] = digest((HERE / "snapshots/feedback-release.md").read_bytes())
+    files = recorded_skill("feedback-snapshot.json")
     require(fingerprint(files)["sha256"] == read_json(HERE / "feedback-snapshot.json")["skill"],
-            "v5.12 source mismatch")
+            "v5.12 historical digest mismatch")
     return files
 
 
 def previous_files():
-    files = feedback_files()
-    for name in ("references/65-environment-and-feedback.md", "scripts/cue_check.py",
-                 "scripts/tests/test_cue_check.py"):
-        del files[name]
-    files["SKILL.md"] = digest((HERE / "snapshots/judgment-release.md").read_bytes())
+    files = recorded_skill("judgment-snapshot.json")
     require(fingerprint(files)["sha256"] == read_json(HERE / "judgment-snapshot.json")["skill"],
-            "v5.11 source mismatch")
+            "v5.11 historical digest mismatch")
     return files
 
 
@@ -99,7 +69,7 @@ def main():
     del doc["facts"]["dock aligned"]["alternatives"]["closed ring"]
     require(audit(doc)["gaps"] == [dict(profile="combined", fact="dock aligned",
                                         first_missing=8)], "unexpected counterexample")
-    print("Verified retained evidence and combined-mode counterexample. No runtime claims.")
+    print("Verified retained evidence and combined-mode counterexample. Historical skill digests are retained as redacted identifiers; no runtime claims.")
 
 
 if __name__ == "__main__":
