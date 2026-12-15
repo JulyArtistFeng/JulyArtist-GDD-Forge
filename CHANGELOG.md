@@ -44,7 +44,7 @@
 - Tie environmental motion, effects and sound to player decisions. Protect useful silence, timing, contact and readable alternatives.
 - Add an optional engine-neutral cue coverage check for combined settings, with a ferry example and bounded enumeration tests.
 - Compare a single representative asset before bulk work. Separate rights and measured costs by input and production route.
-- Record public reference findings and two short comparisons. Preserve historical evaluation snapshots.
+- Record generalized external-tool selection criteria, rights boundaries and two short comparisons. Historical research artifacts are retained in generalized form; no external product or asset is a required dependency.
 
 ## 5.11.0 — 2026-12-14
 
