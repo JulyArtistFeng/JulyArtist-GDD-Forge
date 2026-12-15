@@ -11,8 +11,16 @@ from scripts.skill_eval import digest, read_json, require, skill_snapshot
 from replay_direction import fingerprint
 
 
-def playable_files():
+def sequence_files():
     files = skill_snapshot(ROOT)["files"].copy()
+    for key in ("references/71-playable-loop.md", "scripts/route_check.py", "scripts/tests/test_route_check.py"):
+        del files[key]
+    files["SKILL.md"] = digest((HERE / "snapshots/loop-SKILL.md.txt").read_bytes())
+    return files
+
+
+def playable_files():
+    files = sequence_files()
     del files["references/70-sequence-review.md"], files["scripts/tests/test_sequence.py"]
     for path in ("SKILL.md", "scripts/preview_check.py", "scripts/tests/test_preview.py"):
         files[path] = digest((HERE / "snapshots" / ("sequence-" + Path(path).name + ".txt")).read_bytes())

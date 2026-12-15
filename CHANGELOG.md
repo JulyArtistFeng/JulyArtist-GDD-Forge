@@ -1,5 +1,9 @@
 # Changelog
 
+## v6.5.0 · Playable loops
+
+- Derive usable systems from player goals. Check source behavior, first use, persistence and alternate paths. Add a standalone replay log checker.
+
 ## v6.4.0 · Sequence review
 
 - Compare interaction layout and command order, poses, hit timing and repeated sounds. First-player records now require sequence fields from reference 70.
