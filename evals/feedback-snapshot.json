@@ -1,10 +1,10 @@
 {
   "skill": "a93d9821592d9de85fa942525ad2e3809c2b60ab06a562abf00535565e4c5d8a",
   "evidence": {
-    "evals/feedback-prompts.json": "0ba104da5e8ea9c3638ac7c0ef7016dfb31b8a42de9e796e8b754af32b18f0e7",
-    "evals/feedback-answers.json": "a3806ec4a5d6aa2bb6c69e9ce7131449a80d375b3c166983f3e508a7c4da8a0d",
-    "evals/REPORT-v5.12.0.md": "3c4243139b9417293b8d37e06326c9919fbfd264add1ff6ca9cbe42a15f26091",
-    "examples/probes/ferry-cues.json": "aed77e129b62f47be28ae43850e9305c5cdea1cae348e2857159e705dbc8ee41"
+    "evals/feedback-prompts.json": "9d52403ede228f80366ca3bb94e8205be3f37bef44fb951bcadf193919b5843b",
+    "evals/feedback-answers.json": "8439271e1ee3eac26fc6cc6b27dacb6ba5ca6260f774818cf60cb2e495ffb64a",
+    "evals/REPORT-v5.12.0.md": "24bb6c2ab42b6b955f7a6ee3752bf5cbc4ea584e930c32a951b6760af4afe6c8",
+    "examples/probes/ferry-cues.json": "c1824d5bd65e03569b4129d3f485c822f8580da9c648b7affc418d93dee88ae3"
   },
-  "redaction_note": "Evidence hashes track the current generalized artifacts; the original aggregate skill digest is retained as a redacted historical identifier."
+  "redaction_note": "The report is generalized; unchanged prompts, answers and probe evidence retain their original hashes. The original aggregate skill digest remains a redacted historical identifier."
 }
