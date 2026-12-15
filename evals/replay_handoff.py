@@ -21,8 +21,9 @@ def main():
     preview = read_json(ROOT / "evals/preview-snapshot.json")
     from replay_feedback import reuse_files, playable_files
     sequence = read_json(ROOT / "evals/sequence-snapshot.json")
-    from replay_feedback import sequence_files
-    require(skill_snapshot(ROOT)["sha256"] == read_json(ROOT / "evals/loop-snapshot.json")["skill"], "6.5 source")
+    from replay_feedback import sequence_files, loop_files
+    require(skill_snapshot(ROOT)["sha256"] == read_json(ROOT / "evals/scene-snapshot.json")["skill"], "6.6 source")
+    require(fingerprint(loop_files())["sha256"] == read_json(ROOT / "evals/loop-snapshot.json")["skill"], "6.5 source")
     require(fingerprint(sequence_files())["sha256"] == sequence["skill"], "6.4 source")
     require(digest((ROOT / "examples/preview/preview.json").read_bytes()) == sequence["example"], "6.4 example")
     playable = read_json(ROOT / "evals/playable-snapshot.json")

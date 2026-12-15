@@ -1,5 +1,9 @@
 # Changelog
 
+## v6.6.0 · Scene and actor review
+
+- Compare footage with a playable route, separate useful props from clutter, trace facing, knockout and recovery, and verify saved visual identity. Add an optional projection comparison utility and regression fixtures.
+
 ## v6.5.0 · Playable loops
 
 - Derive usable systems from player goals. Check source behavior, first use, persistence and alternate paths. Add a standalone replay log checker.
