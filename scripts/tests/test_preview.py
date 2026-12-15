@@ -15,6 +15,10 @@ class Preview(unittest.TestCase):
         self.p = Path(temp.name) / "example.json"
         self.d = read(SAMPLE)
         self.d.update(placeholders=[], open_defects=[], audience="first_player", sound="integrated")
+        self.d["sequence"].update(evidence="playthrough", idle="Reed bends", action="Step",
+                                  response="Splash", recovery="Foot plants", cancel="Stop on shore",
+                                  retry="Return crossing", sound_trials=3, audio_evidence="game_audio",
+                                  repeated_sound="Water masks a repeated click")
         self.d["reuse"] = "reuse.json"
         self.d["alternate_route"] = "Turn back before the dock and retry."
         self.reuse = self.p.parent / "reuse.json"

@@ -92,5 +92,18 @@
       "sha256": ""
     }
   },
-  "repairs": []
+  "repairs": [],
+  "sequence": {
+    "build": "study-01",
+    "evidence": "",
+    "idle": "",
+    "action": "",
+    "response": "",
+    "recovery": "",
+    "cancel": "",
+    "retry": "",
+    "sound_trials": 0,
+    "repeated_sound": "",
+    "audio_evidence": ""
+  }
 }

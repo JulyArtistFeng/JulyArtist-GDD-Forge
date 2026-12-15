@@ -19,10 +19,13 @@ def main():
     from replay_feedback import planning_files
     require(fingerprint(planning_files())["sha256"] == current["skill"], "6.1 source")
     preview = read_json(ROOT / "evals/preview-snapshot.json")
-    from replay_feedback import reuse_files
+    from replay_feedback import reuse_files, playable_files
+    sequence = read_json(ROOT / "evals/sequence-snapshot.json")
+    require(skill_snapshot(ROOT)["sha256"] == sequence["skill"], "6.4 source")
+    require(digest((ROOT / "examples/preview/preview.json").read_bytes()) == sequence["example"], "6.4 example")
     playable = read_json(ROOT / "evals/playable-snapshot.json")
-    require(skill_snapshot(ROOT)["sha256"] == playable["skill"], "6.3 source")
-    require(digest((ROOT / "examples/preview/preview.json").read_bytes()) == playable["example"], "6.3 example")
+    require(fingerprint(playable_files())["sha256"] == playable["skill"], "6.3 source")
+    require(digest((ROOT / "evals/snapshots/sequence-preview.json.txt").read_bytes()) == playable["example"], "6.3 example")
     old = reuse_files()
     for path in ("SKILL.md", "references/68-first-player-preview.md",
                  "scripts/preview_check.py", "scripts/tests/test_preview.py"):

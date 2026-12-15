@@ -1,5 +1,9 @@
 # Changelog
 
+## v6.4.0 · Sequence review
+
+- Compare interaction layout and command order, poses, hit timing and repeated sounds. First-player records now require sequence fields from reference 70.
+
 ## v6.3.0 · Playable review
 
 - Add review of visual coherence, reference use, sourcing and believable spaces. Require alternate play, observation provenance and repair history in first-player records. Migrate with reference 68.

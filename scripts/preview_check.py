@@ -78,6 +78,17 @@ def check(path):
         if data.get(key) != []:
             gaps.append(key)
     silent = data.get("sound") == "authored_silence"
+    sequence = data.get("sequence")
+    fields = ("idle", "action", "response", "recovery", "cancel", "retry")
+    if (type(sequence) is not dict or sequence.get("build") != data.get("build")
+            or sequence.get("evidence") != "playthrough"
+            or not all(name(sequence.get(k)) for k in fields)
+            or len({sequence[k].casefold() for k in fields}) != len(fields)):
+        gaps.append("sequence")
+    elif not silent and (type(sequence.get("sound_trials")) is not int or sequence["sound_trials"] < 3
+                         or not name(sequence.get("repeated_sound"))
+                         or sequence.get("audio_evidence") not in ("game_audio", "playthrough")):
+        gaps.append("sequence_audio")
     if silent:
         if not name(data.get("silence_basis")):
             gaps.append("intentional silence needs design basis")
