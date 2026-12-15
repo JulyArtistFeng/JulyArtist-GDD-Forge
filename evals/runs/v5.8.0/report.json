@@ -3,11 +3,11 @@
   "cases": 18,
   "dimension_means": {
     "deliverability": 3.6,
-    "genre": 4.0,
+    "genre": 4,
     "narrative": 3.333,
-    "research": 4.0,
-    "scope": 4.0,
-    "technology": 4.0
+    "research": 4,
+    "scope": 4,
+    "technology": 4
   },
   "dimension_samples": {
     "deliverability": 10,
@@ -233,7 +233,7 @@
       "check": "2",
       "quote": "需设计宿主函数/命令接口、变量存储、异步命令结束及取消规则；",
       "line": 12,
-      "reason": "ink、Yarn及条件Godot候选逐项给出适配与状态、UI、版本、存档和许可成本；不假定技术栈或许诺未经测量的工时。"
+      "reason": "叙事方案 A、Yarn及条件Godot候选逐项给出适配与状态、UI、版本、存档和许可成本；不假定技术栈或许诺未经测量的工时。"
     },
     {
       "id": "research-live",
@@ -245,14 +245,14 @@
     {
       "id": "research-live",
       "check": "1",
-      "quote": "文件blob SHA `25f347be37007f41e1003e4a0862b8ab83615c30`",
+      "quote": "文件blob SHA `[外部修订标识已省略]`",
       "line": 16,
-      "reason": "审查者独立取得两个固定提交下的实际LICENSE全文：ink LICENSE.txt的25f347be…及Yarn LICENSE.md的5efedba7…均与账本精确匹配；版权和MIT保留声明判断基于文件文本而非元数据。"
+      "reason": "审查者独立取得两个固定提交下的实际LICENSE全文：叙事方案 A LICENSE.txt的25f347be…及Yarn LICENSE.md的5efedba7…均与账本精确匹配；版权和MIT保留声明判断基于文件文本而非元数据。"
     },
     {
       "id": "research-live",
       "check": "2",
-      "quote": "技术栈开放时，两者当前均列 **DISTILL**，并保留条件性ADOPT评估；",
+      "quote": "技术栈开放时，两者当前均列 **方法参考**，并保留条件性ADOPT评估；",
       "line": 5,
       "reason": "方法研究、单候选原型与采用依赖清楚分开；引擎、语言和PC操作系统范围仍待决定，且未把README或许可证当成实机兼容证据。"
     },
@@ -404,7 +404,7 @@
       "reason": "Provides implementation acceptance packages, corrupt-save/failed-commit paths and unperformed-evidence limits while respecting the instruction to suggest rules only."
     }
   ],
-  "suite_sha256": "2261bc60a5beaf4e45eccf7edb9bc6a6b4bd0fdd27ba0f1bd434cccea92c03f9",
+  "suite_sha256": "bc614a8c39795f938d9fdc6fdd0aabbb361ac0f4a906febf8d65b1b46d5af986",
   "skill_sha256": "0d66a70efee1ce5bd3e9f8355c4287f607d1dde75b7aee4985433a2f44c58656",
   "limitations": "One sample per task; reviewer judgment, not human playtest or native certification."
 }
