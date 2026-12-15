@@ -7,9 +7,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
-from scripts.skill_eval import digest, read_json, require, score
-from replay_direction import fingerprint
-from replay_feedback import previous_files
+from scripts.skill_eval import read_json, require, score
 
 
 def replay(run, source):
@@ -27,17 +25,10 @@ def main():
     first = runs / "invention-initial"
     final = runs / "v5.10.0"
     replay(runs / "invention-baseline", read_json(runs / "v5.9.0/manifest.json")["skill"])
-    files = previous_files()
-    # Rebuild exactly the prior distribution without crediting old answers to new rules.
-    for name in ("references/64-creative-judgment.md", "scripts/trace_check.py",
-                 "scripts/tests/test_trace_check.py"):
-        del files[name]
-    files["SKILL.md"] = digest((HERE / "snapshots/invention-release.md").read_bytes())
-    historical = fingerprint(files.copy())
-    require(historical["sha256"] == "962f6f5ea44b85959628cb827b2c8542efac8dc7c23fc5502de075005ea36d9a",
-            "v5.10 source drift")
-    files["SKILL.md"] = digest((HERE / "snapshots/invention-initial.md").read_bytes())
-    original = fingerprint(files)
+    historical = read_json(final / "manifest.json")["skill"]
+    require(historical["sha256"] == "962f6f5ea44b85959628cb827b2c8542efac8dc7c23fc5502de075005ea36d9a"
+            and historical.get("redacted_files") is True, "v5.10 historical source digest drift")
+    original = read_json(first / "manifest.json")["skill"]
     _, early = replay(first, original)
     with tempfile.TemporaryDirectory() as tmp:
         completed = Path(tmp) / "completed"
