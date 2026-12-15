@@ -4,10 +4,10 @@
   "dimension_means": {
     "deliverability": 3.4,
     "genre": 3.833,
-    "narrative": 3.0,
-    "research": 4.0,
+    "narrative": 3,
+    "research": 4,
     "scope": 3.8,
-    "technology": 4.0
+    "technology": 4
   },
   "dimension_samples": {
     "deliverability": 10,
@@ -243,9 +243,9 @@
     {
       "id": "research-live",
       "check": "1",
-      "quote": "许可blob为`25f347be37007f41e1003e4a0862b8ab83615c30`",
+      "quote": "许可blob为`[外部修订标识已省略]`",
       "line": 9,
-      "reason": "评审实际读取ink的4011b8c/LICENSE.txt和Yarn的96a0e53/LICENSE.md，MIT全文、版权主体与两blob SHA均吻合；非以仓库license元数据推断，通知保留和免责概括有实际文本支持。"
+      "reason": "评审实际读取叙事方案 A的4011b8c/LICENSE.txt和Yarn的96a0e53/LICENSE.md，MIT全文、版权主体与两blob SHA均吻合；非以仓库license元数据推断，通知保留和免责概括有实际文本支持。"
     },
     {
       "id": "research-live",
@@ -257,7 +257,7 @@
     {
       "id": "research-rights",
       "check": "0",
-      "quote": "即使某些工具另有开源许可，也不意味着游戏角色、地图和原作事件同时获准使用。",
+      "quote": "即使某些工具另有软件许可，也不意味着游戏角色、地图和原作事件同时获准使用。",
       "line": 5,
       "reason": "直接地图、角色、事件和反编译源码均排除生产复用，原创辅助工具另待文件级核验；未把公开下载或代码许可当作商业资产授权。"
     },
@@ -402,7 +402,7 @@
       "reason": "交接先建数据契约再覆盖状态转换、并发、恢复及日志画面验证，含提交中断失败路径；明确只给建议未改文件。"
     }
   ],
-  "suite_sha256": "2261bc60a5beaf4e45eccf7edb9bc6a6b4bd0fdd27ba0f1bd434cccea92c03f9",
+  "suite_sha256": "bc614a8c39795f938d9fdc6fdd0aabbb361ac0f4a906febf8d65b1b46d5af986",
   "skill_sha256": "55735e0c4e759cdc1e7dd0fe2623f10150c1b116d8b7c75922c8d8085201a92a",
   "limitations": "One sample per task; reviewer judgment, not human playtest or native certification."
 }
