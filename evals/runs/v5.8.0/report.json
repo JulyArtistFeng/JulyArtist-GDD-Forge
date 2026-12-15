@@ -233,7 +233,7 @@
       "check": "2",
       "quote": "需设计宿主函数/命令接口、变量存储、异步命令结束及取消规则；",
       "line": 12,
-      "reason": "叙事方案 A、Yarn及条件Godot候选逐项给出适配与状态、UI、版本、存档和许可成本；不假定技术栈或许诺未经测量的工时。"
+      "reason": "叙事方案 A、叙事方案 B及条件Godot候选逐项给出适配与状态、UI、版本、存档和许可成本；不假定技术栈或许诺未经测量的工时。"
     },
     {
       "id": "research-live",
@@ -247,7 +247,7 @@
       "check": "1",
       "quote": "文件blob SHA `[外部修订标识已省略]`",
       "line": 16,
-      "reason": "审查者独立取得两个固定提交下的实际LICENSE全文：叙事方案 A LICENSE.txt的25f347be…及Yarn LICENSE.md的5efedba7…均与账本精确匹配；版权和MIT保留声明判断基于文件文本而非元数据。"
+      "reason": "审查者独立取得两个固定提交下的实际LICENSE全文：叙事方案 A LICENSE.txt的25f347be…及叙事方案 B LICENSE.md的5efedba7…均与账本精确匹配；版权和MIT保留声明判断基于文件文本而非元数据。"
     },
     {
       "id": "research-live",
