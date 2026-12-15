@@ -1,0 +1,84 @@
+{
+  "build": "study-01",
+  "target": "desktop 1280x720",
+  "audience": "internal",
+  "route": "Launch, dock, hear the bell, retry",
+  "intent": "A quiet arrival after a lonely crossing",
+  "sound": "temporary",
+  "placeholders": [
+    "temporary music",
+    "debug markers"
+  ],
+  "open_defects": [
+    "rope vanishes against water"
+  ],
+  "reviews": {
+    "first_frame": {
+      "build": "study-01",
+      "pass": false,
+      "observed": ""
+    },
+    "motion": {
+      "build": "study-01",
+      "pass": false,
+      "observed": ""
+    },
+    "interface": {
+      "build": "study-01",
+      "pass": false,
+      "observed": ""
+    },
+    "music": {
+      "build": "study-01",
+      "pass": false,
+      "observed": ""
+    },
+    "mix": {
+      "build": "study-01",
+      "pass": false,
+      "observed": ""
+    },
+    "agency": {
+      "build": "study-01",
+      "pass": false,
+      "observed": ""
+    },
+    "retry": {
+      "build": "study-01",
+      "pass": false,
+      "observed": ""
+    },
+    "performance": {
+      "build": "study-01",
+      "pass": false,
+      "observed": ""
+    },
+    "rights": {
+      "build": "study-01",
+      "pass": false,
+      "observed": ""
+    }
+  },
+  "captures": {
+    "opening": {
+      "build": "study-01",
+      "path": "opening.missing",
+      "sha256": ""
+    },
+    "action": {
+      "build": "study-01",
+      "path": "action.missing",
+      "sha256": ""
+    },
+    "playthrough": {
+      "build": "study-01",
+      "path": "playthrough.missing",
+      "sha256": ""
+    },
+    "game_audio": {
+      "build": "study-01",
+      "path": "game_audio.missing",
+      "sha256": ""
+    }
+  }
+}

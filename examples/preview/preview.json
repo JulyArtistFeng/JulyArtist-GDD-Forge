@@ -3,6 +3,7 @@
   "target": "desktop 1280x720",
   "audience": "internal",
   "route": "Launch, dock, hear the bell, retry",
+  "alternate_route": "",
   "intent": "A quiet arrival after a lonely crossing",
   "sound": "temporary",
   "placeholders": [
@@ -21,27 +22,37 @@
     "motion": {
       "build": "study-01",
       "pass": false,
-      "observed": ""
+      "observed": "",
+      "method": "",
+      "evidence": ""
     },
     "interface": {
       "build": "study-01",
       "pass": false,
-      "observed": ""
+      "observed": "",
+      "method": "",
+      "evidence": ""
     },
     "music": {
       "build": "study-01",
       "pass": false,
-      "observed": ""
+      "observed": "",
+      "method": "",
+      "evidence": ""
     },
     "mix": {
       "build": "study-01",
       "pass": false,
-      "observed": ""
+      "observed": "",
+      "method": "",
+      "evidence": ""
     },
     "agency": {
       "build": "study-01",
       "pass": false,
-      "observed": ""
+      "observed": "",
+      "method": "",
+      "evidence": ""
     },
     "retry": {
       "build": "study-01",
@@ -80,5 +91,6 @@
       "path": "game_audio.missing",
       "sha256": ""
     }
-  }
+  },
+  "repairs": []
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## v6.3.0 · Playable review
+
+- Add review of visual coherence, reference use, sourcing and believable spaces. Require alternate play, observation provenance and repair history in first-player records. Migrate with reference 68.
+
 ## v6.2.1 · Production assets from the first invitation
 
 - Establish art and music before expanding mechanics. Reject demo-only replacements and require evidence of reuse from shared sources.

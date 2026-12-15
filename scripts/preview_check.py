@@ -11,6 +11,13 @@ else:
 
 REVIEWS = ("first_frame", "motion", "interface", "music", "mix", "agency", "retry", "performance", "rights")
 CAPTURES = ("opening", "action", "playthrough", "game_audio")
+METHODS = {
+    "motion": (("watch", "play"), ("playthrough",)),
+    "interface": (("inspect", "play"), ("action", "playthrough")),
+    "music": (("listen",), ("game_audio", "playthrough")),
+    "mix": (("listen",), ("game_audio", "playthrough")),
+    "agency": (("play",), ("playthrough",)),
+}
 
 
 def reused(root, data, silent):
@@ -47,6 +54,21 @@ def check(path):
     data = read(path)
     need(type(data) is dict, "object required")
     gaps = []
+    repairs = data.get("repairs")
+    if type(repairs) is not list:
+        gaps.append("repairs")
+    else:
+        for i, repair in enumerate(repairs):
+            fields = ("action", "expected", "divergence", "cause", "before", "change", "after", "neighbor")
+            if (type(repair) is not dict or any(not name(repair.get(k)) for k in fields)
+                    or repair["before"] == repair["after"] or repair["neighbor"] == repair["action"]
+                    or repair.get("build") != data.get("build") or repair.get("retested") is not True
+                    or repair.get("evidence") not in ("action", "playthrough", "game_audio")
+                    or (data.get("sound") == "authored_silence" and repair["evidence"] == "game_audio")):
+                gaps.append(f"repairs[{i}]")
+    alternate = data.get("alternate_route")
+    if not name(alternate) or alternate.strip() == str(data.get("route")).strip():
+        gaps.append("alternate_route")
     for key in ("build", "target", "route", "intent"):
         if not name(data.get(key)):
             gaps.append(key)
@@ -77,6 +99,10 @@ def check(path):
             if section == "reviews":
                 if row.get("pass") is not True or not name(row.get("observed")):
                     gaps.append(k)
+                elif k in METHODS and not (silent and k in ("music", "mix")):
+                    methods, captures = METHODS[k]
+                    if row.get("method") not in methods or row.get("evidence") not in captures:
+                        gaps.append(k)
                 continue
             file = local(path.resolve().parent, row.get("path"))
             if not file.is_file() or not file.stat().st_size:

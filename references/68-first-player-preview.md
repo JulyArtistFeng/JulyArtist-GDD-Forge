@@ -1,5 +1,7 @@
 # The first invitation to play
 
+Use the [playable review](69-playable-review.md) during production. For the preview checker, add a distinct `alternate_route` describing what happened off the expected path. Each motion, interface, music, mix and agency review needs a `method` and `evidence` capture key. Motion uses `watch` or `play` with playthrough. Interface uses `inspect` or `play` with action or playthrough. Music and mix use `listen` with game_audio or playthrough for audible games. Agency uses `play` with playthrough. Earlier records lacking these fields remain incomplete until reviewed. Methods are declarations, never proof of what the reviewer perceived.
+
 Apply when a plan, brief or implementation will produce a player-facing build. Use the user's language. Preserve explicit requests for rough experiments. A request to develop in stages, deliver a demo or show progress does not imply consent to a placeholder playtest. Reviewing progress never requires playing it.
 
 ## Put the rule where the next developer will see it
@@ -41,3 +43,6 @@ Optional evidence preflight: run `python scripts/preview_check.py path/to/previe
 ## Worked cut
 
 A small ferry game first opens with a permanent task panel, numbered posts, a generic loop and a working crossing. Keep this as an internal test. For the invitation, show a folded sail against a clear morning sky and a single empty mooring. Let the wake rock the dangling bell. Drag the rope to bring the ferry in. A plucked string stretches with the rope and resolves when a passenger steps onto the pier. The bell stops. Let the player reset from the same pier. Remove the second port and inventory from this preview. Inspect the rope against the brightest water and listen for clicks on repeated docking. If the rope vanishes, fix contrast before adding arrows.
+
+### Repair history for v6.3
+Keep a repairs array. Use [] only if no repairs were made. Each entry needs short strings action, expected, divergence, cause, before (old capture and location), change, after (new capture and location), neighbor (different action and result), current build, evidence (action, playthrough or game_audio) and retested set to true. Preserve prior captures. Any pending fix goes in open_defects. The checker validates declarations and current capture hashes. It cannot detect omitted issues, inspect an old clip or authenticate participation.

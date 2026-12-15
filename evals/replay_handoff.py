@@ -19,16 +19,22 @@ def main():
     from replay_feedback import planning_files
     require(fingerprint(planning_files())["sha256"] == current["skill"], "6.1 source")
     preview = read_json(ROOT / "evals/preview-snapshot.json")
-    old = skill_snapshot(ROOT)["files"].copy()
+    from replay_feedback import reuse_files
+    playable = read_json(ROOT / "evals/playable-snapshot.json")
+    require(skill_snapshot(ROOT)["sha256"] == playable["skill"], "6.3 source")
+    require(digest((ROOT / "examples/preview/preview.json").read_bytes()) == playable["example"], "6.3 example")
+    old = reuse_files()
     for path in ("SKILL.md", "references/68-first-player-preview.md",
                  "scripts/preview_check.py", "scripts/tests/test_preview.py"):
         old[path] = digest((ROOT / "evals/snapshots" / ("preview-" + Path(path).name + ".txt")).read_bytes())
     require(fingerprint(old)["sha256"] == preview["skill"], "6.2 source")
     reuse = read_json(ROOT / "evals/reuse-snapshot.json")
-    require(skill_snapshot(ROOT)["sha256"] == reuse["skill"], "6.2.1 source")
+    require(fingerprint(reuse_files())["sha256"] == reuse["skill"], "6.2.1 source")
     for p, sha in reuse["evidence"].items():
         require(digest((ROOT / p).read_bytes()) == sha, p)
     for p, sha in preview["evidence"].items():
+        if p == "examples/preview/preview.json":
+            p = "evals/snapshots/reuse-preview.json.txt"
         require(digest((ROOT / p).read_bytes()) == sha, p)
     for p, sha in current["evidence"].items():
         require(digest((ROOT / p).read_bytes()) == sha, p)

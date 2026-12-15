@@ -16,6 +16,7 @@ class Preview(unittest.TestCase):
         self.d = read(SAMPLE)
         self.d.update(placeholders=[], open_defects=[], audience="first_player", sound="integrated")
         self.d["reuse"] = "reuse.json"
+        self.d["alternate_route"] = "Turn back before the dock and retry."
         self.reuse = self.p.parent / "reuse.json"
         inventory = {k: dict(id=k, sha256=hashlib.sha256(k.encode()).hexdigest())
                      for k in ("art", "motion", "interface", "music", "sound")}
@@ -25,6 +26,7 @@ class Preview(unittest.TestCase):
                               production=inventory, probe=inventory)), encoding="utf8")
         for k, row in self.d["reviews"].items():
             row.update({"pass": True, "observed": "Synthetic record for " + k})
+            row.update(method="listen" if k in ("music","mix") else "play", evidence="playthrough")
         for k, row in self.d["captures"].items():
             (self.p.parent / row["path"]).write_bytes(k.encode())
             row["sha256"] = hashlib.sha256(k.encode()).hexdigest()
