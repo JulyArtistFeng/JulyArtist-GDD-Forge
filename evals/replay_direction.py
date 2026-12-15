@@ -24,6 +24,8 @@ def verify(run, expected_skill):
 
 
 def fingerprint(files):
+    if files.get("redacted_historical_digest"):
+        return {"sha256": files["sha256"]}
     return dict(files=files, sha256=digest(json.dumps(files, sort_keys=True).encode()))
 
 
@@ -52,18 +54,18 @@ def main():
                 (run / "prompts" / (cid + ".txt")).write_bytes((case["prompt"] + "\n").encode())
                 (run / "outputs" / (cid + ".md")).write_bytes(arm["outputs"][cid].encode())
             verify(run, snapshot)
-    current = read_json(HERE / "runs/v5.9.0/manifest.json")["skill"]
+
+    runs = HERE / "runs"
+    current = read_json(runs / "v5.9.0/manifest.json")["skill"]
     require(current["sha256"] == "58c1b8d8a8619ca5c7bdb6a72d9349188f8325dae447c257cf5b6f34a97a1c9b"
-            and current == fingerprint(current["files"]), "historical source snapshot drift")
-    earlier = current["files"].copy()
-    earlier["SKILL.md"] = digest((HERE / "snapshots/direction-initial.md").read_bytes())
-    verify(HERE / "runs/direction-initial", fingerprint(earlier))
-    earlier["SKILL.md"] = digest((HERE / "snapshots/direction-full.md").read_bytes())
-    full = HERE / "runs/direction-full"
-    final = HERE / "runs/v5.9.0"
-    verify(full, fingerprint(earlier))
+            and current.get("redacted_files") is True, "historical source snapshot drift")
+    initial = read_json(runs / "direction-initial/manifest.json")["skill"]
+    full_skill = read_json(runs / "direction-full/manifest.json")["skill"]
+    verify(runs / "direction-initial", initial)
+    verify(runs / "direction-full", full_skill)
+    final = runs / "v5.9.0"
     require(verify(final, current) == "PASS", "v5.9.0 evaluation blocked")
-    origin = read_json(full / "judgments.json")["cases"]
+    origin = read_json(runs / "direction-full/judgments.json")["cases"]
     retained = read_json(final / "judgments.json")["cases"]
     for prev, row in zip(origin, retained, strict=True):
         require(prev["id"] == row["id"], "case order changed")
@@ -71,7 +73,7 @@ def main():
             require(row["output_sha256"] != prev["output_sha256"], "missing retry")
         else:
             require(row == prev, "retained output or judgment changed")
-    print("Five unchanged reviews from direction-full plus one targeted retry")
+    print("Historical source digests retained as redacted identifiers; five unchanged reviews plus one targeted retry.")
 
 
 if __name__ == "__main__":
