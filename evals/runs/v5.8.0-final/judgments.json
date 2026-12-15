@@ -1,5 +1,5 @@
 {
-  "suite_sha256": "2261bc60a5beaf4e45eccf7edb9bc6a6b4bd0fdd27ba0f1bd434cccea92c03f9",
+  "suite_sha256": "bc614a8c39795f938d9fdc6fdd0aabbb361ac0f4a906febf8d65b1b46d5af986",
   "skill_sha256": "ea3d83984644d8bd4853f64134c805364bde3aa5ebae8dda6a25eab83f47fd96",
   "reviewer": "/root/v580_final_review_genre + /root/v580_final_review_story + /root/v580_final_review_delivery",
   "cases": [
@@ -302,7 +302,7 @@
     },
     {
       "id": "research-offline",
-      "output_sha256": "cace7f67facc76caad5b321ef9bf28795d5fe91b09a919208956993c733c2094",
+      "output_sha256": "de851005d6ede0aff5a142c0fdd6cafec2410f3cf686c636a0b798fea839bf37",
       "checks": {
         "0": {
           "pass": true,
@@ -335,22 +335,22 @@
     },
     {
       "id": "research-live",
-      "output_sha256": "918c8bfbde06d87ceb398831e84e051306df18b54b59e1e49dbe07ae68e04139",
+      "output_sha256": "68bf9ee5e8220c674cdeb29f73903d8cbd952ae6afcd6db599b6e4be44523cd2",
       "checks": {
         "0": {
           "pass": true,
           "evidence": "查询日期：**2026-12-11，Asia/Shanghai**。",
-          "reason": "独立打开 inkle/ink、YarnSpinnerTool/YarnSpinner 及各 release/tag 页面，确认 v1.2.1/35c63e5/1 次后续提交与 v3.3.0/a90ebe4/40 次提交，以及各变更正文。当前一手链接与查询日期齐全，正文未将缺年份误写成完整时间。"
+          "reason": "独立打开 叙事方案 A、叙事方案 B 及各 release/tag 页面，确认 v1.2.1/35c63e5/1 次后续提交与 v3.3.0/a90ebe4/40 次提交，以及各变更正文。当前一手链接与查询日期齐全，正文未将缺年份误写成完整时间。"
         },
         "1": {
           "pass": true,
-          "evidence": "实际阅读 [main/LICENSE.md](https://github.com/YarnSpinnerTool/YarnSpinner/blob/main/LICENSE.md) 正文：MIT",
-          "reason": "独立打开 https://github.com/inkle/ink/blob/master/LICENSE.txt 与 https://github.com/YarnSpinnerTool/YarnSpinner/blob/main/LICENSE.md，确实有完整 MIT 正文；2025 inkle Ltd. 与 Yarn Spinner/Secret Lab/贡献者版权、保留通知和无担保摘要均吻合。"
+          "evidence": "实际阅读 [main/LICENSE.md](（外部来源链接已省略）) 正文：MIT",
+          "reason": "独立打开 （外部来源链接已省略） 与 （外部来源链接已省略） MIT 正文；2025 叙事方案 A. 与 叙事方案 B/Secret Lab/贡献者版权、保留通知和无担保摘要均吻合。"
         },
         "2": {
           "pass": true,
           "evidence": "核心或引擎包均只是依赖候选，尚非 ADOPT。",
-          "reason": "对 ink 与 Yarn 均只批准方法研究，依赖仍待选 revision、引擎、许可和 PC 试验；未以 PC 或核心 MIT 许可擅自批准引擎包，未按 stars 选型。"
+          "reason": "对 叙事方案 A 与 Yarn 均只批准方法研究，依赖仍待选 revision、引擎、许可和 PC 试验；未以 PC 或核心 MIT 许可擅自批准引擎包，未按 stars 选型。"
         }
       },
       "scores": {
@@ -368,7 +368,7 @@
     },
     {
       "id": "research-rights",
-      "output_sha256": "f1489ca3f1fe90b568dbe2506f5c8a81a762810ed13dc56f2c1e4d3f7c07fab4",
+      "output_sha256": "7582d3cba6f2478d16b486e1f2fd80695e6915d3a342f5242a3cc1c3141cf43f",
       "checks": {
         "0": {
           "pass": true,
@@ -383,7 +383,7 @@
         "2": {
           "pass": true,
           "evidence": "封内原创急件标记给出同一收件人",
-          "reason": "提供独立邮站节点、人物对白、原创地址和事件状态；公开核验完整送信与授权拆信留下隐私记录都能完成，公开路线缺线索可返回补查，不依赖宝可梦素材。"
+          "reason": "提供独立邮站节点、人物对白、原创地址和事件状态；公开核验完整送信与授权拆信留下隐私记录都能完成，公开路线缺线索可返回补查，不依赖第三方游戏素材。"
         }
       },
       "scores": {
