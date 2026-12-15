@@ -1,8 +1,8 @@
-# GDD-Forge
+# JulyArtist-GDD-Forge
 
 **从一句游戏创意，到玩家手里真正发生的那一刻。**
 
-GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设计助手。把点子变成可玩的规则、剧情台本、视听方案和可验收的开发任务，帮助 AI 编程助手追查玩法回归、保护旧存档、控制制作规模。引擎中立，按需使用。v6.2.1 把首次试玩的视听品质写进开发交接。此前新增[从商店承诺倒推开发计划、试玩边界与场景性能预算](references/67-release-and-rendering.md)。v6 系列引入分阶段开发交付和依赖检查。
+JulyArtist-GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设计助手。把点子变成可玩的规则、剧情台本、视听方案和可验收的开发任务，帮助 AI 编程助手追查玩法回归、保护旧存档、控制制作规模。引擎中立，按需使用。v6.2.1 把首次试玩的视听品质写进开发交接。此前新增[从商店承诺倒推开发计划、试玩边界与场景性能预算](references/67-release-and-rendering.md)。v6 系列引入分阶段开发交付和依赖检查。
 
 [开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [评测与局限](evals/REPORT-v6.6.2.md) · [English guide](#english-guide) · [MIT](LICENSE)
 
@@ -40,7 +40,7 @@ GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设计助手。
 
 ## 可以拿它做什么
 
-如果你写过“让这一场更感人”，却不知道程序、美术、编剧和作曲各自该改什么，GDD-Forge 可以把这句话变成一个能操作、能讨论、能拿去试玩的场景。它也能读已有的设计、代码和反馈，帮助你找出游戏偏离原意的地方。
+如果你写过“让这一场更感人”，却不知道程序、美术、编剧和作曲各自该改什么，JulyArtist-GDD-Forge 可以把这句话变成一个能操作、能讨论、能拿去试玩的场景。它也能读已有的设计、代码和反馈，帮助你找出游戏偏离原意的地方。
 
 | 你现在遇到的问题 | 可以交给它的工作 | 你能拿到什么 |
 |---|---|---|
@@ -68,18 +68,18 @@ GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设计助手。
 
 把现有规则、最短复现和能提供的实际材料交给助手。可以只给一个函数、两段日志或一个存档样例。以下请求可以直接改成你的项目内容。
 
-> 使用 GDD-Forge。先读当前关卡和存档规则。把一次性奖励改成可重复挑战，保持首次奖励唯一。已授权改代码。先写能复现重复领奖的测试，再改最小范围，验证旧档、失败重试和重复加载。不要重写整份 GDD。
+> 使用 JulyArtist-GDD-Forge。先读当前关卡和存档规则。把一次性奖励改成可重复挑战，保持首次奖励唯一。已授权改代码。先写能复现重复领奖的测试，再改最小范围，验证旧档、失败重试和重复加载。不要重写整份 GDD。
 
-> 使用 GDD-Forge。玩家说按键没反应。请对齐输入、判定、画面、声音与下一次可操作时点。只诊断，列出证据和还不能确定的部分。
+> 使用 JulyArtist-GDD-Forge。玩家说按键没反应。请对齐输入、判定、画面、声音与下一次可操作时点。只诊断，列出证据和还不能确定的部分。
 
-> 使用 GDD-Forge。做一个经典贪吃蛇的小原型，保持一根手指能玩。若原规则已经够好就保留。若有值得尝试的巧思，用一次具体走位说明收益和代价。
+> 使用 JulyArtist-GDD-Forge。做一个经典贪吃蛇的小原型，保持一根手指能玩。若原规则已经够好就保留。若有值得尝试的巧思，用一次具体走位说明收益和代价。
 
 这套方法尤其适合维护跨剧情、数据、表现和存档的改动。只修拼写、改变量名、处理明确的编译错误时，直接完成通常更合适。默认提供设计和审查，明确要求实现时才进入代码工作。它依靠当前助手可用的编辑器、引擎和测试环境，不会后台自动运行。
 
 ## 快速开始
 
-1. [下载仓库](https://github.com/JulyArtistFeng/gdd-forge/archive/refs/heads/main.zip) 或用 Git 克隆。保留 SKILL.md、references 和 scripts 的相对位置。
-2. 支持 Skill 的助手可按其约定将目录命名为 `gdd-forge` 放入技能目录。其他助手可直接打开仓库，要求先读 [SKILL.md](SKILL.md)，再按需读相关章节。
+1. [下载仓库](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/archive/refs/heads/main.zip) 或用 Git 克隆。保留 SKILL.md、references 和 scripts 的相对位置。
+2. 支持 Skill 的助手可按其约定将目录命名为 `JulyArtist-GDD-Forge` 放入技能目录。其他助手可直接打开仓库，要求先读 [SKILL.md](SKILL.md)，再按需读相关章节。
 3. 给出目标、不可改的内容、现在所处的阶段和想收到的成果。已定的引擎和平台继续沿用，没定就先保持开放。可只要一段对白、一个玩法或一次开发审查。
 4. 只读设计无需安装 Python 或其他 Skill。运行下方工具时使用 Python 3.12 或更新版本。外部推荐均可替换，采用前重新核对许可、维护情况、兼容性与切换成本。
 
@@ -133,7 +133,7 @@ python scripts/trace_check.py examples/probes/bridge.json examples/probes/bridge
 
 ## English guide
 
-GDD-Forge helps AI assistants turn a game idea into playable rules, scenes, audiovisual direction and implementation tasks. Use it throughout development to review a change against the intended player experience, compare recorded behavior and test recovery after interruption. It respects approved technology and scope. Request code changes explicitly. Start with [the entry point](SKILL.md) and load only the references relevant to your task.
+JulyArtist-GDD-Forge helps AI assistants turn a game idea into playable rules, scenes, audiovisual direction and implementation tasks. Use it throughout development to review a change against the intended player experience, compare recorded behavior and test recovery after interruption. It respects approved technology and scope. Request code changes explicitly. Start with [the entry point](SKILL.md) and load only the references relevant to your task.
 
 Version 6.2.1 requires production asset reuse. Version 6.2 distinguishes internal builds from a crafted first player experience. Version 6.1 adds release planning, calendar checks and profiling guidance for signature scenes. Version 6 changes the production handoff. Separate readiness to implement a slice, full integration and verified play on actual devices. See [migration](references/66-production-handoff.md) and the [scoped example](examples/handoff/handoff.json). Existing validators remain available.
 
