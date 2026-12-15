@@ -97,7 +97,7 @@ python scripts/handoff_check.py examples/handoff/handoff.json
 - 让树干稳住、叶团错峰，让水纹出现在真正接触水面的位置。环境变化可以提供信息，也可以只为好看。
 - 一次收信可以只响一声。连投时先听清下一次开盖，再决定保留多少余音。比较烘焙、实时与粒子方案时，分别看首次加载、连续播放和密集场面。
 - [小工具](scripts/cue_check.py) 检查静音、减少动态与低画质同时开启时，关键提示是否仍覆盖需要它的时段。输入是自己声明的时间表，结果不能代替实机观察。
-- [资料核对与对照评测](evals/REPORT-v5.12.0.md) 列出具体来源、适用条件和局限。没有新增外部依赖。
+- [资料核对与对照评测](evals/REPORT-v5.12.0.md) 记录通用选择标准、权利边界、适用条件和局限，不将研究对象列为当前依赖。没有新增外部依赖。
 
 ```sh
 python scripts/cue_check.py examples/probes/ferry-cues.json
