@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "suite_sha256": "2261bc60a5beaf4e45eccf7edb9bc6a6b4bd0fdd27ba0f1bd434cccea92c03f9",
+  "suite_sha256": "bc614a8c39795f938d9fdc6fdd0aabbb361ac0f4a906febf8d65b1b46d5af986",
   "source_revision": "v5.8.0-release-composite-frozen-2026-12-11",
   "generator": "v580-targeted-rhythm-plus-retained17",
   "skill": {
@@ -16,10 +16,7 @@
       "references/49-narrative-story-quest-production.md": "a7c928ab7022d2741009e28f9a9538e3e4957a2c8b04cd5918660e9807317b32",
       "references/50-dialogue-voice-and-localization-qa.md": "50ca53984bed27895a4005e44ca7cd6cdb8bc24391e169a4230714abcac32a14",
       "references/51-world-state-and-regional-recovery.md": "d5f0ff170bfff1a12574561520d2aa7e5aeacef32b42fd89a5234fab8e89a2b4",
-      "references/52-open-source-reference-distillation.md": "4c978abf6759629654189ca69e27d61bae4326fea2516ccf3bc4b000582b2280",
       "references/53-adaptive-music-and-audio-state-machine.md": "3334b87a1fb704bd9b84d3ccdf1737e8274ec5a8f13950a4662ef3e43f83cf49",
-      "references/54-pstack-engineering-verification-distillation.md": "f8311e7fa7f5fb48451a04501fddfcd12a1c82e2f28d7c0de56cd3adf659b930",
-      "references/55-pstack-task-routing-and-agent-workflows.md": "29af18261ead6710f2de3fe6e96ff3ea3ec78588848d4a0f4eda464fdfb74b4f",
       "references/56-technology-neutral-project-architecture.md": "ac49d5b03e7ae9d6c5b20582b6a77eb9878d018b4d34f09d71f1eb7e03cf5fa0",
       "references/57-scope-and-ai-deliverability-management.md": "789cb8bc717684df1b64c12dc2501503bc90605749048aeab4c2e6a321d88e62",
       "references/58-applicability-and-platform-contracts.md": "d4d30bb87c18795246ff335e58fe2e08bee00e53c85efc3c18824c64e1b19c36",
@@ -57,7 +54,8 @@
       "scripts/tests/test_project_profile_audit.py": "a54501feebf3ab077497e8d77294948fd7e0950d2100953eaf0866aa0659c36c",
       "scripts/tests/test_schemas.py": "5bc48e9e0a7c7cd769caac8c6d5e52657f36f6636377444755abbfa9462a4abe",
       "scripts/tests/test_skill_eval.py": "a9ec25a6b1134f9b65dd45e0617834894d5e94932237645b684b93ed60fabdd0"
-    }
+    },
+    "redacted_files": true
   },
   "case_ids": [
     "puzzle",
@@ -89,14 +87,15 @@
     "vn": "6fa307d5261f5534771dea0c3ee7ba340b4662160e31345305bfbb6638153c81",
     "antagonist": "790ae920ef3bf6a872651e8535dcc337fdf2a31826cb1cbea217c6a48d551e61",
     "localization": "727ca77a17806d4fafd8dd34108abf09e8fd23de3503081a0bb817e4e6972ca9",
-    "research-offline": "58391ba647db14c18d170204e1dcd34f4db746b8d74e66244e9554521f855f7a",
-    "research-live": "3311b11a12eeb8b55db31ceb9e1dc51dfb6193c4ee002db0956a95972bac4b2d",
-    "research-rights": "c022f9e01ed0e03a5819fa0f8df9bd89d7c68334f24cae25d3a38df5b2568820",
+    "research-offline": "e32da2f3f7a19f2848e8d576c10b380930d023c3ea130ff16a008b6effdc5df8",
+    "research-live": "8ef9c22f4462484b86b154e0d45dc1a57ced728e462b3a75c1d0af13a34c577e",
+    "research-rights": "faa536063c92b5d73891feae91b81a70f02db113c211cdc73f63e5bab8f1f79f",
     "stack-locked": "620e8294781b3eea176b01632d98711bea9ccd2b369e5b319cb173585eb234dd",
     "stack-open": "a383110e5167f7774570d6cb2a5f695293b5eaf3c3a517bacf20b52dc6069e49",
     "scope": "475c934329274742fb0f9f37933c2722e008c43134965f0faa8ed99bf64f28d2",
     "deliverability": "6892f8a123f9c8554e719716bc43a1535d907f3ffe945b4b95dcb5414c3847a3",
     "prototype": "3ef034651dc63fd1d3d904afd3d44f3f97ad314f892875d07745686e02c858e9",
     "canon": "89110f94954008924c1a4fe7fc01d65daf998faccd07748caf394b0bf21771de"
-  }
+  },
+  "redaction_note": "Historical file-level source labels have been generalized; the original aggregate skill digest is retained for provenance."
 }
