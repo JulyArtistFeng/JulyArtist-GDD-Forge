@@ -6,7 +6,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.skill_eval import digest, read_json, require
+from scripts.skill_eval import digest, read_json, require, skill_snapshot
 from scripts.handoff_check import audit
 
 
@@ -22,6 +22,7 @@ def main():
     from replay_feedback import preview_files, reuse_files, playable_files
     sequence = read_json(ROOT / "evals/sequence-snapshot.json")
     from replay_feedback import sequence_files, loop_files
+    require(skill_snapshot(ROOT)["sha256"] == read_json(ROOT / "evals/motion-snapshot.json")["skill"], "6.6.1 source")
     active_skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     require("External dependencies and rights" in active_skill and "PStack" not in active_skill,
             "current Skill source policy")

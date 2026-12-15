@@ -16,6 +16,33 @@ Derive depth from navigable height, occlusion and lighting where useful. Decide 
 
 Check pointer and keyboard access to the same object from above and below. Compare the displayed surface against a separately measured foot or pointer position after viewport scaling, not two exports of the same formula. A correct inverse of the wrong projection still round-trips. Inspect a small view and the target view with the HUD, long text and focus changes. Keep scene labels readable with restrained contrast, reserving strong framing for actionable or selected controls. Click through apparent gaps to catch invisible hit regions.
 
+## Review environmental motion without losing the route
+
+Separate the jobs of the references. One may set the amount of detail, another the edge quality or weather. Keep story conditions explicit. First identify the crossing, decision and destination at actual play scale. Add a small cluster where it explains use. Retain a quiet path. Compare views from the approach and the return with the same lighting before changing time of day.
+
+Plan what stays still beside each motion. Contrast a moving crown against its trunk, a cascade against a ledge, steam against a rim and loose fabric against a support foot. Check roots, contact shadows and collision after replacing the art. Watch for effects leaking across similar colors. Vary speed and phase where the cause differs. Watch the scene at normal speed, then cross it, reverse, pause and repeat with reduced motion. Separate movement caused by the player from idle wind. Record what changes after the player leaves.
+
+For an optional regression test, pick two lossless frames at a fixed camera, scale, exposure and HUD state. Select regions inside a moving feature and a nearby rigid control. Choose ranges using a reviewed reference and allow for lighting. Repeat at several offsets to avoid matching a loop. Keep the original frames. In the following **illustrative** plan coordinates are physical pixels measured from the top left. Each rectangle is x, y, width, height. A pixel counts once if any absolute RGB channel difference reaches delta. Min and max are inclusive fractions. Set a positive minimum for motion and a zero minimum with a bounded maximum for the control.
+
+```json
+{
+  "view": [320, 180], "delta": 12,
+  "zones": [
+    {"name": "leaves", "rect": [24, 25, 20, 16], "min": 0.05, "max": 0.8},
+    {"name": "trunk", "rect": [32, 66, 8, 10], "min": 0, "max": 0.04}
+  ]
+}
+```
+
+Pass tightly packed top-down RGB24 bytes without headers, padding or alpha. The caller verifies orientation, dimensions and matching cameras. Use an engine capture buffer or a lossless decoder. For example, with FFmpeg available, run the first command for each input image, changing both filenames. No image decoder is bundled.
+
+```sh
+ffmpeg -i before.png -frames:v 1 -pix_fmt rgb24 -f rawvideo before.rgb
+python scripts/motion_check.py before.rgb after.rgb zones.json
+```
+
+[motion_check.py](../scripts/motion_check.py) exits 0 for in-range measurements, 1 for a changed expectation and 2 for invalid inputs. Check the failing region in playback before editing. Lighting, particles, jitter and camera drift also change pixels. This comparison cannot prove motion quality, direction or physical contact. Use a separate plan for intentional stillness or skip this paired diagnostic when no motion is expected.
+
 ## Keep identity through state changes
 
 In party or combat scenes, check idle and action against the target vector for both sides, including mirrored frames, asymmetric silhouettes and return to idle. Anchor effects at the hand or muzzle. Trace anticipation, launch, impact, visible HP, reaction and recovery. If HP reaches zero, review the final hit, weight transfer, grounded pose, action eligibility, cancellation of queued effects, persistence through the next selection and reset or revival. An invulnerable tutorial unit may legitimately never reach zero. Test minimum HP separately. A defeated unit must not display stale damage, charge again or silently give a turn to the wrong actor.

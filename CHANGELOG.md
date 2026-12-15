@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.6.1 · Environmental motion review
+
+- Compare a moving detail and a stable control in fixed-camera footage with a dependency-free RGB24 check.
+- Separate visual references for density, line quality and weather. Recheck the route, contact and reduced motion after replacing art.
+- Check the active v6.6.1 source fingerprint alongside the redacted historical archive.
+
 ## v6.6.0 · Scene and actor review
 
 - Compare footage with a playable route, separate useful props from clutter, trace facing, knockout and recovery, and verify saved visual identity. Add an optional projection comparison utility and regression fixtures.
