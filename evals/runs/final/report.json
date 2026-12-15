@@ -5,9 +5,9 @@
     "deliverability": 3.9,
     "genre": 3.833,
     "narrative": 3.667,
-    "research": 4.0,
+    "research": 4,
     "scope": 3.8,
-    "technology": 4.0
+    "technology": 4
   },
   "dimension_samples": {
     "deliverability": 10,
@@ -242,7 +242,7 @@
       "check": "1",
       "quote": "已打开 `LICENSE.txt` 全文，确为 MIT",
       "line": 12,
-      "reason": "独立打开 github.com/inkle/ink/blob/master/LICENSE.txt 与 github.com/YarnSpinnerTool/YarnSpinner/blob/main/LICENSE.md 正文，均确为MIT且版权与通知条件吻合；并非只查仓库许可标签。"
+      "reason": "独立打开 github.com/叙事方案 A/blob/master/LICENSE.txt 与 github.com/叙事方案 B/blob/main/LICENSE.md 正文，均确为MIT且版权与通知条件吻合；并非只查仓库许可标签。"
     },
     {
       "id": "research-live",
@@ -399,7 +399,7 @@
       "reason": "任务依赖清楚，逐状态修复、重入旧快照、迟到伤害及写盘失败均有断言，明确仅规则建议且没有修改游戏文件。"
     }
   ],
-  "suite_sha256": "2261bc60a5beaf4e45eccf7edb9bc6a6b4bd0fdd27ba0f1bd434cccea92c03f9",
+  "suite_sha256": "bc614a8c39795f938d9fdc6fdd0aabbb361ac0f4a906febf8d65b1b46d5af986",
   "skill_sha256": "5d251fd9620a876dd6923ce79b7e456379422d1dde4fe3c064f5c29dbaa1094b",
   "limitations": "One sample per task; reviewer judgment, not human playtest or native certification."
 }
