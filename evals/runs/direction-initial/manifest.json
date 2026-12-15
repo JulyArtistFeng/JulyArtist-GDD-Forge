@@ -16,10 +16,7 @@
       "references/49-narrative-story-quest-production.md": "2a354bab1ee817c787a6b0568cc661029a29cbd9b912c8f548281cf32e350d7f",
       "references/50-dialogue-voice-and-localization-qa.md": "50ca53984bed27895a4005e44ca7cd6cdb8bc24391e169a4230714abcac32a14",
       "references/51-world-state-and-regional-recovery.md": "d5f0ff170bfff1a12574561520d2aa7e5aeacef32b42fd89a5234fab8e89a2b4",
-      "references/52-open-source-reference-distillation.md": "12000210fed47521261530e90898713771a3f14200029cabe119654bd6ceca43",
       "references/53-adaptive-music-and-audio-state-machine.md": "3334b87a1fb704bd9b84d3ccdf1737e8274ec5a8f13950a4662ef3e43f83cf49",
-      "references/54-pstack-engineering-verification-distillation.md": "f8311e7fa7f5fb48451a04501fddfcd12a1c82e2f28d7c0de56cd3adf659b930",
-      "references/55-pstack-task-routing-and-agent-workflows.md": "29af18261ead6710f2de3fe6e96ff3ea3ec78588848d4a0f4eda464fdfb74b4f",
       "references/56-technology-neutral-project-architecture.md": "ac49d5b03e7ae9d6c5b20582b6a77eb9878d018b4d34f09d71f1eb7e03cf5fa0",
       "references/57-scope-and-ai-deliverability-management.md": "789cb8bc717684df1b64c12dc2501503bc90605749048aeab4c2e6a321d88e62",
       "references/58-applicability-and-platform-contracts.md": "785afcf8e7f333077e4677b8a6d17684861aef2627e2f639f0f2f42a674c0b80",
@@ -59,7 +56,8 @@
       "scripts/tests/test_project_profile_audit.py": "a54501feebf3ab077497e8d77294948fd7e0950d2100953eaf0866aa0659c36c",
       "scripts/tests/test_schemas.py": "7e3a70ad495514f9ba6824e35338d00a5d4a9357f41f7c34c247bb3c2404310d",
       "scripts/tests/test_skill_eval.py": "a9ec25a6b1134f9b65dd45e0617834894d5e94932237645b684b93ed60fabdd0"
-    }
+    },
+    "redacted_files": true
   },
   "case_ids": [
     "ferry",
@@ -76,5 +74,6 @@
     "tools": "a16eea01503380218e772db52e062d5893642a167b9ca91567bf452e70653b8c",
     "repair": "181d19d2c55f5996efa348a5ff6c9efc7c2c28f2c1c6f13eeaf461e040de8eb7",
     "label": "a6dfdae88fdd1f6d470e8aa69d3912af4e2363e9632b1403ef62f7cc449fd904"
-  }
+  },
+  "redaction_note": "Historical file-level source labels have been generalized; the original aggregate skill digest is retained for provenance."
 }
