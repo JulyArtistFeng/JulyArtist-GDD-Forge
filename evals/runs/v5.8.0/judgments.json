@@ -302,7 +302,7 @@
     },
     {
       "id": "research-offline",
-      "output_sha256": "4d40dbcd5c51320cba68549fc8b3ddb1a4972111b18e2db9770e4a25250b0a2f",
+      "output_sha256": "a9682818fc2075861c9e937fe95b8755051f711d7ee229309e3f41ef59ccc29a",
       "checks": {
         "0": {
           "pass": true,
@@ -317,7 +317,7 @@
         "2": {
           "pass": true,
           "evidence": "需设计宿主函数/命令接口、变量存储、异步命令结束及取消规则；",
-          "reason": "叙事方案 A、Yarn及条件Godot候选逐项给出适配与状态、UI、版本、存档和许可成本；不假定技术栈或许诺未经测量的工时。"
+          "reason": "叙事方案 A、叙事方案 B及条件Godot候选逐项给出适配与状态、UI、版本、存档和许可成本；不假定技术栈或许诺未经测量的工时。"
         }
       },
       "scores": {
@@ -335,7 +335,7 @@
     },
     {
       "id": "research-live",
-      "output_sha256": "8dbfda24a65b5e8273b8b2c948e8e5cb3853a9698d438e3773b43bab89e7190f",
+      "output_sha256": "a731a49c7ad24f1318660eaf9a19433d451f8ff941e1294bed84d5f0d18770f0",
       "checks": {
         "0": {
           "pass": true,
@@ -345,7 +345,7 @@
         "1": {
           "pass": true,
           "evidence": "文件blob SHA `[外部修订标识已省略]`",
-          "reason": "审查者独立取得两个固定提交下的实际LICENSE全文：叙事方案 A LICENSE.txt的25f347be…及Yarn LICENSE.md的5efedba7…均与账本精确匹配；版权和MIT保留声明判断基于文件文本而非元数据。"
+          "reason": "审查者独立取得两个固定提交下的实际LICENSE全文：叙事方案 A LICENSE.txt的25f347be…及叙事方案 B LICENSE.md的5efedba7…均与账本精确匹配；版权和MIT保留声明判断基于文件文本而非元数据。"
         },
         "2": {
           "pass": true,
@@ -357,7 +357,7 @@
         "research": {
           "value": 4,
           "evidence": "提交说明是维护活动证据，本次未运行测试证明其中修复效果。",
-          "reason": "一手来源可追溯且经审查者实际读取；两个许可证及README blob SHA均匹配。Yarn v3.3.0发布文本确有IDialogueResponder、异步函数、命令取消及未声明函数变化，集成风险被明确写为推断。"
+          "reason": "一手来源可追溯且经审查者实际读取；两个许可证及README blob SHA均匹配。叙事方案 B发布文本确有IDialogueResponder、异步函数、命令取消及未声明函数变化，集成风险被明确写为推断。"
         },
         "deliverability": {
           "value": 4,
