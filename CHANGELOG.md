@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.7.0 · Visual targets before development
+
+- Generate and inspect whole screens from the design and actual data limits before feature work.
+- Carry measured proportions, typography, icons, actions and layout exceptions into implementation.
+- Add a shared visual-targets/1 sidecar and a separate, digest-bound runtime review.
+- Exercise empty, last visible, first overflow and expansion states in collection views.
+
 ## v6.6.3 · Moving camera review
 
 - Measure rigid landmarks, fixed prompts and click centers over a camera pan.

@@ -85,9 +85,9 @@ jobs:
         run: python evals/replay_handoff.py
 
   publish_release:
-    name: Publish v6.6.3 after quality gates
+    name: Publish v6.7.0 after quality gates
     needs: validate
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release v6.6.3]')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release v6.7.0]')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -96,7 +96,7 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const tag = 'v6.6.3';
+            const tag = 'v6.7.0';
             const repo = context.repo;
             async function publishOnce() {
               const head = await github.rest.git.getRef({...repo, ref: 'heads/main'});
@@ -117,11 +117,11 @@ jobs:
               } catch (error) {
                 if (error.status !== 404) throw error;
                 const body = [
-                  '## GDD Forge v6.6.3',
+                  '## GDD Forge v6.7.0',
                   '',
-                  '- Track rigid landmarks through camera translation with pan_check.py.',
-                  '- Check fixed prompts and hit regions independently.',
-                  '- Inspect sampling, transparent edges and same-depth scale.',
+                  '- Generate and review full-frame visual targets before implementation.',
+                  '- Measure actor, icon and glyph proportions alongside actual data limits.',
+                  '- Bind selected images to separate live comparisons with visual_targets.py.',
                   '- Validated on Windows and Linux with Python 3.12 and 3.13.',
                   '',
                   'Evidence is limited to the tested models, fixtures and reviews. No human playtest, device benchmark or general speedup is claimed.',
@@ -129,11 +129,11 @@ jobs:
                   '',
                   `Validated commit: ${context.sha}`,
                   `CI: https://github.com/${repo.owner}/${repo.repo}/actions/runs/${context.runId}`,
-                  'See evals/REPORT-v6.6.3.md for evidence and limits.'
+                  'See evals/REPORT-v6.7.0.md for evidence and limits.'
                 ].join('\n');
                 release = (await github.rest.repos.createRelease({
                   ...repo, tag_name: tag, target_commitish: context.sha,
-                  name: 'GDD Forge v6.6.3', body, draft: false,
+                  name: 'GDD Forge v6.7.0', body, draft: false,
                   prerelease: false, make_latest: 'true'
                 })).data;
               }
@@ -154,5 +154,4 @@ jobs:
               }
             }
             core.info(`Published release: ${release.html_url}`);
-            await core.summary.addLink('GDD Forge v6.6.3', release.html_url).write();
-
+            await core.summary.addLink('GDD Forge v6.7.0', release.html_url).write();
