@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.8.0 · Concept fidelity across states
+
+- Implement usable concepts by subject and role, including small design details.
+- Compare the same cast, environment and controls in each applicable state.
+- Support text details with one reusable item icon and scope demos within milestones.
+- Validate reference status, unique decisions, per-state findings and optional build bytes. Prior sidecars remain valid.
+
 ## v6.7.0 · Visual targets before development
 
 - Generate and inspect whole screens from the design and actual data limits before feature work.

@@ -24,7 +24,10 @@ def main():
     from replay_feedback import sequence_files, loop_files
     require(fingerprint(read_json(ROOT / "evals/pan-source-hashes.json"))["sha256"]
             == read_json(ROOT / "evals/pan-snapshot.json")["skill"], "6.6.3 recorded source")
-    require(skill_snapshot(ROOT)["sha256"] == read_json(ROOT / "evals/visual-snapshot.json")["skill"], "6.7.0 source")
+    require(fingerprint(read_json(ROOT / "evals/visual-source-hashes.json"))["sha256"]
+            == read_json(ROOT / "evals/visual-snapshot.json")["skill"], "6.7.0 recorded source")
+    require(skill_snapshot(ROOT)["sha256"] == read_json(ROOT / "evals/continuity-snapshot.json")["skill"],
+            "6.8.0 source")
     active_skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     require("External dependencies and rights" in active_skill and "PStack" not in active_skill,
             "current Skill source policy")

@@ -3,13 +3,15 @@ name: gdd-forge
 description: "Create, revise and audit game design documents, narrative scripts, content specifications and production handoffs, including first playable quality, demo review, release planning, rendering budgets, final baselines, migration and readiness checks. Use for original twists on familiar play, feature restraint, gameplay decisions, visual targets before implementation, capacity and layout review, artistic direction across play, sound and image, environmental motion, VFX and sound cues, asset selection, storytelling and VN selection, balance, content, scope, design QA and document cleanup. Use during development to diagnose gameplay regressions, interpret playtests, decide when to expand or stop and verify changes. Skip unrelated coding and isolated copy requests. Adapt to the user's genre, stage and approved technology. Design/documentation by default; implement games only when explicitly requested."
 ---
 
-# GDD Forge v6.7.0
+# GDD Forge v6.8.0
 
 Turn design intent into traceable, testable artifacts. A complete-looking document is not a proven game. Preserve user canon, label assumptions, and deliver the requested artifact rather than merely describing a workflow.
 
 ## 1. Intake and applicability
 
 **Before game development or a visual overhaul**, read the whole design and amendments, then use [visual targets](references/73-visual-targets.md). Generate and inspect actual full-frame reference images for the applicable route, including world and interiors, common operations such as inventory, the key encounter and the outcome. Decide routine visual details independently. Include sparse and peak content, expansion, positions, facing, projected sizes, icons, typography, interaction bounds and selected design exceptions. Revise failed compositions before feature work. Carry images and constraints into the handoff and first implementation task. During implementation compare equivalent live frames and input paths, correct drift and retest. Reuse current targets on small changes. Respect text-only work and explicit scope.
+
+**Implement the selected concept directly wherever it applies.** Separate identity, pose, camera, environment and UI choices by subject and state. Carry the original visible details, including marked regions, through shared components and interactive layers. Keep alternate designs archived and out of the active set. Compare matching frames, live controls and motion across every applicable mode, fix differences and replay. Keep project-specific exceptions local.
 
 When adapting reference footage, changing scene perspective or testing visual continuity, use [scene and actor review](references/72-scene-and-actor-review.md). Trace the visible ground, interaction plane, camera, UI and actor through the same action. For environmental motion compare a moving region and a stable control from a locked view, then play through both. Check direction through time, anatomy at rest, and light sources together with their reflections in each story state. During a camera pan track rigid scenery, fixed prompts and hit regions independently. Check sprite sampling and same-depth character scale before occlusion. Include defeat and recovery only where those states exist.
 
