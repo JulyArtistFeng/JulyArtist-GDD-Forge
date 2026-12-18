@@ -96,7 +96,7 @@ def main() -> int:
     p.add_argument("--temperature", type=float, default=0.7)
     p.add_argument("--max-tokens", type=int, default=4096)
     p.add_argument("--seed", type=int, default=720243)
-    p.add_argument("--retry", type=int, default=2)
+    p.add_argument("--retry", type=int, default=8)
     args = p.parse_args()
     if args.limit < 1 or args.limit > 50:
         p.error("--limit must be between 1 and 50 to respect a conservative free-tier daily cap")
@@ -119,7 +119,7 @@ def main() -> int:
                 completed.add((row["case_id"], row["arm"], row["sample_index"]))
     todo = [t for t in tasks if (t[0]["id"], t[1], t[2]) not in completed]
     selected = todo[:args.limit]
-    print(f"model={args.model} completed={len(completed)}/243 this_run={len(selected)}")
+    print(f"model={args.model} completed={len(completed)}/243 this_run={len(selected)}", flush=True)
     snapshot = {
         "suite_sha256": sha(read(SUITE)),
         "skill_sha256": sha(read(ROOT / "SKILL.md")),
@@ -160,7 +160,12 @@ def main() -> int:
                 if "HTTP 401" in last_error or "HTTP 402" in last_error or "HTTP 403" in last_error:
                     return 2
                 if attempt < args.retry:
-                    time.sleep(2 ** attempt)
+                    import re
+                    match = re.search(r'"retry_after_seconds"\s*:\s*(\d+)', last_error)
+                    hinted = int(match.group(1)) if match else 0
+                    delay = max(hinted, min(120, 15 * (2 ** attempt)))
+                    print(f"Retrying after {delay}s (attempt {attempt + 2}/{args.retry + 1})", file=sys.stderr, flush=True)
+                    time.sleep(delay)
         if last_error:
             print("Stopping to preserve a clean resumable run.", file=sys.stderr)
             return 1
