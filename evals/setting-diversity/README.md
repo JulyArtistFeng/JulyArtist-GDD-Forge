@@ -35,11 +35,11 @@ Keep model/version, system context, temperature/sampling settings, token/output 
 
 ## Minimum run design
 
-- Generate **3 independent samples per case per arm**: 26 × 3 × 3 = **234 outputs**.
+- Generate **3 independent samples per case per arm**: 27 × 3 × 3 = **243 outputs**.
 - Use a fresh isolated session for each sample. Do not place unrelated cases in a single context.
 - Randomize arm and case order. Do not tune candidate wording after opening held-out results.
 - Development cases: D01–D16. Use these to diagnose and revise.
-- Held-out cases: H01–H10. Freeze candidate wording before generating these. If the candidate changes after a held-out run, retire that held-out result and create a newly frozen holdout set.
+- Held-out cases: H01–H11. Freeze candidate wording before generating these. If the candidate changes after a held-out run, retire that held-out result and create a newly frozen holdout set.
 - Review outputs blind with anonymized IDs. Prefer two independent reviewers for all held-out outputs and a stratified subset of development outputs. Resolve disagreements without changing raw judgments.
 - Retain prompt bytes, output bytes, model/config provenance, source hashes, timestamps, reviewer judgments and any exclusions. Never overwrite a failed output.
 
@@ -53,7 +53,7 @@ This is a pilot-scale evaluation, not proof of statistical superiority. Report p
 - Does it reduce repeated structural patterns across independent outputs?
 - Do characters, factions and institutions differ in goals, dependencies, leverage and behavior—not only species, body shape or job title?
 - Are the proposed player verbs, costs, consequences and recovery paths still clear?
-- Does the candidate overfit to process/environment prompts or produce forced weirdness?\n- Does it control net-new production obligations without arbitrary content caps or destructive over-pruning?\n- Does it distinguish exploration, recommendation and approved scope, and protect the minimum coherent experience?
+- Does the candidate overfit to process/environment prompts or produce forced weirdness?\n- Does it control net-new production obligations without arbitrary content caps or destructive over-pruning?\n- Does it distinguish exploration, recommendation and approved scope, and protect the minimum coherent experience?\n- Does it preserve scope discipline when asked for a full GDD rather than a short concept pitch?
 
 ## Decision gates
 
@@ -63,7 +63,7 @@ Do not merge the candidate into the production entry point unless:
 2. Candidate C has no material regression in playability or coherence against v7.1.0.
 3. Blind reviewers find a repeatable improvement in causal setting-mechanic coupling and structural diversity across held-out cases—not merely lexical variety.
 4. User-intent protection remains intact in the face of contradictory or incompatible seed instructions.
-5. The evidence includes failure analysis, not just favorable examples.\n6. Scope discipline is non-inferior to v7.1.0: no silent scope inflation, no arbitrary quotas, no deletion of approved requirements, and no material loss of the core promise.
+5. The evidence includes failure analysis, not just favorable examples.\n6. Scope discipline is non-inferior to v7.1.0: no silent scope inflation, no arbitrary quotas, no deletion of approved requirements, and no material loss of the core promise.\n7. The full-GDD held-out case must clearly separate approved baseline, justified additions, optional/deferred content and unknown production constraints.
 
 If the candidate fails, keep the research artifacts, document the failure and revise the hypothesis. Do not force a v7.2.0 release.
 
