@@ -3,7 +3,7 @@ name: gdd-forge
 description: "Design, revise and audit games and game design documents (GDDs). Use for original gameplay, balance, narrative scripts, visual and audio direction, production scope, developer handoff, playable reviews, playtest feedback, regressions and release readiness. Skip unrelated coding and isolated copy requests."
 ---
 
-# GDD Forge v6.8.0
+# GDD Forge v7.0.0
 
 Start with the user's requested outcome, language, length and format. For a short answer, focused edit or routine fix, deliver it directly. Skip unrelated workflows and reports. Default to design and documentation. Only implement, install or change project files within authorization.
 
@@ -45,12 +45,15 @@ Use the relevant section when a decision or check needs it. Follow additional li
 
 ### Production and delivery
 
-- Track technology and platforms separately as undecided, proposed, approved or locked. Honor settled choices. Use [technology-neutral project architecture](references/56-technology-neutral-project-architecture.md) for architecture, [applicability and platform contracts](references/58-applicability-and-platform-contracts.md) for applicability and platform contracts.
-- [scope and AI delivery](references/57-scope-and-ai-deliverability-management.md) for scope and delivery estimates. Consider reuse, merge or deferral before expansion. Separate commitments from ideas. Recompute totals, conversions and contingency against capacity. Label uncertain estimates.
+- Do not silently select or lock an engine, language, framework or vendor. Track technology and platforms separately as undecided, proposed, approved or locked. Honor settled choices. Use [Technology-neutral project architecture](references/56-technology-neutral-project-architecture.md) for architecture, [applicability and platform contracts](references/58-applicability-and-platform-contracts.md) for applicability and platform contracts.
+- [Scope and AI deliverability gate](references/57-scope-and-ai-deliverability-management.md) for scope and delivery estimates. Consider reuse/merge/defer before expansion. There are no universal limits on content counts. Estimate from actual tooling and verification capacity. Separate commitments from ideas. Recompute totals, conversions and contingency against capacity. Label uncertain estimates.
 - [external tool selection and rights](references/52-external-tool-selection-and-rights.md) for external dependencies and rights. Verify version, compatibility, maintenance, security, privacy, licensing per material and rollback before adoption. Report unknowns. Comparison alone does not authorize installation, purchases or uploads.
 - [document hygiene and current baseline](references/59-document-hygiene-and-current-baseline.md) for document cleanup. Preserve approved rules, update authoritative sources and regenerate affected views. Similarity alone never justifies deletion.
 - [production handoff](references/66-production-handoff.md) for final baselines and migration. Verify a complete dependency chain. Distinguish readiness for a slice, full integration and actual build verification. [release and rendering](references/67-release-and-rendering.md) for release, demo boundaries and rendering budgets.
-- [engineering verification and delivery](references/54-engineering-verification-and-delivery.md) and [task routing and agent workflows](references/55-task-routing-and-agent-workflows.md) for substantive engineering and verification. For Skill evaluation follow `evals/README.md`, freeze prompts, compare no-Skill, baseline and candidate under matching conditions and retain outputs for review.
+
+### Task routing
+
+- Never copy vendor-specific commands or model names into the core workflow. Use [engineering verification and delivery](references/54-engineering-verification-and-delivery.md) and [task routing and agent workflows](references/55-task-routing-and-agent-workflows.md) for substantive engineering and verification. For Skill evaluation follow `evals/README.md`, freeze prompts, compare no-Skill, baseline and candidate under matching conditions and retain outputs for review.
 
 ### Only for features the project uses
 
