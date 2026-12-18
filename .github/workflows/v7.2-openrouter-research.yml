@@ -9,6 +9,8 @@ on:
       - 'evals/setting-diversity/suite.json'
       - 'evals/setting-diversity/candidate-instruction.md'
       - 'evals/setting-diversity/scope-governor.md'
+  schedule:
+    - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:
       model:
