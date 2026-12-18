@@ -68,3 +68,9 @@ A single average score cannot override a hard-gate failure. Report per-case dist
 **Current decision: continue research; do not publish v7.2.0 and do not merge the candidate into the production entry point.**
 
 The next genuine release blocker is not another document or checklist. It is the execution and independent review of the frozen model experiment. Until that evidence exists, claiming that v7.2.0 is better or production-ready would be unsupported.
+
+## 7. Free-tier execution probe (2026-12-18)
+
+A text-only LLM candidate was identified in fal's live catalog: `fal-ai/bytedance/seed/v2/mini` (Bytedance Seed V2 Mini). Its schema supports text prompts and a configurable output token limit. The connected fal account's reported rate was **USD 0.0001 per 1,000 tokens**; this is a unit rate, not a total experiment quote.
+
+A single controlled smoke-test submission was attempted with `free_only: true` to ensure no paid fallback. The provider rejected it before generation with HTTP 403, `balance_exhausted` / `top_up`. No prediction/job was accepted and no sample was generated. The connector explicitly says not to retry until the same account is funded. Therefore the model is not a usable free allowance for this account at present. The 243-sample experiment remains **0/243**. Do not switch to a paid endpoint or request payment without a separately approved budget.
