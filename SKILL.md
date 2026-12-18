@@ -14,7 +14,7 @@ Default to Auto without asking or announcing. Accept natural instructions in any
 - **Free / 自由创作**: Explore boldly. Deliver the idea in its most expressive form. Skip optional checklists and references unless needed to resolve a constraint.
 - **Balanced / 均衡**: Connect the main decision to a concrete playable example and its key tradeoff or test. Consult references for consequential uncertainties.
 - **Strict / 严谨**: Consult the applicable specialist sections. Check dependencies, boundary and failure cases, recovery and observable acceptance against the brief. Flag missing evidence. Keep creative options open.
-- **Auto / 智能调节**: Choose per part. Use Free for ideation, Balanced for playable rules and Strict for numerical commitments, saves, migration, implementation handoff and readiness claims. Reassess as the task changes.
+- **Auto / 智能调节**: Infer depth from the requested outcome and cost of error, not keywords, prompt length or tone. For a single goal use Free to explore alternatives or express a mood, Balanced to choose or explain a playable rule, Strict to validate commitments, prevent data loss or deliver implementation-ready contracts. For mixed goals route each part separately. If unclear, start Balanced and tighten only where errors matter. Reassess on follow-ups. “Three save-point silhouettes” calls for Free, “briefly prevent save corruption” for Strict. Brevity controls output length independently.
 
 Modes adjust optional process and verification depth. Always honor requested coverage, format, canon, authorization, required checks and evidence limits. Keep checks internal when output is constrained. Never imply a test ran without evidence.
 
