@@ -124,7 +124,7 @@ def main() -> int:
             if line.strip():
                 row = json.loads(line)
                 completed.add((row["case_id"], row["arm"], row["sample_index"]))
-    todo = [t for t in tasks if (t[0]["id"], t[1], t[2]) not in completed]
+    todo = [t for t in tasks if (t[0]["id"], t[2], t[1]) not in completed]
     selected = todo[:args.limit]
     if lock_path.exists():
         model_lock = json.loads(read(lock_path))
