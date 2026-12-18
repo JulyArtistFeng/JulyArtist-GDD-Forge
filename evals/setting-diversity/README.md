@@ -28,7 +28,7 @@ Run the exact same prompt in three arms:
 
 1. **Control A — no Skill:** no GDD-Forge instructions.
 2. **Control B — v7.1.0:** the exact distributed v7.1.0 snapshot.
-3. **Candidate C — v7.1.0 + candidate instruction:** add only the candidate-instruction file; do not edit v7.1.0 or selectively add other references.
+3. **Candidate C — v7.1.0 + experimental modules:** append exactly `candidate-instruction.md` and `scope-governor.md` to the unchanged v7.1.0 snapshot. Do not edit v7.1.0 or add any other experimental reference.
 
 Keep model/version, system context, temperature/sampling settings, token/output limits, tool permissions, language, session isolation and prompt bytes identical. Record settings; mark unavailable telemetry as unknown. No arm sees another arm's output, score, diagnosis or hidden checks.
 
