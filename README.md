@@ -6,6 +6,12 @@ JulyArtist-GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设�
 
 [开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [模式测试](evals/README.md#design-mode-smoke-cases) · [历史评测](evals/REPORT-v6.8.0.md) · [English guide](#english-guide) · [MIT](LICENSE)
 
+## v7.1.0 · 规则与数值复核
+
+写完整设计时，用一个满足条件和一个差点满足条件的例子核对关键规则。给出一段可复算的核心数值过程，说明特色玩法怎样改变玩家的选择。专项资料先查需要的章节。简短创意仍可只答一句。
+
+[查看测试范围与局限](evals/REPORT-v7.1.0.md)
+
 ## v7.0.0 · 自适应设计模式
 
 直接说明想要的工作方式。默认使用 Auto，无需先选模式。它按交付目标和出错后果判断。比如“画三个存档点剪影”用自由创作，“设计存档点的使用规则”用均衡，“一句话说清如何防止坏档”用严谨。意图不明确时先用均衡，遇到高风险部分再加强检查。四种模式共享同一套参考资料，都遵守已确认的设定、交付范围和输出格式。
@@ -158,6 +164,8 @@ python scripts/trace_check.py examples/probes/bridge.json examples/probes/bridge
 
 ## English guide
 
+Version 7.1 checks exact triggers against near misses, traces one numerical loop in a full design and looks up specialist sections by need.
+
 ### Optional design modes
 
 **Auto** infers intent and risk from the requested outcome. Ambiguous requests start at Balanced. Length limits affect presentation independently. Auto defaults to exploration for ideas, playable examples for mechanics and rigorous checks for commitments and handoff. Request **Free** for expressive concepts, **Balanced** for a worked decision and tradeoff, or **Strict** for dependencies, failure paths, recovery and acceptance. All preserve canon, scope, format and evidence limits.
@@ -228,7 +236,7 @@ Historical reviews use the sources that produced them. These commands never gene
 
 ## Layout
 
-For v7.0.0, a main-branch push whose commit message contains `[release v7.0.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
+For v7.1.0, a main-branch push whose commit message contains `[release v7.1.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
 
 | Path | Purpose |
 |---|---|

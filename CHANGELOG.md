@@ -1,5 +1,11 @@
 # Changelog
 
+## v7.1.0 · Focused references and testable rules
+
+- Prefer bounded section reads and reuse earlier findings.
+- Check exact triggers, near misses and how a signature feature affects decisions.
+- Trace a numerical loop and verify its threshold. See [evaluation](evals/REPORT-v7.1.0.md).
+
 ## v7.0.0 · Adaptive design
 
 - Default to Auto and support Free, Balanced and Strict by request or section.

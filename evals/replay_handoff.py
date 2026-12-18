@@ -29,8 +29,8 @@ def main():
     # Only SKILL.md changed inside the fingerprinted distribution since v6.8.0.
     # Check the new entry and bind every other file to the original release digest.
     files = skill_snapshot(ROOT)["files"]
-    require(files["SKILL.md"] == "31c8853c5226caa7725aec7936200a9b9f0b607934e7a026b8b54e0b43b95c49",
-            "7.0.0 entry point")
+    require(files["SKILL.md"] == "9b65ff98acbdb3c8020cc14e5f40a48ff252664b1166418a31db13b6b0bb633b",
+            "7.1.0 entry point")
     prior = {**files, "SKILL.md": "123787aa2b4e6e7832b150e0a2777e0742e4ab617b276fd342b0b65375701c25"}
     require(fingerprint(prior)["sha256"] == read_json(ROOT / "evals/continuity-snapshot.json")["skill"],
             "6.8.0 source with historical entry point")
