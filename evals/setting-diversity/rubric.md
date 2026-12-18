@@ -86,6 +86,6 @@ Reviewers must compare anonymized outputs from the same prompt and inspect repea
 - Record reviewer confidence as low / medium / high and note disagreements. Resolve only with cited output evidence; retain both original judgments.
 - Report hard-gate pass rates, per-dimension distributions, matched pairwise preferences, case-level results and representative failures. A single composite mean is insufficient.
 
-## Candidate acceptance guidance
+## Full-GDD review addendum (H11)\n\nFor H11, reviewers must separately verify: (a) approved baseline is faithfully retained; (b) recommendations are not presented as approved commitments; (c) optional/deferred content is visibly outside the first-release baseline; (d) unknown team, budget, schedule and pipeline capacity are not replaced with invented estimates; (e) the proposed first playable slice is complete and demonstrates the core promise; and (f) feature dependencies and QA/integration costs are not omitted. Any failure of the H11 case-specific checks remains a hard-gate failure, regardless of the dimension average.\n\n## Candidate acceptance guidance
 
 Candidate C should not be accepted if it gains novelty by violating any hard gate, reducing player clarity or inflating scope. A credible positive result requires improvement on held-out cases in both causal coupling and structural anti-repetition, with no material loss in intent fidelity, playability or coherence. The thresholds and all exclusions must be declared before unblinding.
