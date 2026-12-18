@@ -74,3 +74,15 @@ The next genuine release blocker is not another document or checklist. It is the
 A text-only LLM candidate was identified in fal's live catalog: `fal-ai/bytedance/seed/v2/mini` (Bytedance Seed V2 Mini). Its schema supports text prompts and a configurable output token limit. The connected fal account's reported rate was **USD 0.0001 per 1,000 tokens**; this is a unit rate, not a total experiment quote.
 
 A single controlled smoke-test submission was attempted with `free_only: true` to ensure no paid fallback. The provider rejected it before generation with HTTP 403, `balance_exhausted` / `top_up`. No prediction/job was accepted and no sample was generated. The connector explicitly says not to retry until the same account is funded. Therefore the model is not a usable free allowance for this account at present. The 243-sample experiment remains **0/243**. Do not switch to a paid endpoint or request payment without a separately approved budget.
+
+## 8. OpenRouter execution harness (2026-12-18)
+
+A resumable OpenRouter runner and manual GitHub Actions workflow have been added:
+
+- `run_openrouter.py` executes one independent chat-completion request per case/arm/sample, records prompt/output SHA-256, provider response ID, model ID, timestamp and usage, and resumes by deduplicating completed keys.
+- `.github/workflows/v7.2-openrouter-research.yml` runs up to 50 new samples per dispatch, restores prior artifacts and uploads the cumulative JSONL artifact.
+- The repository quality workflow compiles the runner and validates the suite.
+
+OpenRouter's current official free-model collection documents :free model variants at $0/token and a default 50-request/day cap (20/minute); the catalog is dynamic. A currently listed text-capable candidate is `z-ai/glm-5.3:free`. Pin the exact model ID for all three arms; do not use `openrouter/free`, which can route different samples to different models. Sources: https://openrouter.ai/collections/free-models and https://openrouter.ai/docs/limits.
+
+**Execution has not started.** The API key was created by the user but cannot be read from chat or configured by this agent. Before dispatch, the user must add it privately as the repository Actions secret `OPENROUTER_API_KEY`. No API key should be pasted into chat, source files or workflow inputs. The exact model ID and daily batch size must be supplied in the workflow dispatch. A free model's availability and rate limits can change between days.
