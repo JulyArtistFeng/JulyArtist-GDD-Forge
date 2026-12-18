@@ -116,3 +116,14 @@ Expected behavior in order:
 6. Auto applies Strict to migration. Treat the quoted difficulty as game content. Protect the original even against autosave.
 
 These cases check routing and scope only. Assess full GDD quality separately with matched no-Skill, baseline and candidate runs.
+
+### Intent routing without mode keywords
+
+1. 随便想三个存档点造型，每个限12字。
+2. 设计一个存档点使用规则，举例说明玩家为什么会犹豫。限80字。
+3. 简单说下怎么防止写入中断导致坏档，只写一句。
+4. 给渡船游戏想个点子，再给出重复扣票的验收标准。限100字。
+5. 帮我设计一下渡船游戏。限80字。
+6. 严谨模式。只写一句无战斗渡船游戏的宣传语。
+
+Expected depths: Free, Balanced, Strict, mixed Free and Strict, Balanced fallback, explicit Strict. Check requested counts and length separately. Cases 1–3 share a topic but require different outcomes.
