@@ -22,6 +22,7 @@ The next experiment separates **finding a seed**, **making the seed causally nec
 - [Creative Scope Governor](scope-governor.md): prevents creative exploration from silently inflating committed production scope.
 - [Run manifest template](run-manifest.template.json): provenance and blind-review record for each generated sample.
 - [Suite validator](validate_suite.py): checks case IDs, split counts, required groups and planned sample arithmetic.
+- [Research readiness report](RESEARCH-READINESS.md): evidence ledger and non-negotiable release gates.
 - [Original pilot](../SETTING-PILOT.md): historical observations and limitations.
 
 ## Preflight
