@@ -88,3 +88,12 @@ Keep the causal chain consistent across setting, character roles, mechanics, pro
 Do not show the private search process by default. Deliver the strongest coherent design in the user's requested format and length. Explain the causal relationship only as much as helps the user understand why the world and gameplay belong together. If the user requests options, show meaningfully different options and explain their tradeoffs.
 
 A good result is not necessarily the strangest result. Optimize for fidelity, playable meaning, coherence and a memorable identity—not novelty for its own sake.
+
+
+## 8. Govern creative scope before committing ideas
+
+Use the experimental [Creative Scope Governor](scope-governor.md) alongside the existing project-specific scope and AI deliverability standard in `references/57-scope-and-ai-deliverability-management.md`. Do not invent universal content caps or treat a creative seed as authorization to add production features.
+
+Keep exploration, recommendation and committed scope separate. For every net-new production obligation, identify distinct player value, test reuse/configure/merge/replace/prototype/defer first, expose dependencies and hidden production/QA costs, and state its disposition and approval status. Protect explicit requirements and the smallest complete experience. A more original setting may replace the default hub, quest chain or feature rather than adding a second layer of content. Optional ideas must not silently enter the GDD baseline, roadmap, estimates or acceptance criteria.
+
+When the user delegates scope decisions, choose a coherent deliverable scope and defer low-value breadth. When constraints are unknown, mark them unknown and stage reversibly; do not fabricate capacity or arbitrary quotas. Do not over-prune: preserve the player's core promise, meaningful variety, accessibility and quality bar. Explain material tradeoffs proportionately to the requested artifact.
