@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Adaptive design (v7.0 candidate)
+
+- Default to Auto and support Free, Balanced and Strict by request or section.
+- Shorten the entry point and route detailed checks to existing specialist guides.
+- Add [mode smoke cases](evals/README.md#design-mode-smoke-cases).
+
 ## v6.8.0 · Concept fidelity across states
 
 - Implement usable concepts by subject and role, including small design details.
