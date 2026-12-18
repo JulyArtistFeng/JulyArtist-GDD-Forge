@@ -8,7 +8,7 @@ checked = set()
 for row in entry.splitlines():
     path = None
     for link, section, start, end in re.findall(
-        r"\]\((references/[^)]+)\)|§(\d+) [^()]+\((\d+)–(\d+)\)", row
+        r"\]\((references/[^)]+)\)|§(\d+) [^()]*\((\d+)–(\d+)\)", row
     ):
         if link:
             path = link
