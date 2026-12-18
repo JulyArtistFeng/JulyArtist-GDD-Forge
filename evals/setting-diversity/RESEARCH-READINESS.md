@@ -1,0 +1,70 @@
+# v7.2.0 research readiness report
+
+**Status: NOT READY FOR RELEASE — experimental branch only.**
+
+This report distinguishes repository engineering evidence from model-behavior evidence. A valid JSON suite, successful CI run or complete rubric does not demonstrate that a model follows the candidate instructions.
+
+## 1. Baseline and hypothesis
+
+The production baseline remains the exact distributed **v7.1.0** Skill. The historical setting pilot is retained in [SETTING-PILOT.md](../SETTING-PILOT.md). It contains 34 isolated short Chinese pitches on one model/configuration, one sample per cell, sequentially selected interventions and no independent human review. It provides diagnostic observations only; it does not prove a stable diversity improvement.
+
+The v7.2.0 candidate tests whether autonomous creative-origin discovery can improve causal setting/gameplay fit and structural diversity while preserving explicit user intent, playability and production scope.
+
+## 2. Candidate contents
+
+Candidate C consists of the unchanged v7.1.0 snapshot plus exactly:
+
+- [candidate-instruction.md](candidate-instruction.md): intent classification, creative-origin search, causal setting/mechanic coupling, social differentiation and anti-repetition checks.
+- [scope-governor.md](scope-governor.md): a compact supplement that prevents ideas from silently becoming committed scope.
+
+The existing [reference 57](../../references/57-scope-and-ai-deliverability-management.md) remains canonical for project-specific baselines, cost/dependency analysis, priorities and AI deliverability. The supplement deliberately avoids duplicating that system or introducing universal caps.
+
+## 3. Frozen evaluation design
+
+- 27 cases: 16 development and 11 held-out.
+- Three arms: no Skill; exact v7.1.0; v7.1.0 plus the two experimental modules.
+- Three independent samples per case per arm.
+- Planned total: **243 outputs**.
+- H11 is a full-GDD skeleton stress test. It checks approved baseline, recommended additions, optional/deferred content, unknown production capacity, complete core slice and delivery risks.
+- Review is blind and rubric-led. Held-out outputs should receive two independent human reviews; disagreements and confidence must be retained.
+- If candidate wording changes after any held-out generation, that held-out set is retired and must be regenerated from a newly frozen candidate.
+
+See [README](README.md), [suite](suite.json), [rubric](rubric.md) and [run manifest](run-manifest.template.json).
+
+## 4. Evidence ledger
+
+| Evidence | Status | What it establishes |
+|---|---|---|
+| Historical 34-pitch pilot | Available; exploratory | Identifies failure patterns and motivates the hypothesis |
+| Frozen 27-case suite | Prepared | Defines comparable tasks and held-out cases |
+| Suite validator | Added to CI | Checks case IDs, split counts, required groups and sample arithmetic only |
+| Candidate and scope supplement | Prepared | Defines the experimental intervention |
+| 243 isolated model outputs | **Not run** | No behavioral conclusion possible |
+| Blind independent reviews | **Not run** | No quality or preference conclusion possible |
+| H11 full-GDD assessment | **Not run** | No evidence of long-document scope stability |
+| Cross-case structural repetition analysis | **Not run** | No claim of autonomous diversity possible |
+| Production regression on actual GDD tasks | **Not run** | No claim of release safety possible |
+
+Do not infer model behavior from the repository's structural CI. Do not create synthetic or hand-authored outputs and label them as model runs.
+
+## 5. Release gates
+
+v7.2.0 must remain research-only until all of the following are met:
+
+1. CI passes on the exact candidate commit.
+2. All 243 outputs are generated from fresh isolated sessions under matched model/configuration settings, with prompt bytes, source hashes, model/version, settings and output hashes retained. If a setting is unavailable, record it as unknown.
+3. Every held-out hard gate passes. Any failure requires diagnosis, a targeted candidate revision and a fresh complete held-out run.
+4. Candidate C is non-inferior to v7.1.0 on intent fidelity, playability and coherence.
+5. Blind reviewers find repeatable held-out improvement in causal setting/mechanic coupling and structural anti-repetition, not merely different nouns or themes.
+6. Scope discipline is non-inferior: no silent scope inflation, arbitrary quotas, removal of approved requirements or loss of the core promise.
+7. H11 demonstrates clean separation of approved baseline, recommended additions, optional/deferred content and unknown capacity; no unapproved idea leaks into committed scope.
+8. Full-GDD and production-handoff regression checks show no material deterioration in dependencies, integration, QA, acceptance criteria or document consistency.
+9. The final candidate is reviewed against the production Skill for duplication, instruction conflicts, context cost and routing clarity. Keep the production entry point concise.
+
+A single average score cannot override a hard-gate failure. Report per-case distributions, reviewer agreement, failure examples and limitations.
+
+## 6. Decision
+
+**Current decision: continue research; do not publish v7.2.0 and do not merge the candidate into the production entry point.**
+
+The next genuine release blocker is not another document or checklist. It is the execution and independent review of the frozen model experiment. Until that evidence exists, claiming that v7.2.0 is better or production-ready would be unsupported.
