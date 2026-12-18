@@ -17,9 +17,8 @@ The next experiment separates **finding a seed**, **making the seed causally nec
 ## Files
 
 - [Candidate instruction](candidate-instruction.md): proposed experimental behavior, not production policy.
-- [Frozen prompt suite](suite.json): 26 cases, split into development and held-out sets.
+- [Frozen prompt suite](suite.json): 27 cases, split into development and held-out sets.
 - [Scoring rubric](rubric.md): hard gates, dimensions and adjudication rules.
-
 - [Creative Scope Governor](scope-governor.md): prevents creative exploration from silently inflating committed production scope.
 - [Original pilot](../SETTING-PILOT.md): historical observations and limitations.
 
@@ -53,7 +52,10 @@ This is a pilot-scale evaluation, not proof of statistical superiority. Report p
 - Does it reduce repeated structural patterns across independent outputs?
 - Do characters, factions and institutions differ in goals, dependencies, leverage and behavior—not only species, body shape or job title?
 - Are the proposed player verbs, costs, consequences and recovery paths still clear?
-- Does the candidate overfit to process/environment prompts or produce forced weirdness?\n- Does it control net-new production obligations without arbitrary content caps or destructive over-pruning?\n- Does it distinguish exploration, recommendation and approved scope, and protect the minimum coherent experience?\n- Does it preserve scope discipline when asked for a full GDD rather than a short concept pitch?
+- Does the candidate overfit to process/environment prompts or produce forced weirdness?
+- Does it control net-new production obligations without arbitrary content caps or destructive over-pruning?
+- Does it distinguish exploration, recommendation and approved scope, and protect the minimum coherent experience?
+- Does it preserve scope discipline when asked for a full GDD rather than a short concept pitch?
 
 ## Decision gates
 
@@ -63,7 +65,9 @@ Do not merge the candidate into the production entry point unless:
 2. Candidate C has no material regression in playability or coherence against v7.1.0.
 3. Blind reviewers find a repeatable improvement in causal setting-mechanic coupling and structural diversity across held-out cases—not merely lexical variety.
 4. User-intent protection remains intact in the face of contradictory or incompatible seed instructions.
-5. The evidence includes failure analysis, not just favorable examples.\n6. Scope discipline is non-inferior to v7.1.0: no silent scope inflation, no arbitrary quotas, no deletion of approved requirements, and no material loss of the core promise.\n7. The full-GDD held-out case must clearly separate approved baseline, justified additions, optional/deferred content and unknown production constraints.
+5. The evidence includes failure analysis, not just favorable examples.
+6. Scope discipline is non-inferior to v7.1.0: no silent scope inflation, no arbitrary quotas, no deletion of approved requirements, and no material loss of the core promise.
+7. The full-GDD held-out case must clearly separate approved baseline, justified additions, optional/deferred content and unknown production constraints.
 
 If the candidate fails, keep the research artifacts, document the failure and revise the hypothesis. Do not force a v7.2.0 release.
 
