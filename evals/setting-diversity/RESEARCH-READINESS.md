@@ -37,7 +37,7 @@ See [README](README.md), [suite](suite.json), [rubric](rubric.md) and [run manif
 |---|---|---|
 | Historical 34-pitch pilot | Available; exploratory | Identifies failure patterns and motivates the hypothesis |
 | Frozen 27-case suite | Prepared | Defines comparable tasks and held-out cases |
-| Suite validator | Added to CI | Checks case IDs, split counts, required groups and sample arithmetic only |
+| Suite validator | CI passed on commit `f3c78514dc7829118a2401bc89235506a0e4ed89` | The complete existing quality matrix passed on Ubuntu/Windows with Python 3.12/3.13; the new suite-integrity step passed in each matrix job. [Run 50253034843](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/50253034843). Checks case IDs, split counts, required groups and sample arithmetic only |
 | Candidate and scope supplement | Prepared | Defines the experimental intervention |
 | 243 isolated model outputs | **Not run** | No behavioral conclusion possible |
 | Blind independent reviews | **Not run** | No quality or preference conclusion possible |
@@ -51,7 +51,7 @@ Do not infer model behavior from the repository's structural CI. Do not create s
 
 v7.2.0 must remain research-only until all of the following are met:
 
-1. CI passes on the exact candidate commit.
+1. CI passes on the exact candidate commit (the recorded full matrix pass above is for commit `f3c78514`; any later change must pass again).
 2. All 243 outputs are generated from fresh isolated sessions under matched model/configuration settings, with prompt bytes, source hashes, model/version, settings and output hashes retained. If a setting is unavailable, record it as unknown.
 3. Every held-out hard gate passes. Any failure requires diagnosis, a targeted candidate revision and a fresh complete held-out run.
 4. Candidate C is non-inferior to v7.1.0 on intent fidelity, playability and coherence.
