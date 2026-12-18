@@ -20,7 +20,13 @@ The next experiment separates **finding a seed**, **making the seed causally nec
 - [Frozen prompt suite](suite.json): 27 cases, split into development and held-out sets.
 - [Scoring rubric](rubric.md): hard gates, dimensions and adjudication rules.
 - [Creative Scope Governor](scope-governor.md): prevents creative exploration from silently inflating committed production scope.
+- [Run manifest template](run-manifest.template.json): provenance and blind-review record for each generated sample.
+- [Suite validator](validate_suite.py): checks case IDs, split counts, required groups and planned sample arithmetic.
 - [Original pilot](../SETTING-PILOT.md): historical observations and limitations.
+
+## Preflight
+
+Run `python validate_suite.py` from this directory before generating outputs. This checks suite integrity only; it does not score model outputs or certify creative quality. Create one run manifest per case/sample/arm from `run-manifest.template.json`. Preserve raw outputs and judgments; never overwrite failed samples.
 
 ## Experimental arms
 
