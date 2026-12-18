@@ -87,6 +87,15 @@ jobs:
       - name: Check section routing and numerical examples
         run: python evals/replay_design.py
 
+      - name: Validate v7.2.0 research suite integrity
+        run: python evals/setting-diversity/validate_suite.py
+      - name: Compile v7.2.0 OpenRouter runner
+        run: python -m py_compile evals/setting-diversity/run_openrouter.py
+      - name: Compile v7.2.0 result validator
+        run: python -m py_compile evals/setting-diversity/validate_results.py
+      - name: Compile v7.2.0 blind review packer
+        run: python -m py_compile evals/setting-diversity/prepare_blind_review.py
+
   publish_release:
     name: Publish v7.1.0 after quality gates
     needs: validate

@@ -1,0 +1,71 @@
+name: v7.2.0 OpenRouter research run
+
+on:
+  push:
+    branches: [research/setting-diversity]
+    paths:
+      - '.github/workflows/v7.2-openrouter-research.yml'
+      - 'evals/setting-diversity/run_openrouter.py'
+      - 'evals/setting-diversity/suite.json'
+      - 'evals/setting-diversity/candidate-instruction.md'
+      - 'evals/setting-diversity/scope-governor.md'
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Use openrouter/free to select and pin one concrete free model
+        required: true
+        type: string
+      limit:
+        description: New samples this run (multiple of 3, maximum 48)
+        required: true
+        default: "48"
+        type: string
+
+concurrency:
+  group: v7.2-openrouter-research
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/setting-diversity
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run resumable independent model samples
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          python evals/setting-diversity/run_openrouter.py \
+            --model "${{ inputs.model || 'openrouter/free' }}" \
+            --limit "${{ inputs.limit || '48' }}"
+      - name: Commit resumable experiment state
+        if: always()
+        run: |
+          if [ -d evals/setting-diversity/runs/openrouter ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add evals/setting-diversity/runs/openrouter
+            if ! git diff --cached --quiet; then
+              git commit -m "Record v7.2.0 OpenRouter experiment batch"
+              git push origin research/setting-diversity
+            fi
+          fi
+
+      - name: Upload raw experiment outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v7.2.0-openrouter-${{ github.run_id }}
+          path: evals/setting-diversity/runs/openrouter/samples.jsonl
+          if-no-files-found: warn
+          retention-days: 90
