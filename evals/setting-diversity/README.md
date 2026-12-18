@@ -17,8 +17,10 @@ The next experiment separates **finding a seed**, **making the seed causally nec
 ## Files
 
 - [Candidate instruction](candidate-instruction.md): proposed experimental behavior, not production policy.
-- [Frozen prompt suite](suite.json): 18 cases, split into development and held-out sets.
-- [Scoring rubric](rubric.md): hard gates, dimensions and adjudication rules.\n- [Creative Scope Governor](scope-governor.md): prevents creative exploration from silently inflating committed production scope.
+- [Frozen prompt suite](suite.json): 26 cases, split into development and held-out sets.
+- [Scoring rubric](rubric.md): hard gates, dimensions and adjudication rules.
+
+- [Creative Scope Governor](scope-governor.md): prevents creative exploration from silently inflating committed production scope.
 - [Original pilot](../SETTING-PILOT.md): historical observations and limitations.
 
 ## Experimental arms
