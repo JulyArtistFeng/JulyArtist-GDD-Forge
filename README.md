@@ -8,7 +8,7 @@ JulyArtist-GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设�
 
 ## 选择设计模式（可选）
 
-直接说明想要的工作方式。默认使用 Auto，无需先选模式。四种模式共享同一套参考资料，都遵守已确认的设定、交付范围和输出格式。
+直接说明想要的工作方式。默认使用 Auto，无需先选模式。它按交付目标和出错后果判断。比如“画三个存档点剪影”用自由创作，“设计存档点的使用规则”用均衡，“一句话说清如何防止坏档”用严谨。意图不明确时先用均衡，遇到高风险部分再加强检查。四种模式共享同一套参考资料，都遵守已确认的设定、交付范围和输出格式。
 
 | 模式 | 什么时候用 | 例子 |
 |---|---|---|
@@ -160,7 +160,7 @@ python scripts/trace_check.py examples/probes/bridge.json examples/probes/bridge
 
 ### Optional design modes
 
-**Auto** defaults to exploration for ideas, playable examples for mechanics and rigorous checks for commitments and handoff. Request **Free** for expressive concepts, **Balanced** for a worked decision and tradeoff, or **Strict** for dependencies, failure paths, recovery and acceptance. All preserve canon, scope, format and evidence limits.
+**Auto** infers intent and risk from the requested outcome. Ambiguous requests start at Balanced. Length limits affect presentation independently. Auto defaults to exploration for ideas, playable examples for mechanics and rigorous checks for commitments and handoff. Request **Free** for expressive concepts, **Balanced** for a worked decision and tradeoff, or **Strict** for dependencies, failure paths, recovery and acceptance. All preserve canon, scope, format and evidence limits.
 
 Try “Use Balanced throughout, Free for dialogue and Strict for save migration.” Local overrides end with their section. The latest explicit choice at the same scope wins. Choices apply to one request unless you specify an ongoing preference in context. Say “return to Auto” to reset.
 
