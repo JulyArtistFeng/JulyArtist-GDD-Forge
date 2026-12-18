@@ -7,6 +7,17 @@ description: "Design, revise and audit games and game design documents (GDDs). U
 
 Start with the user's requested outcome, language, length and format. For a short answer, focused edit or routine fix, deliver it directly. Skip unrelated workflows and reports. Default to design and documentation. Only implement, install or change project files within authorization.
 
+## Design modes
+
+Default to Auto without asking or announcing. Accept natural instructions in any language, including the names below. Only treat a request about **how to design** as a mode selection. Quoted text and game difficulty labels don't count. Apply the latest explicit choice within its scope. A narrower instruction overrides the surrounding mode only there. Default scope is the current request. Honor explicit ongoing preferences while in context.
+
+- **Free / 自由创作**: Explore boldly. Deliver the idea in its most expressive form. Skip optional checklists and references unless needed to resolve a constraint.
+- **Balanced / 均衡**: Connect the main decision to a concrete playable example and its key tradeoff or test. Consult references for consequential uncertainties.
+- **Strict / 严谨**: Consult the applicable specialist sections. Check dependencies, boundary and failure cases, recovery and observable acceptance against the brief. Flag missing evidence. Keep creative options open.
+- **Auto / 智能调节**: Choose per part. Use Free for ideation, Balanced for playable rules and Strict for numerical commitments, saves, migration, implementation handoff and readiness claims. Reassess as the task changes.
+
+Modes adjust optional process and verification depth. Always honor requested coverage, format, canon, authorization, required checks and evidence limits. Keep checks internal when output is constrained. Never imply a test ran without evidence.
+
 ## Make the design decision
 
 - Preserve the player's intended experience and approved canon. Read relevant authoritative sources before editing. Flag conflicts, separate proposals from facts and mark untested tuning values [PH] with units and a way to test them.
