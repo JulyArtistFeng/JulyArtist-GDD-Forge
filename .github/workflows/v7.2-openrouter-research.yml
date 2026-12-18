@@ -1,6 +1,11 @@
 name: v7.2.0 OpenRouter research run
 
 on:
+  push:
+    branches: [research/setting-diversity]
+    paths:
+      - '.github/workflows/v7.2-openrouter-research.yml'
+      - 'evals/setting-diversity/**'
   workflow_dispatch:
     inputs:
       model:
@@ -41,8 +46,8 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           python evals/setting-diversity/run_openrouter.py \
-            --model "${{ inputs.model }}" \
-            --limit "${{ inputs.limit }}"
+            --model "${{ inputs.model || 'z-ai/glm-5.3:free' }}" \
+            --limit "${{ inputs.limit || '50' }}"
       - name: Upload raw experiment outputs
         if: always()
         uses: actions/upload-artifact@v4
