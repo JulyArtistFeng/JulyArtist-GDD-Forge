@@ -21,6 +21,10 @@ on:
         default: "48"
         type: string
 
+concurrency:
+  group: v7.2-openrouter-research
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
