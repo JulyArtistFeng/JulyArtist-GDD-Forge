@@ -27,6 +27,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Restore prior experiment outputs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: v7.2.0-openrouter-*
+          path: evals/setting-diversity/runs/openrouter
+          merge-multiple: true
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+
       - name: Run resumable independent model samples
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
