@@ -6,6 +6,19 @@ JulyArtist-GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设�
 
 [开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [评测与局限](evals/REPORT-v6.8.0.md) · [English guide](#english-guide) · [MIT](LICENSE)
 
+## 选择设计模式（可选）
+
+直接说明想要的工作方式。默认使用 Auto，无需先选模式。四种模式共享同一套参考资料，都遵守已确认的设定、交付范围和输出格式。
+
+| 模式 | 什么时候用 | 例子 |
+|---|---|---|
+| Auto 智能调节 | 按段落切换深度 | 给渡船游戏想个奇幻点子，再写断线扣票的验收标准。 |
+| Free 自由创作 | 探索创意，省去可选清单 | 自由创作模式，只用一句话写出无战斗的渡船玩法。 |
+| Balanced 均衡 | 说明决策、玩法实例和取舍 | 均衡模式，演示一轮靠岸选择。 |
+| Strict 严谨 | 检查边界、依赖、恢复与验收 | 严谨模式，检查重复扣票和存档恢复。 |
+
+可以混用，例如“全篇均衡，剧情自由创作，存档部分用严谨模式”。局部要求只影响指定部分。同一范围以内最近一次明确要求为准。默认仅本次生效，说“接下来都用严谨模式”可在当前对话上下文中延续，说“恢复 Auto”即可切回。严谨模式也能只答一句，未实测的内容仍需注明。
+
 ## v6.8.0 · 概念图与实机一致性
 
 能直接采用的概念稿，就按选定部分落地。将同一主体的造型、姿态、站位、环境和界面分别绑定到依据图，逐项记录采用与舍弃的细节。拆出可复用的题匾、图标和控件，保留实际文本与操作。每个状态都要核对实机，修正差异后复测。项目特例只在对应项目生效。[对照流程与记录](references/73-visual-targets.md#carry-a-design-through-every-appearance)可与 GameDev Forge 共用。
@@ -145,6 +158,12 @@ python scripts/trace_check.py examples/probes/bridge.json examples/probes/bridge
 
 ## English guide
 
+### Optional design modes
+
+**Auto** defaults to exploration for ideas, playable examples for mechanics and rigorous checks for commitments and handoff. Request **Free** for expressive concepts, **Balanced** for a worked decision and tradeoff, or **Strict** for dependencies, failure paths, recovery and acceptance. All preserve canon, scope, format and evidence limits.
+
+Try “Use Balanced throughout, Free for dialogue and Strict for save migration.” Local overrides end with their section. The latest explicit choice at the same scope wins. Choices apply to one request unless you specify an ongoing preference in context. Say “return to Auto” to reset.
+
 JulyArtist-GDD-Forge helps AI assistants turn a game idea into playable rules, scenes, audiovisual direction and implementation tasks. Use it throughout development to review a change against the intended player experience, compare recorded behavior and test recovery after interruption. It respects approved technology and scope. Request code changes explicitly. Start with [the entry point](SKILL.md) and load only the references relevant to your task.
 
 Version 6.2.1 requires production asset reuse. Version 6.2 distinguishes internal builds from a crafted first player experience. Version 6.1 adds release planning, calendar checks and profiling guidance for signature scenes. Version 6 changes the production handoff. Separate readiness to implement a slice, full integration and verified play on actual devices. See [migration](references/66-production-handoff.md) and the [scoped example](examples/handoff/handoff.json). Existing validators remain available.
@@ -209,7 +228,7 @@ Historical reviews use the sources that produced them. These commands never gene
 
 ## Layout
 
-For this release, a main-branch push whose commit message contains `[release v6.8.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
+For v6.8.0, a main-branch push whose commit message contains `[release v6.8.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
 
 | Path | Purpose |
 |---|---|
