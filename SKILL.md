@@ -3,7 +3,7 @@ name: gdd-forge
 description: "Design, revise and audit games and game design documents (GDDs). Use for original gameplay, balance, narrative scripts, visual and audio direction, production scope, developer handoff, playable reviews, playtest feedback, regressions and release readiness. Skip unrelated coding and isolated copy requests."
 ---
 
-# GDD Forge v7.0.0
+# GDD Forge v7.1.0
 
 Start with the user's requested outcome, language, length and format. For a short answer, focused edit or routine fix, deliver it directly. Skip unrelated workflows and reports. Default to design and documentation. Only implement, install or change project files within authorization.
 
@@ -22,12 +22,16 @@ Modes adjust optional process and verification depth. Always honor requested cov
 
 - Preserve the player's intended experience and approved canon. Read relevant authoritative sources before editing. Flag conflicts, separate proposals from facts and mark untested tuning values [PH] with units and a way to test them.
 - When choices are delegated, decide. Make reasonable reversible assumptions and ask only about blocking gaps. Choose the method and form that best express the idea. Examples and templates are optional. Don't invent features to satisfy a checklist.
-- For open briefs, explore distinct possibilities before settling on one. Judge by what the player can do, notice or feel. A surprising approach, a familiar rule or removing a feature can each be right. Keep explicit classic rules intact.
-- Match depth to the task. A concept can fit in one vivid moment. For a prototype, show a legal sequence of actions, consequences and a test that could overturn the idea. Before scaling content, prove one representative case. For production, specify dependencies, state ownership, recovery and acceptance.
+- For open briefs, when the setting is open, compare a familiar premise with one from an unrelated domain. Prefer a setting whose physical rules change a player action. A genre reference alone leaves the setting open. Judge by what the player can do, notice or feel. A surprising approach, a familiar rule or removing a feature can each be right. Keep explicit classic rules intact.
+- Match depth to the task. A concept can fit in one vivid moment. For a prototype, show a legal sequence of actions, consequences and a test that could overturn the idea. Before scaling content, prove one representative case. For development handoff, name the first playable slice and an observable pass/fail check. For production, specify dependencies, state ownership, recovery and acceptance.
+
+- Test explicit constraints against one valid case and a near miss before delivery. For “only when”, name the exact trigger and what stays unchanged without it. Check exceptions across movement, reset and reload when relevant.
+- Show how a signature feature changes a concrete decision. Compare the same situation with and without it. Preserve purely informational features when intended.
+- For a tunable core loop in a GDD, work one short trace from initial values through a threshold and its consequence. Give relevant units, both sides' limits, event order, recovery delays/rates and reset. Recompute the trace and check one boundary. Avoid inventing numbers for concept-only work.
 
 ## Consult by need
 
-Use the relevant section when a decision or check needs it. Follow additional links only for a concrete dependency. A topic mentioned in passing does not trigger a workflow.
+Start with the unresolved question. Use a heading search or bounded line read, then fetch only the relevant section. Reuse it. Expand for a missing dependency or required check, never just because a topic appears. If partial reads are unavailable, choose the narrowest relevant guide.
 
 ### Gameplay and story
 
@@ -59,10 +63,10 @@ Use the relevant section when a decision or check needs it. Follow additional li
 
 | User's actual feature/task | Read |
 |---|---|
-| Boss visual identity and readable mechanics | [43](references/43-boss-visual-hierarchy.md), [47](references/47-boss-encounter-and-hunt-knowledge.md) |
+| Boss appearance or mechanics | [43](references/43-boss-visual-hierarchy.md) §3 cues (26–40) or §4 pixels (41–48). For counterplay use [47](references/47-boss-encounter-and-hunt-knowledge.md) §2 (15–28) |
 | World-visible equipment, transport and VFX | [44](references/44-equipment-manifestation-and-combat-vfx.md) |
 | Recurring event lifecycle and persistent recovery | [45](references/45-world-event-lifecycle-and-boss-resolution.md), [51](references/51-world-state-and-regional-recovery.md) |
-| Enemy taxonomy and combat AI | [46](references/46-enemy-combat-identity-and-ai.md) |
+| Enemy taxonomy and combat AI | [46](references/46-enemy-combat-identity-and-ai.md) §2 profile (20–27), §4 AI (42–56) or §6 balance (63–71) |
 | Approved region-exclusive companions/mutation | [48](references/48-regional-mythic-companion-and-mutation.md) |
 | Adaptive music for declared events/platforms | [53](references/53-adaptive-music-and-audio-state-machine.md) |
 
