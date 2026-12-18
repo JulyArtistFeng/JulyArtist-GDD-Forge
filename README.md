@@ -4,9 +4,9 @@
 
 JulyArtist-GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设计助手。把点子变成可玩的规则、剧情台本、视听方案和可验收的开发任务，帮助 AI 编程助手追查玩法回归、保护旧存档、控制制作规模。引擎中立，按需使用。v6.2.1 把首次试玩的视听品质写进开发交接。此前新增[从商店承诺倒推开发计划、试玩边界与场景性能预算](references/67-release-and-rendering.md)。v6 系列引入分阶段开发交付和依赖检查。
 
-[开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [评测与局限](evals/REPORT-v6.8.0.md) · [English guide](#english-guide) · [MIT](LICENSE)
+[开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [模式测试](evals/README.md#design-mode-smoke-cases) · [历史评测](evals/REPORT-v6.8.0.md) · [English guide](#english-guide) · [MIT](LICENSE)
 
-## 选择设计模式（可选）
+## v7.0.0 · 自适应设计模式
 
 直接说明想要的工作方式。默认使用 Auto，无需先选模式。它按交付目标和出错后果判断。比如“画三个存档点剪影”用自由创作，“设计存档点的使用规则”用均衡，“一句话说清如何防止坏档”用严谨。意图不明确时先用均衡，遇到高风险部分再加强检查。四种模式共享同一套参考资料，都遵守已确认的设定、交付范围和输出格式。
 
@@ -228,12 +228,12 @@ Historical reviews use the sources that produced them. These commands never gene
 
 ## Layout
 
-For v6.8.0, a main-branch push whose commit message contains `[release v6.8.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
+For v7.0.0, a main-branch push whose commit message contains `[release v7.0.0]` publishes the GitHub Release only after the full quality matrix succeeds. The publication job alone receives ephemeral `contents: write`; it releases the exact checked head and refuses to overwrite a different existing tag.
 
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | Compact entry and conditional routing |
-| `references/43–72` | Specialized design, narrative, research, workflow, applicability, document hygiene, feature selection, artistic direction, invention, play trials, creative judgment, environmental feedback, production handoff and playable review |
+| `references/43–73` | Specialized design, narrative, research, workflow, applicability, document hygiene, feature selection, artistic direction, invention, play trials, creative judgment, environmental feedback, production handoff and playable review |
 | `references/schemas`, `references/templates` | Data contracts and optional authoring starters |
 | `scripts`, `scripts/tests` | Auditors, eval runner, distribution checks and regressions |
 | `examples` | Legacy manifests and small playable models |
