@@ -87,6 +87,9 @@ jobs:
       - name: Check section routing and numerical examples
         run: python evals/replay_design.py
 
+      - name: Validate v7.2.0 research suite integrity
+        run: python evals/setting-diversity/validate_suite.py
+
   publish_release:
     name: Publish v7.1.0 after quality gates
     needs: validate
