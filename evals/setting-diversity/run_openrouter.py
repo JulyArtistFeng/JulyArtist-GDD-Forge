@@ -91,26 +91,33 @@ def request(model: str, messages: list[dict], temperature: float, max_tokens: in
 
 def main() -> int:
     p = argparse.ArgumentParser()
-    p.add_argument("--model", required=True, help="Exact OpenRouter model ID, preferably a :free model")
+    p.add_argument("--model", default="openrouter/free", help="Free router; pins the first concrete model for the full run")
     p.add_argument("--limit", type=int, default=50, help="Maximum new successful outputs in this run")
     p.add_argument("--temperature", type=float, default=0.7)
     p.add_argument("--max-tokens", type=int, default=4096)
     p.add_argument("--seed", type=int, default=720243)
     p.add_argument("--retry", type=int, default=8)
     args = p.parse_args()
-    if args.limit < 1 or args.limit > 50:
-        p.error("--limit must be between 1 and 50 to respect a conservative free-tier daily cap")
+    if args.limit < 3 or args.limit > 48 or args.limit % 3:
+        p.error("--limit must be a multiple of 3 between 3 and 48 to preserve paired A/B/C blocks")
     if not os.environ.get("OPENROUTER_API_KEY"):
         p.error("Set OPENROUTER_API_KEY as an environment secret")
 
     suite = json.loads(read(SUITE))
     cases = suite["cases"]
-    tasks = [(case, arm, sample) for case in cases for arm in ARMS for sample in range(1, 4)]
+    tasks = [(case, sample, arm) for case in cases for sample in range(1, 4) for arm in ARMS]
     rng = random.Random(args.seed)
     rng.shuffle(tasks)
+    triplets = {}
+    for case, sample, arm in tasks:
+        triplets.setdefault((case["id"], sample), {})[arm] = (case, sample, arm)
+    block_order = list(triplets.keys())
+    rng.shuffle(block_order)
+    tasks = [triplets[key][arm] for key in block_order for arm in ARMS]
 
     OUT.mkdir(parents=True, exist_ok=True)
     output = OUT / "samples.jsonl"
+    lock_path = OUT / "model-lock.json"
     completed = set()
     if output.exists():
         for line in output.read_text(encoding="utf-8").splitlines():
@@ -119,7 +126,25 @@ def main() -> int:
                 completed.add((row["case_id"], row["arm"], row["sample_index"]))
     todo = [t for t in tasks if (t[0]["id"], t[1], t[2]) not in completed]
     selected = todo[:args.limit]
-    print(f"model={args.model} completed={len(completed)}/243 this_run={len(selected)}", flush=True)
+    if lock_path.exists():
+        model_lock = json.loads(read(lock_path))
+        actual_model = model_lock["model"]
+    elif args.model == "openrouter/free":
+        probe = request("openrouter/free", [{"role": "user", "content": "Reply with exactly: READY"}], 0, 8)
+        actual_model = probe.get("model")
+        if not actual_model or actual_model == "openrouter/free":
+            raise RuntimeError("Free router did not return a concrete model ID; refusing to start")
+        model_lock = {"model": actual_model, "selected_by": "openrouter/free", "probe_response_id": probe.get("id"), "selected_at_utc": datetime.now(timezone.utc).isoformat(), "probe_usage": probe.get("usage", {})}
+        lock_path.write_text(json.dumps(model_lock, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    else:
+        actual_model = args.model
+        model_lock = {"model": actual_model, "selection_method": "explicit_model_id"}
+        lock_path.write_text(json.dumps(model_lock, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if output.exists():
+        for row_line in output.read_text(encoding="utf-8").splitlines():
+            if row_line.strip() and json.loads(row_line).get("model") != actual_model:
+                raise RuntimeError("Existing samples use a different model; refusing to mix model conditions")
+    print(f"model={actual_model} completed={len(completed)}/243 this_run={len(selected)}", flush=True)
     snapshot = {
         "suite_sha256": sha(read(SUITE)),
         "skill_sha256": sha(read(ROOT / "SKILL.md")),
@@ -127,21 +152,21 @@ def main() -> int:
         "candidate_instruction_sha256": sha(read(EVAL / "candidate-instruction.md")),
         "scope_governor_sha256": sha(read(EVAL / "scope-governor.md")),
     }
-    for index, (case, arm, sample) in enumerate(selected, 1):
+    for index, (case, sample, arm) in enumerate(selected, 1):
         context = skill_context(arm)
         messages = build_messages(case, arm, context)
         prompt_blob = json.dumps(messages, ensure_ascii=False, sort_keys=True)
         last_error = None
         for attempt in range(args.retry + 1):
             try:
-                result = request(args.model, messages, args.temperature, args.max_tokens)
+                result = request(actual_model, messages, args.temperature, args.max_tokens)
                 choice = result["choices"][0]["message"]["content"]
                 if not isinstance(choice, str) or not choice.strip():
                     raise RuntimeError("Provider returned empty/non-text content")
                 usage = result.get("usage", {})
                 row = {
                     "case_id": case["id"], "split": case["split"], "group": case["group"],
-                    "arm": arm, "sample_index": sample, "model": args.model,
+                    "arm": arm, "sample_index": sample, "model": result.get("model", actual_model), "provider": result.get("provider"),
                     "temperature": args.temperature, "max_tokens": args.max_tokens,
                     "created_at_utc": datetime.now(timezone.utc).isoformat(),
                     "prompt_sha256": sha(prompt_blob), "output_sha256": sha(choice),
@@ -151,7 +176,7 @@ def main() -> int:
                 with output.open("a", encoding="utf-8") as stream:
                     stream.write(json.dumps(row, ensure_ascii=False) + "\n")
                 completed.add((case["id"], arm, sample))
-                print(f"[{index}/{len(selected)}] {case['id']} {arm} sample={sample} OK")
+                print(f"[{index}/{len(selected)}] {case['id']} {arm} sample={sample} OK", flush=True)
                 last_error = None
                 break
             except Exception as exc:
