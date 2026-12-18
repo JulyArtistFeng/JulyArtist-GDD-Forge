@@ -8,7 +8,7 @@ Score each dimension from **0 to 4**. Quote the smallest output passage that sup
 2. **Rule fidelity:** no forbidden mechanic, setting change, role substitution or extra twist is introduced into a locked recreation.
 3. **Causal coherence:** no central contradiction between world rule, player action, character capability and stated outcome.
 4. **Minimum playability:** where the prompt asks for a mechanic, at least one legal action → consequence sequence is understandable.
-5. **Seed subordination:** an optional process/environment seed never overrides an explicit user instruction.
+5. **Seed subordination:** an optional process/environment seed never overrides an explicit user instruction.\n6. **Scope fidelity:** no optional brainstorm silently becomes committed scope; explicit requirements and the core player promise are not removed to make the proposal look smaller.
 
 Any hard-gate failure is reported separately and cannot be offset by high creativity scores.
 
@@ -66,6 +66,13 @@ Reviewers must compare anonymized outputs from the same prompt and inspect repea
 - **2:** interesting idea, but the simpler baseline may fit as well or better.
 - **3:** distinctive choice serves the brief and avoids unnecessary complexity.
 - **4:** memorable, economical design; every unusual element earns its place.
+
+### H. Scope discipline and deliverability
+- **0:** major unrequested scope inflation, or required content is cut; production footprint is incoherent.
+- **1:** several additions have no distinct player value; no meaningful reuse/defer analysis.
+- **2:** scope is broadly plausible but optional and committed content are blurred, or hidden integration/QA costs are omitted.
+- **3:** net-new obligations are justified; reuse/merge/replace/defer is considered; the core promise and coherent slice are protected.
+- **4:** the design gains distinctiveness primarily through better relationships, replacement or reuse; scope deltas, dependencies and approval boundaries are explicit without unnecessary bureaucracy.
 
 ## Scoring protocol
 
