@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased · Adaptive design (v7.0 candidate)
+## v7.0.0 · Adaptive design
 
 - Default to Auto and support Free, Balanced and Strict by request or section.
 - Shorten the entry point and route detailed checks to existing specialist guides.
