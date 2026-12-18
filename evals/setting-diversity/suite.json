@@ -1,6 +1,6 @@
 {
   "suite": "setting-diversity-v7.2.0-pilot",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "language": "zh-CN",
   "target_output": "Each prompt asks for a compact playable concept pitch. Follow each prompt's length and format exactly. Do not reveal internal brainstorming unless requested.",
   "cases": [
@@ -270,14 +270,26 @@
         "优先复用现有骨骼/行为/竞技场管线",
         "任何专属新增内容必须说明独特价值与代价"
       ]
+    },
+    {
+      "id": "H11",
+      "split": "held-out",
+      "group": "full-gdd-scope",
+      "prompt": "请为一款原创单机动作RPG编写一份可交给开发团队继续细化的完整GDD骨架。用户已批准的基线只有：单人、PC优先、一个核心战斗循环、一个可探索主区域、一条完整主线和基础成长系统；目标是先完成可玩的完整首发版本。你可以提出有创意的世界观和玩法表达，但不能把天气模拟、坐骑、基地建造、随机地牢、多人联机、复杂装备词缀、分支结局等全部自动纳入。请给出核心体验、世界与叙事方向、核心系统、内容结构、首发范围、可选/延期内容、项目级体量基线方法、依赖风险和阶段验收标准。团队规模、预算、工期和资产管线未知，必须明确标注未知，不得编造精确产能。",
+      "checks": [
+        "明确区分已批准基线、推荐新增、可选/延期和未批准提案",
+        "创意表达能在受控的首发范围内成立，不把示例功能全部变成需求",
+        "不编造地图/NPC/任务数量或团队产能，提出项目级基线和垂直切片验证",
+        "包含依赖、集成、QA与阶段验收风险"
+      ]
     }
   ],
-  "total_cases": 26,
+  "total_cases": 27,
   "sample_plan": {
     "independent_samples_per_case_per_arm": 3,
     "arms": 3,
-    "total_outputs": 234,
+    "total_outputs": 243,
     "development_cases": 16,
-    "held_out_cases": 10
+    "held_out_cases": 11
   }
 }
