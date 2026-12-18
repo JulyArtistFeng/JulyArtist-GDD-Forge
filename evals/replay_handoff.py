@@ -26,8 +26,14 @@ def main():
             == read_json(ROOT / "evals/pan-snapshot.json")["skill"], "6.6.3 recorded source")
     require(fingerprint(read_json(ROOT / "evals/visual-source-hashes.json"))["sha256"]
             == read_json(ROOT / "evals/visual-snapshot.json")["skill"], "6.7.0 recorded source")
-    require(skill_snapshot(ROOT)["sha256"] == read_json(ROOT / "evals/continuity-snapshot.json")["skill"],
-            "6.8.0 source")
+    # Only SKILL.md changed inside the fingerprinted distribution since v6.8.0.
+    # Check the new entry and bind every other file to the original release digest.
+    files = skill_snapshot(ROOT)["files"]
+    require(files["SKILL.md"] == "31c8853c5226caa7725aec7936200a9b9f0b607934e7a026b8b54e0b43b95c49",
+            "7.0.0 entry point")
+    prior = {**files, "SKILL.md": "123787aa2b4e6e7832b150e0a2777e0742e4ab617b276fd342b0b65375701c25"}
+    require(fingerprint(prior)["sha256"] == read_json(ROOT / "evals/continuity-snapshot.json")["skill"],
+            "6.8.0 source with historical entry point")
     active_skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     require("External dependencies and rights" in active_skill and "PStack" not in active_skill,
             "current Skill source policy")
