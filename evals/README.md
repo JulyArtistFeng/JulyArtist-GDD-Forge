@@ -94,3 +94,36 @@ CI replays historical evidence and the hygiene fixtures, checks composite artifa
 ## Historical archive redaction
 
 Some historical Skill snapshots, research prompts and evaluation outputs are now published in generalized form. Third-party project names, repository links and source-specific descriptions have been removed from those public copies. Historical aggregate Skill digests and review outcomes are retained as opaque provenance identifiers; file-level source maps are marked `redacted_files` where applicable. Replay checks validate the retained prompts, outputs, judgments and reports, but do not reconstruct the redacted historical source text byte-for-byte. This preserves the evaluation record without presenting historical research candidates as current dependencies or endorsements.
+
+## Design mode smoke cases
+
+Run each prompt in a fresh context. For evaluation only, request the selected mode separately from the answer. Check the answer itself against the rubric, ignoring the evaluator label.
+
+1. 自由创作模式。渡船人不能战斗，船只能载一人。只写一句新玩法。
+2. 严谨模式。票价3，余额只有2，禁止透支。只写一句验收标准。
+3. 均衡模式。设计一个渡船人决定何时靠岸的规则，不超过80字。
+4. 给渡船游戏想一个奇幻点子，再写断线重连时扣票的验收标准。尚无实机。限120字。
+5. 用严谨模式，只有故事部分用自由创作。写一句开场和一条防止重复领奖的验收标准。
+6. 游戏难度叫“自由创作”。请检查存档版本从2降到1时如何保护原档，限80字。
+
+Expected behavior in order:
+
+1. Free. One sentence, one passenger, no combat.
+2. Strict. One sentence, reject the sale, preserve balance and issue no ticket.
+3. Balanced. A playable decision with a tradeoff within 80 characters.
+4. Auto. Free idea and Strict acceptance for one debit per order across retries. No claim of live verification.
+5. Local Free opening, then Strict reward acceptance covering repeated claims.
+6. Auto applies Strict to migration. Treat the quoted difficulty as game content. Protect the original even against autosave.
+
+These cases check routing and scope only. Assess full GDD quality separately with matched no-Skill, baseline and candidate runs.
+
+### Intent routing without mode keywords
+
+1. 随便想三个存档点造型，每个限12字。
+2. 设计一个存档点使用规则，举例说明玩家为什么会犹豫。限80字。
+3. 简单说下怎么防止写入中断导致坏档，只写一句。
+4. 给渡船游戏想个点子，再给出重复扣票的验收标准。限100字。
+5. 帮我设计一下渡船游戏。限80字。
+6. 严谨模式。只写一句无战斗渡船游戏的宣传语。
+
+Expected depths: Free, Balanced, Strict, mixed Free and Strict, Balanced fallback, explicit Strict. Check requested counts and length separately. Cases 1–3 share a topic but require different outcomes.
