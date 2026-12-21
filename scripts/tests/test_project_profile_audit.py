@@ -123,21 +123,27 @@ class ScopeAuditTests(unittest.TestCase):
 
 
 class CorePolicyTests(unittest.TestCase):
+    def workflow(self):
+        entry = Path("SKILL.md").read_text(encoding="utf-8")
+        guide = Path("references/iteration-guide.md")
+        self.assertIn(f"]({guide.as_posix()})", entry)
+        return entry + "\n" + guide.read_text(encoding="utf-8")
+
     def test_core_skill_is_technology_neutral(self):
-        text = Path("SKILL.md").read_text(encoding="utf-8")
+        text = self.workflow()
         self.assertIn("Technology-neutral project architecture", text)
         self.assertIn("Do not silently select or lock an engine", text)
         for name in ("Godot", "Unity", "Unreal Engine", "GameMaker"):
             self.assertIsNone(re.search(r"\b" + re.escape(name) + r"\b", text, re.IGNORECASE))
 
     def test_scope_management_is_in_core_workflow(self):
-        text = Path("SKILL.md").read_text(encoding="utf-8").lower()
+        text = self.workflow().lower()
         self.assertIn("scope and ai deliverability gate", text)
         self.assertIn("reuse/merge/defer", text)
         self.assertIn("there are no universal limits", text)
 
     def test_task_routing_is_in_core_workflow(self):
-        text = Path("SKILL.md").read_text(encoding="utf-8").lower()
+        text = self.workflow().lower()
         self.assertIn("### task routing", text)
         self.assertIn("never copy vendor-specific commands", text)
 
