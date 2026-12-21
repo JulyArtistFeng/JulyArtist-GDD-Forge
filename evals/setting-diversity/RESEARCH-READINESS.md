@@ -39,7 +39,7 @@ See [README](README.md), [suite](suite.json), [rubric](rubric.md) and [run manif
 | Frozen 27-case suite | Prepared | Defines comparable tasks and held-out cases |
 | Suite validator | CI passed on commit `f3c78514dc7829118a2401bc89235506a0e4ed89` | The complete existing quality matrix passed on Ubuntu/Windows with Python 3.12/3.13; the new suite-integrity step passed in each matrix job. [Run 50253034843](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/50253034843). Checks case IDs, split counts, required groups and sample arithmetic only |
 | Candidate and scope supplement | Prepared | Defines the experimental intervention |
-| 243 isolated model outputs | **Not run** | No behavioral conclusion possible |
+| 243 isolated model outputs | **Separate 16k run required** | No behavioral conclusion possible |
 | Blind independent reviews | **Not run** | No quality or preference conclusion possible |
 | H11 full-GDD assessment | **Not run** | No evidence of long-document scope stability |
 | Cross-case structural repetition analysis | **Not run** | No claim of autonomous diversity possible |
@@ -75,31 +75,10 @@ A text-only LLM candidate was identified in fal's live catalog: `fal-ai/bytedanc
 
 A single controlled smoke-test submission was attempted with `free_only: true` to ensure no paid fallback. The provider rejected it before generation with HTTP 403, `balance_exhausted` / `top_up`. No prediction/job was accepted and no sample was generated. The connector explicitly says not to retry until the same account is funded. Therefore the model is not a usable free allowance for this account at present. The 243-sample experiment remains **0/243**. Do not switch to a paid endpoint or request payment without a separately approved budget.
 
-## 8. OpenRouter execution harness (2026-12-18)
+## 8. Pilot audit and matched run (2026-12-21)
 
-A resumable OpenRouter runner and manual GitHub Actions workflow have been added:
+Run 50268978517 stopped on the daily free quota (HTTP 429). The nine zero-cost records in runs/openrouter/samples.jsonl include five at the 4096-token ceiling. Each of the three blocks has at least one such response. Finish reasons were unavailable. Preserve all nine as diagnostics and exclude the entire pilot from comparisons.
 
-- `run_openrouter.py` executes one independent chat-completion request per case/arm/sample, records prompt/output SHA-256, provider response ID, model ID, timestamp and usage, and resumes by deduplicating completed keys.
-- `.github/workflows/v7.2-openrouter-research.yml` runs up to 50 new samples per dispatch, restores prior artifacts and uploads the cumulative JSONL artifact.
-- The repository quality workflow compiles the runner and validates the suite.
+The new dataset is runs/openrouter/matched-16k.jsonl. All arms share a 16384-token limit, temperature 0.7 and the original locked free model. The original sources and prompts remain frozen. Generation visits development cases first. Every checkpoint may contain an interrupted block. Only the full validator can admit data to blind review. Run validate_results.py on the new dataset without flags before scoring. A provider stop still requires semantic review for completeness.
 
-OpenRouter's current official free-model collection documents :free model variants at $0/token and a default 50-request/day cap (20/minute); the catalog is dynamic. A currently listed text-capable candidate is `z-ai/glm-5.3:free`. Pin the exact model ID for all three arms; `openrouter/free` is used only for a one-time calibration request; the concrete returned model ID is then pinned for all experimental generations. Sources: https://openrouter.ai/collections/free-models and https://openrouter.ai/docs/limits.
-
-**Execution has not started.** The API key was created by the user but cannot be read from chat or configured by this agent. Before dispatch, the user must add it privately as the repository Actions secret `OPENROUTER_API_KEY`. No API key should be pasted into chat, source files or workflow inputs. The workflow defaults to `openrouter/free` for initial calibration and a 48-output batch; no manual dispatch inputs are required for scheduled runs. A free model's availability and rate limits can change between days.
-
-## 9. Paired free-router execution design (2026-12-18)
-
-The runner now uses `openrouter/free` only for a single calibration request, reads the concrete `model` returned by OpenRouter, writes it to `runs/openrouter/model-lock.json`, and pins that exact model for all A/B/C generations and subsequent batches. It refuses to mix outputs if an existing JSONL contains another model. The 48-sample batch size is a multiple of three, preserving complete paired A/B/C blocks. The response's actual model and provider are recorded per sample.
-
-The workflow persists the JSONL and model lock to the research branch using the Actions token (contents:write), rather than relying on downloading artifacts from previous workflow runs. This makes subsequent runs resumable. The daily :free cap documented by OpenRouter is 50 requests; a calibration request plus 48 generations fits under that nominal cap, but prior failed requests may already have consumed today's allowance. A 429 or quota error must stop the batch and be resumed later; do not silently switch the locked model.
-
-The code/workflow change is committed as `2f864549c70b1d2d4469053ff62b4a703e9cb8ce`. The initial run https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/50268074844 remained in progress with its generation step active, but its log blob and artifacts were not yet available through the GitHub connector. No sample count is credited until the committed JSONL is inspected. Current experiment count remains 0/243 until the JSONL is inspected.
-
-## 10. Execution hardening and unattended continuation (2026-12-18)
-
-- Fixed a resume-key ordering defect: task tuples are `(case, sample, arm)` while stored completion keys are `(case, arm, sample)`. The previous comparison would fail to recognize completed records and could repeat calls after interruption. The filter now compares `(t[0]["id"], t[2], t[1])`.
-- Added workflow concurrency control to prevent duplicate simultaneous free-tier batches.
-- Added a daily scheduled run at 03:17 UTC. The scheduled workflow uses the pinned model lock and default 48-output batch; after the initial batch, later runs resume from the JSONL persisted to the research branch.
-- The old long-running run predates the concurrency guard and may continue independently; newer runs are serialized/cancelled by the group policy. Do not count or merge output until the JSONL passes `validate_results.py`.
-- The blind-review rubric and anonymous packet builder are in place. They are tools only; no human/model blind scores have been generated yet.
-- Current confirmed model-output count remains **0/243**. The experiment is not ready for v7.2.0 release.
+Research pushes trigger batches. The previous branch-only schedule did not establish daily execution. A new batch can be requested by updating resume.txt on this branch after checking the prior job. Never retry a daily quota error on the same quota day. Keep blind keys private and use reviewers who have not inspected the arm-labelled repository data.

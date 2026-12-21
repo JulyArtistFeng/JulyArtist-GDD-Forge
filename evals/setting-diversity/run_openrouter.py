@@ -65,6 +65,8 @@ def build_messages(case: dict, arm: str, context: str) -> list[dict]:
 
 
 def request(model: str, messages: list[dict], temperature: float, max_tokens: int) -> dict:
+    if model != MODEL:
+        raise ValueError("Only the locked free model is permitted")
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
         raise RuntimeError("OPENROUTER_API_KEY is not configured")
@@ -74,6 +76,7 @@ def request(model: str, messages: list[dict], temperature: float, max_tokens: in
         "temperature": temperature,
         "max_tokens": max_tokens,
         "stream": False,
+        "provider": {"max_price": {"prompt": 0, "completion": 0, "request": 0}},
     }).encode("utf-8")
     req = urllib.request.Request(URL, data=payload, headers={
         "Authorization": f"Bearer {key}",
@@ -82,115 +85,139 @@ def request(model: str, messages: list[dict], temperature: float, max_tokens: in
         "X-Title": "JulyArtist-GDD-Forge v7.2.0 Evaluation",
     }, method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=240) as response:
+        with urllib.request.urlopen(req, timeout=600) as response:
             return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:2000]
-        raise RuntimeError(f"OpenRouter HTTP {exc.code}: {detail}") from exc
+        raise RuntimeError(f"OpenRouter HTTP {exc.code}") from exc
 
 
-def main() -> int:
-    p = argparse.ArgumentParser()
-    p.add_argument("--model", default="openrouter/free", help="Free router; pins the first concrete model for the full run")
-    p.add_argument("--limit", type=int, default=50, help="Maximum new successful outputs in this run")
-    p.add_argument("--temperature", type=float, default=0.7)
-    p.add_argument("--max-tokens", type=int, default=4096)
-    p.add_argument("--seed", type=int, default=720243)
-    p.add_argument("--retry", type=int, default=8)
-    args = p.parse_args()
-    if args.limit < 3 or args.limit > 48 or args.limit % 3:
-        p.error("--limit must be a multiple of 3 between 3 and 48 to preserve paired A/B/C blocks")
-    if not os.environ.get("OPENROUTER_API_KEY"):
-        p.error("Set OPENROUTER_API_KEY as an environment secret")
+MODEL = "nvidia/nemotron-3.5-super-vl:free"
+BUDGET = 16384
+FROZEN = {
+    "suite_sha256": "b3eca9c91954220b898217b452b25f9281ec19cabe03e5551741845612aeeaa8",
+    "skill_sha256": "9b65ff98acbdb3c8020cc14e5f40a48ff252664b1166418a31db13b6b0bb633b",
+    "scope_standard_sha256": "789cb8bc717684df1b64c12dc2501503bc90605749048aeab4c2e6a321d88e62",
+    "candidate_instruction_sha256": "63b73bb8046e0622de43bc00a8654ab91b5f798c83c0afe69030d87c7b714f28",
+    "scope_governor_sha256": "25a04a292d1134c16b29deea30e96819df1821f3d9fee6eff136240f44651c19"
+}
 
-    suite = json.loads(read(SUITE))
-    cases = suite["cases"]
-    tasks = [(case, sample, arm) for case in cases for sample in range(1, 4) for arm in ARMS]
-    rng = random.Random(args.seed)
-    rng.shuffle(tasks)
-    triplets = {}
-    for case, sample, arm in tasks:
-        triplets.setdefault((case["id"], sample), {})[arm] = (case, sample, arm)
-    block_order = list(triplets.keys())
-    rng.shuffle(block_order)
-    tasks = [triplets[key][arm] for key in block_order for arm in ARMS]
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    output = OUT / "samples.jsonl"
-    lock_path = OUT / "model-lock.json"
-    completed = set()
-    if output.exists():
-        for line in output.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                row = json.loads(line)
-                completed.add((row["case_id"], row["arm"], row["sample_index"]))
-    todo = [t for t in tasks if (t[0]["id"], t[2], t[1]) not in completed]
-    selected = todo[:args.limit]
-    if lock_path.exists():
-        model_lock = json.loads(read(lock_path))
-        actual_model = model_lock["model"]
-    elif args.model == "openrouter/free":
-        probe = request("openrouter/free", [{"role": "user", "content": "Reply with exactly: READY"}], 0, 8)
-        actual_model = probe.get("model")
-        if not actual_model or actual_model == "openrouter/free":
-            raise RuntimeError("Free router did not return a concrete model ID; refusing to start")
-        model_lock = {"model": actual_model, "selected_by": "openrouter/free", "probe_response_id": probe.get("id"), "selected_at_utc": datetime.now(timezone.utc).isoformat(), "probe_usage": probe.get("usage", {})}
-        lock_path.write_text(json.dumps(model_lock, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    else:
-        actual_model = args.model
-        model_lock = {"model": actual_model, "selection_method": "explicit_model_id"}
-        lock_path.write_text(json.dumps(model_lock, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    if output.exists():
-        for row_line in output.read_text(encoding="utf-8").splitlines():
-            if row_line.strip() and json.loads(row_line).get("model") != actual_model:
-                raise RuntimeError("Existing samples use a different model; refusing to mix model conditions")
-    print(f"model={actual_model} completed={len(completed)}/243 this_run={len(selected)}", flush=True)
-    snapshot = {
+def snapshot_now():
+    return {
         "suite_sha256": sha(read(SUITE)),
         "skill_sha256": sha(read(ROOT / "SKILL.md")),
         "scope_standard_sha256": sha(read(ROOT / "references" / "57-scope-and-ai-deliverability-management.md")),
         "candidate_instruction_sha256": sha(read(EVAL / "candidate-instruction.md")),
         "scope_governor_sha256": sha(read(EVAL / "scope-governor.md")),
     }
+
+
+def validate(rows, pilot=False):
+    cases = {c["id"]: c for c in json.loads(read(SUITE))["cases"]}
+    if snapshot_now() != FROZEN or len(cases) != 27:
+        raise ValueError("Frozen source changed")
+    if json.loads(read(OUT / "model-lock.json"))["model"] != MODEL:
+        raise ValueError("Model lock changed")
+    keys, ids = set(), set()
+    for r in rows:
+        cid, arm, i = r["case_id"], r["arm"], r["sample_index"]
+        key = cid, arm, i
+        if cid not in cases or arm not in ARMS or type(i) is not int or i not in (1, 2, 3) or key in keys:
+            raise ValueError(f"Unexpected or duplicate key {key}")
+        case = cases[cid]
+        messages = build_messages(case, arm, skill_context(arm))
+        expected = sha(json.dumps(messages, ensure_ascii=False, sort_keys=True))
+        rid = r["provider_response_id"]
+        usage = r["usage"]
+        cap = 4096 if pilot else BUDGET
+        if (r["split"] != case["split"] or r["group"] != case["group"]
+                or r["snapshot"] != FROZEN or r["prompt_sha256"] != expected
+                or r["model"] != MODEL or r["temperature"] != 0.7 or r["max_tokens"] != cap
+                or not isinstance(rid, str) or not rid.strip() or rid in ids
+                or not isinstance(r["output"], str) or not r["output"].strip()
+                or sha(r["output"]) != r["output_sha256"]
+                or type(usage.get("cost")) not in (float, int) or usage["cost"] != 0
+                or type(usage.get("completion_tokens")) is not int
+                or not 0 < usage["completion_tokens"] <= cap):
+            raise ValueError(f"Invalid evidence {key}")
+        if not pilot and (r.get("finish_reason") != "stop" or usage["completion_tokens"] >= cap):
+            raise ValueError(f"Unconfirmed or truncated completion {key}")
+        keys.add(key)
+        ids.add(rid)
+    return keys
+
+
+def load_rows(path):
+    return [json.loads(line) for line in read(path).split("\n") if line.strip()]
+
+
+def select(cases, completed, limit):
+    blocks = [(c, i) for c in cases for i in (1, 2, 3)]
+    rng = random.Random(720243)
+    rng.shuffle(blocks)
+    blocks.sort(key=lambda pair: pair[0]["split"] != "development")
+    selected = []
+    for case, i in blocks:
+        arms = list(ARMS)
+        rng.shuffle(arms)
+        missing = [(case, i, arm) for arm in arms if (case["id"], arm, i) not in completed]
+        if len(selected) + len(missing) > limit:
+            break
+        selected.extend(missing)
+    return selected
+
+
+def main() -> int:
+    p = argparse.ArgumentParser()
+    p.add_argument("--limit", type=int, default=48, choices=range(3, 49, 3))
+    args = p.parse_args()
+    output = OUT / "matched-16k.jsonl"
+    rows = load_rows(output) if output.exists() else []
+    completed = validate(rows)
+    selected = select(json.loads(read(SUITE))["cases"], completed, args.limit)
+    actual_model = MODEL
+    snapshot = FROZEN
+    print(f"completed={len(completed)}/243 planned={len(selected)}", flush=True)
     for index, (case, sample, arm) in enumerate(selected, 1):
         context = skill_context(arm)
         messages = build_messages(case, arm, context)
         prompt_blob = json.dumps(messages, ensure_ascii=False, sort_keys=True)
         last_error = None
-        for attempt in range(args.retry + 1):
+        for attempt in range(2 + 1):
             try:
-                result = request(actual_model, messages, args.temperature, args.max_tokens)
+                result = request(actual_model, messages, 0.7, BUDGET)
                 choice = result["choices"][0]["message"]["content"]
                 if not isinstance(choice, str) or not choice.strip():
                     raise RuntimeError("Provider returned empty/non-text content")
                 usage = result.get("usage", {})
                 row = {
                     "case_id": case["id"], "split": case["split"], "group": case["group"],
-                    "arm": arm, "sample_index": sample, "model": result.get("model", actual_model), "provider": result.get("provider"),
-                    "temperature": args.temperature, "max_tokens": args.max_tokens,
+                    "arm": arm, "sample_index": sample, "model": result.get("model"), "provider": result.get("provider"),
+                    "temperature": 0.7, "max_tokens": BUDGET,
                     "created_at_utc": datetime.now(timezone.utc).isoformat(),
                     "prompt_sha256": sha(prompt_blob), "output_sha256": sha(choice),
                     "snapshot": snapshot, "provider_response_id": result.get("id"),
+                    "finish_reason": result["choices"][0].get("finish_reason"),
                     "usage": usage, "output": choice,
                 }
+                validate(rows + [row])
+                rows.append(row)
                 with output.open("a", encoding="utf-8") as stream:
                     stream.write(json.dumps(row, ensure_ascii=False) + "\n")
                 completed.add((case["id"], arm, sample))
                 print(f"[{index}/{len(selected)}] {case['id']} {arm} sample={sample} OK", flush=True)
                 last_error = None
                 break
-            except Exception as exc:
+            except (ValueError, KeyError, TypeError, IndexError) as exc:
+                print(f"Rejected response ({type(exc).__name__}) for {case['id']} {arm}", file=sys.stderr)
+                return 2
+            except (RuntimeError, OSError) as exc:
                 last_error = str(exc)
                 print(f"ERROR {case['id']} {arm} sample={sample}: {last_error}", file=sys.stderr)
-                if "HTTP 401" in last_error or "HTTP 402" in last_error or "HTTP 403" in last_error:
+                if "HTTP 4" in last_error or "not configured" in last_error:
                     return 2
-                if attempt < args.retry:
-                    import re
-                    match = re.search(r'"retry_after_seconds"\s*:\s*(\d+)', last_error)
-                    hinted = int(match.group(1)) if match else 0
-                    delay = max(hinted, min(120, 15 * (2 ** attempt)))
-                    print(f"Retrying after {delay}s (attempt {attempt + 2}/{args.retry + 1})", file=sys.stderr, flush=True)
-                    time.sleep(delay)
+                if attempt < 2:
+                    time.sleep(15 * 2 ** attempt)
         if last_error:
             print("Stopping to preserve a clean resumable run.", file=sys.stderr)
             return 1
