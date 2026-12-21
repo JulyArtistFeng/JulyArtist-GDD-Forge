@@ -1,3 +1,19 @@
+## Full GDD
+
+Write the design itself in the requested form. For existing games reconcile approved decisions and amendments first. Use these questions internally. Combine answers where natural. Preserve mystery in player-facing text while making rules clear to the team.
+
+1. Who plays, what should they feel and what do they do differently because of this premise? Show a tempting alternative, its cost and when a player would switch. Honor classic briefs. Give a concrete opening moment with input, feedback and the next decision.
+2. Connect moment-to-moment play to a complete session and longer progression or replay. Specify success, failure, recovery and how challenges evolve. For resources trace sources, sinks, caps and exploit risks. For a puzzle without progression show how a later layout tests mastery. Use the worked example below for tunable systems.
+3. Demonstrate representative content. Where story matters, give a character a goal, a playable conflict and a later consequence. Describe what the player sees, hears and controls at a critical transition, including a readable alternative to color or sound alone. Keep text-only work textual.
+4. Bound production against team, platform and budget if known. Identify dependencies, the riskiest assumption, a first playable slice with observable pass/fail criteria and a cut that protects the core. Define ownership and restore behavior for persistent state. Keep proposals distinct from approved facts.
+5. Before sending, replay a normal path and a boundary or failure from the same starting state. Reconcile values, terms, unlocks, UI cues, story consequences and acceptance checks across sections. Fix contradictions. State unresolved risks. Under a length cap compress examples and prose first. Flag any material omissions. Never invent unrelated systems to fill headings.
+
+Consult the matching sections below for specialist needs. A design request alone authorizes no build, recording or release.
+
+## Amendment
+
+Find the approved rule and its consumers. Trace the old and proposed outcomes from one shared initial state. Update affected numbers, examples, cues, progression, persistence and acceptance together. Check an unchanged neighbor and, for persistent changes, an existing save. Preserve unrelated canon. If a dependency is unavailable mark the uncertainty. For a merged GDD apply Full GDD consistency checks to the result.
+
 ## Make the design decision
 
 - Preserve the player's intended experience and approved canon. Read relevant authoritative sources before editing. Flag conflicts, separate proposals from facts and mark untested tuning values [PH] with units and a way to test them.

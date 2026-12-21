@@ -7,6 +7,12 @@ entry = (root / "SKILL.md").read_text(encoding="utf-8")
 if len(entry.encode()) > 4200 or "](references/iteration-guide.md)" not in entry:
     raise ValueError("Check entry budget and guide routing")
 entry = (root / "references/iteration-guide.md").read_text(encoding="utf-8")
+router = (root / "SKILL.md").read_text(encoding="utf-8")
+for section in ("Full GDD", "Amendment", "Make the design decision"):
+    if section not in router or f"## {section}\n" not in entry:
+        raise ValueError(section)
+if "## Local fix" not in router or "Stop after checking" not in router:
+    raise ValueError("local edit boundary")
 checked = set()
 for row in entry.splitlines():
     path = None
@@ -56,3 +62,32 @@ for _ in range(3):
     trace.append(posture)
 if trace != [30, 60, 90] or trace[-1] // 2 != 45:
     raise ValueError("parry trace")
+
+
+# REPORT-v7.3.0: enumerate legal moves until arrival or timeout.
+def endings(tickets, budget):
+    states = {(0, tickets)}
+    wins = set()
+    for turn in range(budget):
+        following = set()
+        for position, left in states:
+            following.add((position, left))  # wait
+            fare = turn % 2
+            if left < fare:
+                continue
+            if position + 1 == 4:
+                wins.add((turn + 1, left - fare))
+            else:
+                following.add((position + 1, left - fare))
+        states = following
+    return wins
+
+
+for cap, limit, expected in [
+    (2, 5, {(4, 0), (5, 0), (5, 1)}),
+    (1, 5, {(5, 0)}),
+    (1, 7, {(5, 0), (6, 0), (7, 0), (7, 1)}),
+]:
+    actual = endings(cap, limit)
+    if actual != expected:
+        raise ValueError((cap, limit, actual))
