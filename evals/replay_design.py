@@ -4,14 +4,17 @@ import re
 
 root = Path(__file__).resolve().parents[1]
 entry = (root / "SKILL.md").read_text(encoding="utf-8")
+if len(entry.encode()) > 4200 or "](references/iteration-guide.md)" not in entry:
+    raise ValueError("Check entry budget and guide routing")
+entry = (root / "references/iteration-guide.md").read_text(encoding="utf-8")
 checked = set()
 for row in entry.splitlines():
     path = None
     for link, section, start, end in re.findall(
-        r"\]\((references/[^)]+)\)|§(\d+) [^()]*\((\d+)–(\d+)\)", row
+        r"\]\(([^)]+)\)|§(\d+) [^()]*\((\d+)–(\d+)\)", row
     ):
         if link:
-            path = link
+            path = "references/" + link
             continue
         lines = (root / path).read_text(encoding="utf-8").splitlines()
         a, b = int(start) - 1, int(end)

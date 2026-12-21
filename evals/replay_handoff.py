@@ -26,11 +26,12 @@ def main():
             == read_json(ROOT / "evals/pan-snapshot.json")["skill"], "6.6.3 recorded source")
     require(fingerprint(read_json(ROOT / "evals/visual-source-hashes.json"))["sha256"]
             == read_json(ROOT / "evals/visual-snapshot.json")["skill"], "6.7.0 recorded source")
-    # Only SKILL.md changed inside the fingerprinted distribution since v6.8.0.
+    # SKILL.md and its extracted guide changed inside the fingerprinted distribution since v6.8.0.
     # Check the new entry and bind every other file to the original release digest.
     files = skill_snapshot(ROOT)["files"]
-    require(files["SKILL.md"] == "9b65ff98acbdb3c8020cc14e5f40a48ff252664b1166418a31db13b6b0bb633b",
-            "7.1.0 entry point")
+    require(files["SKILL.md"] == "763e77a020555990643f5bcc5654bd27fe4abe4427902a3862824009264a09ed",
+            "7.2.0 entry point")
+    require(files.pop("references/iteration-guide.md") == "1d9eb2f3aa2f4d50651c9ba6eddc50bfc71bbda348b1eb1e727ffc6d5c339997", "7.2 guide")
     prior = {**files, "SKILL.md": "123787aa2b4e6e7832b150e0a2777e0742e4ab617b276fd342b0b65375701c25"}
     require(fingerprint(prior)["sha256"] == read_json(ROOT / "evals/continuity-snapshot.json")["skill"],
             "6.8.0 source with historical entry point")

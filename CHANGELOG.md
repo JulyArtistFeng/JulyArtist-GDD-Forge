@@ -1,5 +1,11 @@
 # Changelog
 
+## v7.2.0 · 日常小改默认局部验证
+
+上一轮刚发布，这轮说“拾取提示上移 8px”，只检查相关布局、遮挡和相邻状态。再说“显示时间缩短 0.2 秒”，复用有效上下文，检查新时长与重复触发。无需重新出图、录屏或打包。
+
+共享规则、旧档兼容或回归失败时沿依赖扩大检查。项目强制检查照常执行。需要完整验收时可直接说“按发布流程验收”。升级时请同步更新 SKILL.md 和 references 目录。
+
 ## v7.1.0 · Focused references and testable rules
 
 - Prefer bounded section reads and reuse earlier findings.
