@@ -8,7 +8,7 @@ def checked(path, partial=False, pilot=False):
     rows = load_rows(path)
     keys = validate(rows, pilot)
     blocks = {(cid, i) for cid, arm, i in keys}
-    if not keys or (not partial and len(keys) != 243):
+    if not keys or (not pilot and not partial and len(keys) != 243):
         raise ValueError(f"Expected 243 records, got {len(keys)}")
     incomplete = len(blocks) * 3 - len(keys)
     if incomplete:
