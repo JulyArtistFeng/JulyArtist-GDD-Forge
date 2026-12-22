@@ -12,7 +12,7 @@ Consult the matching sections below for specialist needs. A design request alone
 
 ## Amendment
 
-Find the approved rule and its consumers. Trace the old and proposed outcomes from one shared initial state. Update affected numbers, examples, cues, progression, persistence and acceptance together. Check an unchanged neighbor and, for persistent changes, an existing save. Preserve unrelated canon. If a dependency is unavailable mark the uncertainty. For a merged GDD apply Full GDD consistency checks to the result.
+Find the approved rule and its consumers. Trace the old and proposed outcomes from one shared initial state. Invalidate any affected art briefs, selected concepts and linked build comparisons. Update affected numbers, examples, cues, progression, persistence and acceptance together. Check an unchanged neighbor and, for persistent changes, an existing save. Preserve unrelated canon. If a dependency is unavailable mark the uncertainty. For a merged GDD apply Full GDD consistency checks to the result.
 
 ## Make the design decision
 
@@ -38,7 +38,8 @@ Start with the unresolved question. Use a heading search or bounded line read, t
 
 ### Visuals and playable builds
 
-- Before initial game development or visual overhaul, read the full design and amendments. Use [visual targets](73-visual-targets.md) to generate and inspect relevant full frames at sparse and peak capacity before feature work. Carry selected details by subject and state into implementation. Compare matching live frames, controls and motion, fix drift and retest. Reuse current targets for small changes. Respect text-only scope. The [visual sidecar](73-visual-targets.md#optional-exchange-file) is optional.
+- For any requested game concept art, initial development or visual overhaul, read the full design and amendments. [Reconstruct one legal state per image](74-concept-fidelity.md) before the first prompt. Route even brief or Free artwork requests through this check. Compare the depicted facts independently before adoption. Keep proposals provisional. Reopen affected states after a rule or story change.
+- For visual implementation use [visual targets](73-visual-targets.md) to generate and inspect relevant full frames at sparse and peak capacity before feature work. Carry selected details by subject and state into implementation. Compare matching live frames, controls and motion, fix drift and retest. Reuse current targets for small changes. Respect text-only scope. The [visual sidecar](73-visual-targets.md#optional-exchange-file) is optional.
 - [environment and feedback](65-environment-and-feedback.md) for environment, assets and cues. [scene and actor review](72-scene-and-actor-review.md) for footage, perspective, camera tracking and actor continuity. [sequence review](70-sequence-review.md) for motion, repeated audio and interaction over time.
 - For staged GDDs and first hands-on invitations, apply [first player preview](68-first-player-preview.md) in the first developer task and acceptance criteria. Unless an early rough review is requested, demonstrate one complete moment with production art, music, sound, UI, motion and controls. Verify reuse in a second context and review actual play before inviting testers. Report gaps if blocked. Respect technical-only work.
 - Use [playable loop](71-playable-loop.md) for playable development and [playable review](69-playable-review.md) for build quality. Trace regressions from input through state, persistence and feedback to the next action. Distinguish broken rules, missed cues and weak incentives. Reproduce, fix within scope, rebuild and retest original and adjacent paths. Otherwise give a diagnostic and acceptance test.

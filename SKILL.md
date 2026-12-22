@@ -3,7 +3,7 @@ name: gdd-forge
 description: "Design, revise and audit games and game design documents (GDDs). Use for original gameplay, balance, narrative scripts, visual and audio direction, production scope, developer handoff, playable reviews, playtest feedback, regressions and release readiness. Skip unrelated coding and isolated copy requests."
 ---
 
-# GDD Forge v7.3.0
+# GDD Forge v7.4.0
 
 Honor requested scope, language, length, format and project rules. Default to documents. Implement, install or change files only with authorization.
 
@@ -12,12 +12,13 @@ Honor requested scope, language, length, format and project rules. Default to do
 - Full GDD, including a rewrite of an existing game: read [design and delivery guide](references/iteration-guide.md) sections Full GDD and Make the design decision before drafting. Preserve coverage even in brief or Free mode.
 - GDD amendment (changed meaning or rules): read Amendment in that guide. Follow changed rules through dependencies. Return affected sections unless a consolidated document is requested.
 - Local fix: for bounded reversible changes including document typos, start with Local fix below. A prior release does not carry over.
-- Other requests: answer narrow questions directly. For concepts, substantial work or uncertainty use relevant guide sections. Review External dependencies and rights before adoption.
+- For game concept art, target screens and visual overhauls, apply [GDD checks](references/74-concept-fidelity.md) **before** prompting and again before selection. Only the design and approved changes supply game facts. A picture supplies just its assigned visual roles.
+- Answer narrow questions directly. Consult the guide for substantive work, uncertainty and rights.
 
 ## Local fix
 
-1. Identify the change and what must stay unchanged. Reuse approved decisions, visual targets and evidence for unaffected parts. Check the authoritative source and direct consumers. Refresh stale inputs where needed.
-2. Make the smallest coherent authorized change, including affected dependent views. For a label check fit and action, for a cue check trigger and absence, for a local cooldown check just before and at expiry.
+1. Identify the change and what must stay unchanged. Reuse current evidence for unaffected parts. Check the source and its consumers.
+2. Make the smallest coherent authorized change, including affected dependent views. Check label fit and action, cue trigger and absence or cooldown expiry as relevant.
 3. Stop after checking the affected path and nearest regression. Report the delta, verification and gaps briefly. Skip optional guides, full GDD reads, replanning, asset generation, recording, packaging and broad audits unless required. Never count old evidence as a new run.
 
 Trace unclear dependencies first. For shared rules, save migrations, economy exploits or failed checks, expand verification along affected paths. In Auto use Strict for high-risk decisions. Reserve full production or release checks for that scope or mandatory gates.

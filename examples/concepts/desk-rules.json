@@ -1,0 +1,25 @@
+{
+  "revision": "Last Post 3",
+  "desk": {
+    "hooks": 6,
+    "ready": {
+      "dispatch": "enabled",
+      "bell": "raised"
+    },
+    "locked": {
+      "dispatch": "disabled",
+      "bell": "still"
+    }
+  },
+  "scene": {
+    "day1": {
+      "after_drop": [
+        {
+          "id": "carrier.1",
+          "scarf": "green",
+          "held": 1
+        }
+      ]
+    }
+  }
+}

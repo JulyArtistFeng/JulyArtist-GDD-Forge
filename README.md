@@ -6,6 +6,14 @@ JulyArtist-GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设�
 
 [开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [模式测试](evals/README.md#design-mode-smoke-cases) · [历史评测](evals/REPORT-v6.8.0.md) · [English guide](#english-guide) · [MIT](LICENSE)
 
+## v7.4.0 · 概念图先对齐 GDD
+
+先按剧情、进度与操作推演一个确实能发生的画面，再出图。参考图选了光影、镜头和界面布局，就只沿用这三项。参战者、形态、格位、提示与可用指令逐项查设计和存档。出图后独立读图，画面再漂亮，违反规则的部分也得重做。被淘汰的画稿可保留适用的视觉元素。
+
+- [操作步骤与英文说明](references/74-concept-fidelity.md)覆盖单张、批量、跨阶段与变更后复查。
+- [两个相邻状态的例子](examples/concepts/desk.json)与[验收边界](evals/REPORT-v7.4.0.md)演示可选的本地核对工具。旧版视觉交接格式兼容。
+- 升级请同步更新入口与 references 目录。使用工具时也要更新 scripts 目录。
+
 ## v7.3.0 · 完整策划、规则增补与局部修改
 
 - “写一页完整 GDD”或“重写现有游戏的完整策划”先做完整设计，保留代表性选择、整局推演、视听反馈与制作验收。短篇压缩表述，自由模式保留创作空间。
@@ -177,6 +185,8 @@ python scripts/trace_check.py examples/probes/bridge.json examples/probes/bridge
 自备 JSON 时，两边用相同的 `scenario` 标明初态，在 `steps` 中给每次输入唯一的 `event`，将 `observe` 写成按因果顺序排列的名称和值对。值只用字符串、布尔值或有限数。只选需要精确核对的字段，先对齐单位、时钟和浮点精度。匹配返回 0，差异返回 1，输入不合法或记录不齐返回 2。工具不会自动给引擎插入日志。
 
 ## English guide
+
+**v7.4.0** checks a reachable game state before the first concept prompt, then compares the resulting frame against the design and the selected visual roles separately. [Workflow and optional local tooling](references/74-concept-fidelity.md).
 
 Version 7.1 checks exact triggers against near misses, traces one numerical loop in a full design and looks up specialist sections by need.
 

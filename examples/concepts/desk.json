@@ -1,0 +1,202 @@
+{
+  "format": "concept-source/1",
+  "revision": "Last Post 3",
+  "required": [
+    "ready",
+    "locked"
+  ],
+  "references": [
+    {
+      "id": "postcard",
+      "take": "Warm rim light, portrait scale and right-side rail",
+      "exclude": "Its five hooks, three couriers, costumes, Send state and numbers"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ready",
+      "canvas": [
+        1600,
+        900
+      ],
+      "route": "Day 1, leave the first parcel at the sorting desk, before the bell",
+      "next": "Dispatch the parcel",
+      "near_miss": "The lock has appeared too early",
+      "references": [
+        "postcard"
+      ],
+      "facts": [
+        {
+          "id": "occupied",
+          "source": "Desk §2 / delivery 1",
+          "value": [
+            3
+          ]
+        },
+        {
+          "id": "hooks",
+          "source": "Desk §1",
+          "value": 6,
+          "read": {
+            "authority": "rules",
+            "path": [
+              "desk",
+              "hooks"
+            ]
+          }
+        },
+        {
+          "id": "couriers",
+          "source": "Day 1 / arrivals",
+          "value": [
+            {
+              "id": "carrier.1",
+              "scarf": "green",
+              "held": 1
+            }
+          ],
+          "read": {
+            "authority": "rules",
+            "path": [
+              "scene",
+              "day1",
+              "after_drop"
+            ]
+          }
+        },
+        {
+          "id": "badge",
+          "source": "Desk §2 / occupied hooks",
+          "value": "1/6"
+        },
+        {
+          "id": "send",
+          "source": "Bell §3 / dispatch",
+          "value": "enabled",
+          "read": {
+            "authority": "rules",
+            "path": [
+              "desk",
+              "ready",
+              "dispatch"
+            ]
+          }
+        },
+        {
+          "id": "bell",
+          "source": "Day 1 / bell cue",
+          "value": "raised",
+          "read": {
+            "authority": "rules",
+            "path": [
+              "desk",
+              "ready",
+              "bell"
+            ]
+          }
+        },
+        {
+          "id": "extras",
+          "source": "Day 1 / before reward",
+          "value": []
+        }
+      ]
+    },
+    {
+      "id": "locked",
+      "canvas": [
+        1600,
+        900
+      ],
+      "route": "Day 1, leave the first parcel at the sorting desk, after the bell",
+      "next": "Inspect the remaining parcel",
+      "near_miss": "The right rail still offers active dispatch",
+      "references": [
+        "postcard"
+      ],
+      "facts": [
+        {
+          "id": "occupied",
+          "source": "Desk §2 / delivery 1",
+          "value": [
+            3
+          ]
+        },
+        {
+          "id": "hooks",
+          "source": "Desk §1",
+          "value": 6,
+          "read": {
+            "authority": "rules",
+            "path": [
+              "desk",
+              "hooks"
+            ]
+          }
+        },
+        {
+          "id": "couriers",
+          "source": "Day 1 / arrivals",
+          "value": [
+            {
+              "id": "carrier.1",
+              "scarf": "green",
+              "held": 1
+            }
+          ],
+          "read": {
+            "authority": "rules",
+            "path": [
+              "scene",
+              "day1",
+              "after_drop"
+            ]
+          }
+        },
+        {
+          "id": "badge",
+          "source": "Desk §2 / occupied hooks",
+          "value": "1/6"
+        },
+        {
+          "id": "send",
+          "source": "Bell §3 / dispatch",
+          "value": "disabled",
+          "read": {
+            "authority": "rules",
+            "path": [
+              "desk",
+              "locked",
+              "dispatch"
+            ]
+          }
+        },
+        {
+          "id": "bell",
+          "source": "Day 1 / bell cue",
+          "value": "still",
+          "read": {
+            "authority": "rules",
+            "path": [
+              "desk",
+              "locked",
+              "bell"
+            ]
+          }
+        },
+        {
+          "id": "extras",
+          "source": "Day 1 / before reward",
+          "value": []
+        }
+      ]
+    }
+  ],
+  "authorities": [
+    {
+      "id": "rules",
+      "file": "desk-rules.json",
+      "sha256": "8fa99f03c48acc7e99c59879cd8b91cf1a852610308850d6a163c5be0975b2b3"
+    }
+  ]
+}
