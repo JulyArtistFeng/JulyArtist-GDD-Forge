@@ -13,7 +13,7 @@ Honor requested scope, language, length, format and project rules. Default to do
 - GDD amendment (changed meaning or rules): read Amendment in that guide. Follow changed rules through dependencies. Return affected sections unless a consolidated document is requested.
 - Local fix: for bounded reversible changes including document typos, start with Local fix below. A prior release does not carry over.
 - For game concept art, target screens and visual overhauls, apply [GDD checks](references/74-concept-fidelity.md) **before** prompting and again before selection. Only the design and approved changes supply game facts. A picture supplies just its assigned visual roles.
-- Answer narrow questions directly. Consult the guide for substantive work, uncertainty and rights.
+- Answer narrow questions directly. Consult the guide for substantive work and uncertainty. Check External dependencies and rights before adoption.
 
 ## Local fix
 

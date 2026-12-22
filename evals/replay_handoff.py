@@ -26,9 +26,24 @@ def main():
             == read_json(ROOT / "evals/pan-snapshot.json")["skill"], "6.6.3 recorded source")
     require(fingerprint(read_json(ROOT / "evals/visual-source-hashes.json"))["sha256"]
             == read_json(ROOT / "evals/visual-snapshot.json")["skill"], "6.7.0 recorded source")
-    # SKILL.md, its guide and policy tests changed inside the fingerprinted distribution since v6.8.0.
-    # Check the new entry and bind every other file to the original release digest.
+    # Pin the v7.4 distribution delta, then reconstruct the previous
+    # inventory so the existing v7.3 and v6.8 checks still run unchanged.
     files = skill_snapshot(ROOT)["files"]
+    delta = {
+        "SKILL.md": "f4f6f9da589ab8d6a4ea4116409ba78bc45b0ea4f1b9b63ca3c15d8656f5dbbc",
+        "references/iteration-guide.md": "65c579096ecb592126488495123393b4182de0b8c4016e0a0572fd92877f9cdd",
+        "references/73-visual-targets.md": "e8b8d8834d03739cfcf0d03c63ea8f7f4afdfa1a71585fca2b85229daffcc12b",
+        "references/74-concept-fidelity.md": "f59313e44dd0b3f9917a57c6154b042cb73bcf1dc3a2ff6e454819b8f08539fb",
+        "scripts/concept_check.py": "a40cc6122a949dd21987d4c0a8c9f7c07d7dd14c02bd7384529e8ada750a6b86",
+        "scripts/tests/test_concept_check.py": "72ccd2d25c2687f815664e8ea1873da7c05ecff1c104c7f8970522319fab0459",
+    }
+    for name, sha in delta.items():
+        require(files.pop(name) == sha, "7.4.0 source " + name)
+    files.update({
+        "SKILL.md": "50a8fb46362feb4fc026845105fdc19ebffbc9000424032c3455828d1471d2b8",
+        "references/iteration-guide.md": "fdee8ea2694230fc1833e176f7302cf79d3b74cfc6b38d92ec8960ca2ed98efa",
+        "references/73-visual-targets.md": "3a61d0d50a0943b2f9bb4dae4af6f872d127e771ec1a3d5153b25bb1e555094c",
+    })
     require(files["SKILL.md"] == "50a8fb46362feb4fc026845105fdc19ebffbc9000424032c3455828d1471d2b8",
             "7.3.0 entry point")
     require(files.pop("references/iteration-guide.md") == "fdee8ea2694230fc1833e176f7302cf79d3b74cfc6b38d92ec8960ca2ed98efa", "7.3 guide")
