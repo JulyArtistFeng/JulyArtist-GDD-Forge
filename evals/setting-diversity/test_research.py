@@ -1,0 +1,122 @@
+"""Offline checks. No provider calls and no records written to the experiment."""
+import io
+import json
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+import unittest
+import run_openrouter as run
+from validate_results import checked
+
+
+class ResearchTests(unittest.TestCase):
+    def setUp(self):
+        self.rows = run.load_rows(run.OUT / "samples.jsonl")
+        self.cases = json.loads(run.read(run.SUITE))["cases"]
+
+    def test_pilot_is_excluded(self):
+        self.assertEqual(len(checked(run.OUT / "samples.jsonl", pilot=True)), 9)
+        with self.assertRaises(ValueError):
+            run.validate(self.rows)
+
+    def test_changed_evidence(self):
+        for field in ("model", "snapshot", "prompt_sha256", "output", "case_id",
+                      "sample_index", "arm", "temperature", "split", "group"):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                run.validate([{**self.rows[0], field: None}], pilot=True)
+        with self.assertRaises(ValueError):
+            run.validate(self.rows * 2, pilot=True)
+
+    def test_resume_every_cut(self):
+        tasks = run.select(self.cases, set(), 243)
+        keys = [(case["id"], arm, i) for case, i, arm in tasks]
+        self.assertEqual(len(set(keys)), 243)
+        self.assertTrue(all(c["split"] == "development" for c, i, a in tasks[:144]))
+        for n in range(244):
+            batch = run.select(self.cases, set(keys[:n]), 48)
+            self.assertEqual(batch, tasks[n:min(243, (n+48)//3*3)])
+
+    def test_hold_preserves_order_and_never_counts_as_success(self):
+        original = run.select(self.cases, set(), 243)
+        expected = [(c, i, a) for c, i, a in original if c["id"] != "D12"]
+        self.assertEqual(len(expected), 234)
+        completed = set()
+        for offset in range(0, len(expected), 48):
+            batch = run.select(self.cases, completed, 48, run.HELD_BLOCKS)
+            self.assertEqual(batch, expected[offset:offset + 48])
+            completed.update((c["id"], a, i) for c, i, a in batch)
+        self.assertFalse(run.select(self.cases, completed, 48, run.HELD_BLOCKS))
+        self.assertEqual([(c["id"], i) for c, i, a in run.select(self.cases, completed, 48)],
+                         [("D12", 1)] * 3 + [("D12", 2)] * 3 + [("D12", 3)] * 3)
+
+    def test_free_only(self):
+        with self.assertRaises(ValueError):
+            run.request("other", [], 0.7, 100)
+
+    def test_response_diagnostics(self):
+        item = {"finish_reason": "stop", "message": {"content": "answer"}}
+        usage = {"completion_tokens": 10, "cost": 0}
+        good = {"model": run.MODEL, "id": "new", "choices": [item], "usage": usage}
+        self.assertEqual(run.parse_response(good, set()), "answer")
+        for changes, reason in [
+            ({"id": "existing"}, "duplicate"), ({"model": "other"}, "model"),
+            ({"usage": None}, "cost"), ({"usage": dict(usage, cost=1)}, "cost"),
+            ({"usage": dict(usage, completion_tokens=True)}, "token"),
+            ({"usage": dict(usage, completion_tokens=run.BUDGET)}, "tokens=16384"),
+            ({"choices": []}, "choices"), ({"error": "private"}, "provider error"),
+            ({"choices": [dict(item, finish_reason="length")]}, "finish=length"),
+            ({"choices": [dict(item, message=None)]}, "non-text"),
+        ]:
+            with self.subTest(reason=reason), self.assertRaisesRegex(run.Rejected, reason) as caught:
+                run.parse_response({**good, **changes}, {"existing"})
+            self.assertNotIn("private", str(caught.exception))
+
+    def test_rejection_preserves_checkpoint_and_resumes_missing_arms(self):
+        def response(i):
+            return {"id": str(i), "model": run.MODEL, "usage": {"cost": 0, "completion_tokens": 8},
+                    "choices": [{"finish_reason": "stop", "message": {"content": "offline fixture"}}]}
+
+        log = io.StringIO()
+        with (TemporaryDirectory() as tmp, patch.object(run, "OUT", Path(tmp)),
+              patch("sys.argv", ["runner", "--limit", "3"]), patch.object(run.time, "sleep"),
+              redirect_stderr(log), redirect_stdout(log)):
+            (run.OUT / "model-lock.json").write_text(json.dumps({"model": run.MODEL}))
+            path = run.OUT / "matched-16k.jsonl"
+            with patch.object(run, "request", side_effect=[response(1), {"error": "private"}]):
+                self.assertEqual(run.main(), 2)
+            self.assertNotIn("private", log.getvalue())
+            self.assertEqual(len(run.validate(run.load_rows(path))), 1)
+            with self.assertRaises(ValueError):
+                checked(path, partial=True)
+            first = path.read_bytes()
+            with patch.object(run, "request", side_effect=[response(2), response(3)]) as send:
+                self.assertEqual(run.main(), 0)
+                self.assertEqual(send.call_count, 2)
+            self.assertTrue(path.read_bytes().startswith(first))
+            self.assertEqual(len(checked(path, partial=True)), 3)
+            with self.assertRaises(ValueError):
+                checked(path)
+
+    def test_length_stop_skips_only_affected_block_and_reports_failure(self):
+        capped = {"model": run.MODEL, "id": "capped",
+                  "usage": {"completion_tokens": run.BUDGET, "cost": 0},
+                  "choices": [{"finish_reason": "length"}]}
+        with (TemporaryDirectory() as tmp, patch.object(run, "OUT", Path(tmp)),
+              patch("sys.argv", ["runner", "--limit", "6"]), patch.object(run.time, "sleep"),
+              redirect_stderr(io.StringIO()) as log, redirect_stdout(io.StringIO()),
+              patch.object(run, "request", return_value=capped) as send):
+            (run.OUT / "model-lock.json").write_text(json.dumps({"model": run.MODEL}))
+            self.assertEqual(run.main(), 2)
+            self.assertEqual(send.call_count, 2)
+            self.assertEqual(log.getvalue().count("finish=length"), 2)
+            self.assertFalse((run.OUT / "matched-16k.jsonl").exists())
+
+    def test_checkpoint(self):
+        path = run.OUT / "matched-16k.jsonl"
+        if path.exists():
+            run.validate(run.load_rows(path))
+
+
+if __name__ == "__main__":
+    unittest.main()

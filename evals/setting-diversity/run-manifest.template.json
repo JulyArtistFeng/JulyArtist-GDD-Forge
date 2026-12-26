@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "REPLACE_WITH_UNIQUE_ID",
+  "case_id": "H11",
+  "sample_index": 1,
+  "arm": "A_no_skill | B_v7.1.0 | C_v7.1.0_plus_experimental_modules",
+  "status": "planned",
+  "prompt_sha256": null,
+  "output_sha256": null,
+  "skill_snapshot": {
+    "version": null,
+    "commit": null,
+    "sha256": null
+  },
+  "experimental_modules": {
+    "candidate_instruction_sha256": null,
+    "scope_governor_sha256": null
+  },
+  "generation": {
+    "provider": null,
+    "model": null,
+    "model_version": null,
+    "effort_or_sampling": null,
+    "temperature": null,
+    "max_output_tokens": null,
+    "tool_permissions": null,
+    "session_isolated": true,
+    "timestamp_utc": null
+  },
+  "review": {
+    "blind_id": null,
+    "reviewer_ids": [],
+    "hard_gates": {},
+    "dimension_scores": {},
+    "confidence": null,
+    "notes": null
+  },
+  "limitations": []
+}
