@@ -36,6 +36,24 @@ class ResearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             run.request("other", [], 0.7, 100)
 
+    def test_response_diagnostics(self):
+        item = {"finish_reason": "stop", "message": {"content": "answer"}}
+        usage = {"completion_tokens": 10, "cost": 0}
+        good = {"model": run.MODEL, "id": "new", "choices": [item], "usage": usage}
+        self.assertEqual(run.parse_response(good, set()), "answer")
+        for changes, reason in [
+            ({"id": "existing"}, "duplicate"), ({"model": "other"}, "model"),
+            ({"usage": None}, "cost"), ({"usage": dict(usage, cost=1)}, "cost"),
+            ({"usage": dict(usage, completion_tokens=True)}, "token"),
+            ({"usage": dict(usage, completion_tokens=run.BUDGET)}, "tokens=16384"),
+            ({"choices": []}, "choices"), ({"error": "private"}, "provider error"),
+            ({"choices": [dict(item, finish_reason="length")]}, "finish=length"),
+            ({"choices": [dict(item, message=None)]}, "non-text"),
+        ]:
+            with self.subTest(reason=reason), self.assertRaisesRegex(run.Rejected, reason) as caught:
+                run.parse_response({**good, **changes}, {"existing"})
+            self.assertNotIn("private", str(caught.exception))
+
     def test_checkpoint(self):
         path = run.OUT / "matched-16k.jsonl"
         if path.exists():

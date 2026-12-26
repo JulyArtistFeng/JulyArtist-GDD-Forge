@@ -20,6 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 EVAL = ROOT / "evals" / "setting-diversity"
+ENTRY = EVAL / "skill-v7.1.0.md"  # 38cec5c, independent of the PR merge tree
 SUITE = EVAL / "suite.json"
 OUT = EVAL / "runs" / "openrouter"
 URL = "https://openrouter.ai/api/v1/chat/completions"
@@ -39,7 +40,7 @@ def skill_context(arm: str) -> str:
         return ""
     chunks = [
         "# Applied GDD-Forge Skill snapshot\n",
-        "## SKILL.md\n" + read(ROOT / "SKILL.md"),
+        "## SKILL.md\n" + read(ENTRY),
         "## Canonical scope standard\n" + read(ROOT / "references" / "57-scope-and-ai-deliverability-management.md"),
     ]
     if arm == "C_candidate":
@@ -62,6 +63,39 @@ def build_messages(case: dict, arm: str, context: str) -> list[dict]:
         f"交付检查点：\n" + "\n".join(f"- {x}" for x in case["checks"])
     )
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
+
+
+class Rejected(ValueError):
+    """Only fixed, non-sensitive diagnostics may reach the job log."""
+
+
+def parse_response(result, ids):
+    if not isinstance(result, dict) or "error" in result:
+        raise Rejected("invalid envelope or provider error")
+    choices = result.get("choices")
+    if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):
+        raise Rejected("invalid choices")
+    item = choices[0]
+    if result.get("model") != MODEL:
+        raise Rejected("model mismatch")
+    rid = result.get("id")
+    if not isinstance(rid, str) or not rid.strip() or rid in ids:
+        raise Rejected("missing or duplicate response id")
+    usage = result.get("usage")
+    if not isinstance(usage, dict) or type(usage.get("cost")) not in (int, float) or usage["cost"] != 0:
+        raise Rejected("missing or nonzero cost")
+    count = usage.get("completion_tokens")
+    if type(count) is not int or count <= 0:
+        raise Rejected("invalid completion token count")
+    finish = item.get("finish_reason")
+    if finish != "stop" or count >= BUDGET:
+        reason = finish if finish in ("stop", "length", "content_filter", "error") else "unknown"
+        raise Rejected(f"completion rejected finish={reason} tokens={count}")
+    message = item.get("message")
+    content = message.get("content") if isinstance(message, dict) else None
+    if not isinstance(content, str) or not content.strip():
+        raise Rejected("empty or non-text content")
+    return content
 
 
 def request(model: str, messages: list[dict], temperature: float, max_tokens: int) -> dict:
@@ -89,6 +123,8 @@ def request(model: str, messages: list[dict], temperature: float, max_tokens: in
             return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         raise RuntimeError(f"OpenRouter HTTP {exc.code}") from exc
+    except OSError as exc:
+        raise RuntimeError("provider transport failure") from exc
 
 
 MODEL = "nvidia/nemotron-3.5-super-vl:free"
@@ -105,7 +141,7 @@ FROZEN = {
 def snapshot_now():
     return {
         "suite_sha256": sha(read(SUITE)),
-        "skill_sha256": sha(read(ROOT / "SKILL.md")),
+        "skill_sha256": sha(read(ENTRY)),
         "scope_standard_sha256": sha(read(ROOT / "references" / "57-scope-and-ai-deliverability-management.md")),
         "candidate_instruction_sha256": sha(read(EVAL / "candidate-instruction.md")),
         "scope_governor_sha256": sha(read(EVAL / "scope-governor.md")),
@@ -175,6 +211,7 @@ def main() -> int:
     rows = load_rows(output) if output.exists() else []
     completed = validate(rows)
     selected = select(json.loads(read(SUITE))["cases"], completed, args.limit)
+    ids = {r["provider_response_id"] for r in rows}
     actual_model = MODEL
     snapshot = FROZEN
     print(f"completed={len(completed)}/243 planned={len(selected)}", flush=True)
@@ -186,9 +223,7 @@ def main() -> int:
         for attempt in range(2 + 1):
             try:
                 result = request(actual_model, messages, 0.7, BUDGET)
-                choice = result["choices"][0]["message"]["content"]
-                if not isinstance(choice, str) or not choice.strip():
-                    raise RuntimeError("Provider returned empty/non-text content")
+                choice = parse_response(result, ids)
                 usage = result.get("usage", {})
                 row = {
                     "case_id": case["id"], "split": case["split"], "group": case["group"],
@@ -201,17 +236,26 @@ def main() -> int:
                     "usage": usage, "output": choice,
                 }
                 validate(rows + [row])
-                rows.append(row)
                 with output.open("a", encoding="utf-8") as stream:
                     stream.write(json.dumps(row, ensure_ascii=False) + "\n")
+                rows.append(row)
+                ids.add(row["provider_response_id"])
                 completed.add((case["id"], arm, sample))
                 print(f"[{index}/{len(selected)}] {case['id']} {arm} sample={sample} OK", flush=True)
                 last_error = None
                 break
+            except (Rejected, json.JSONDecodeError, UnicodeDecodeError) as exc:
+                reason = str(exc) if isinstance(exc, Rejected) else "invalid JSON or encoding"
+                print(f"Rejected {case['id']} {arm} sample={sample}: {reason}", file=sys.stderr)
+                return 2
             except (ValueError, KeyError, TypeError, IndexError) as exc:
                 print(f"Rejected response ({type(exc).__name__}) for {case['id']} {arm}", file=sys.stderr)
                 return 2
-            except (RuntimeError, OSError) as exc:
+            except OSError as exc:
+                # A local append may already have succeeded. Never regenerate on disk errors.
+                print(f"I/O failure ({type(exc).__name__}), inspect checkpoint", file=sys.stderr)
+                return 2
+            except RuntimeError as exc:
                 last_error = str(exc)
                 print(f"ERROR {case['id']} {arm} sample={sample}: {last_error}", file=sys.stderr)
                 if "HTTP 4" in last_error or "not configured" in last_error:
