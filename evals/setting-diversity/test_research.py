@@ -39,16 +39,16 @@ class ResearchTests(unittest.TestCase):
 
     def test_hold_preserves_order_and_never_counts_as_success(self):
         original = run.select(self.cases, set(), 243)
-        expected = [(c, i, a) for c, i, a in original if (c["id"], i) != ("D12", 1)]
-        self.assertEqual(len(expected), 240)
+        expected = [(c, i, a) for c, i, a in original if (c["id"], i) not in {("D12", 1), ("D12", 2)}]
+        self.assertEqual(len(expected), 237)
         completed = set()
-        for offset in range(0, 240, 48):
+        for offset in range(0, len(expected), 48):
             batch = run.select(self.cases, completed, 48, run.HELD_BLOCKS)
             self.assertEqual(batch, expected[offset:offset + 48])
             completed.update((c["id"], a, i) for c, i, a in batch)
         self.assertFalse(run.select(self.cases, completed, 48, run.HELD_BLOCKS))
         self.assertEqual([(c["id"], i) for c, i, a in run.select(self.cases, completed, 48)],
-                         [("D12", 1)] * 3)
+                         [("D12", 1)] * 3 + [("D12", 2)] * 3)
 
     def test_free_only(self):
         with self.assertRaises(ValueError):
@@ -97,6 +97,20 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual(len(checked(path, partial=True)), 3)
             with self.assertRaises(ValueError):
                 checked(path)
+
+    def test_length_stop_skips_only_affected_block_and_reports_failure(self):
+        capped = {"model": run.MODEL, "id": "capped",
+                  "usage": {"completion_tokens": run.BUDGET, "cost": 0},
+                  "choices": [{"finish_reason": "length"}]}
+        with (TemporaryDirectory() as tmp, patch.object(run, "OUT", Path(tmp)),
+              patch("sys.argv", ["runner", "--limit", "6"]), patch.object(run.time, "sleep"),
+              redirect_stderr(io.StringIO()) as log, redirect_stdout(io.StringIO()),
+              patch.object(run, "request", return_value=capped) as send):
+            (run.OUT / "model-lock.json").write_text(json.dumps({"model": run.MODEL}))
+            self.assertEqual(run.main(), 2)
+            self.assertEqual(send.call_count, 2)
+            self.assertEqual(log.getvalue().count("finish=length"), 2)
+            self.assertFalse((run.OUT / "matched-16k.jsonl").exists())
 
     def test_checkpoint(self):
         path = run.OUT / "matched-16k.jsonl"

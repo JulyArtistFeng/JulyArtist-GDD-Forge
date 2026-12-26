@@ -69,6 +69,10 @@ class Rejected(ValueError):
     """Only fixed, non-sensitive diagnostics may reach the job log."""
 
 
+class LengthStop(Rejected):
+    """Confirmed budget exhaustion, distinct from missing or invalid metadata."""
+
+
 def parse_response(result, ids):
     if not isinstance(result, dict) or "error" in result:
         raise Rejected("invalid envelope or provider error")
@@ -88,6 +92,8 @@ def parse_response(result, ids):
     if type(count) is not int or count <= 0:
         raise Rejected("invalid completion token count")
     finish = item.get("finish_reason")
+    if finish == "length" and count == BUDGET:
+        raise LengthStop(f"completion rejected finish=length tokens={count}")
     if finish != "stop" or count >= BUDGET:
         reason = finish if finish in ("stop", "length", "content_filter", "error") else "unknown"
         raise Rejected(f"completion rejected finish={reason} tokens={count}")
@@ -190,7 +196,7 @@ def load_rows(path):
 # A length stop is an observed failure, never a completed sample. Keep all
 # three arms of this repetition out of generation pending protocol review.
 # See RESEARCH-READINESS.md section 10. Never apply this filter to scoring.
-HELD_BLOCKS = frozenset({("D12", 1)})
+HELD_BLOCKS = frozenset({("D12", 1), ("D12", 2)})
 
 
 def select(cases, completed, limit, held=()):
@@ -229,7 +235,11 @@ def main() -> int:
     actual_model = MODEL
     snapshot = FROZEN
     print(f"completed={len(completed)}/243 planned={len(selected)}", flush=True)
+    failed_blocks = set()
     for index, (case, sample, arm) in enumerate(selected, 1):
+        block = case["id"], sample
+        if block in failed_blocks:
+            continue
         context = skill_context(arm)
         messages = build_messages(case, arm, context)
         prompt_blob = json.dumps(messages, ensure_ascii=False, sort_keys=True)
@@ -258,6 +268,11 @@ def main() -> int:
                 print(f"[{index}/{len(selected)}] {case['id']} {arm} sample={sample} OK", flush=True)
                 last_error = None
                 break
+            except LengthStop as exc:
+                failed_blocks.add(block)
+                print(f"HELD {case['id']} {arm} sample={sample}: {exc}", file=sys.stderr)
+                last_error = None
+                break
             except (Rejected, json.JSONDecodeError, UnicodeDecodeError) as exc:
                 reason = str(exc) if isinstance(exc, Rejected) else "invalid JSON or encoding"
                 print(f"Rejected {case['id']} {arm} sample={sample}: {reason}", file=sys.stderr)
@@ -281,6 +296,9 @@ def main() -> int:
             return 1
         time.sleep(1.25)
     print(f"progress={len(completed)}/243 remaining={243-len(completed)}")
+    if failed_blocks:
+        print(f"Review length stops before next batch: {sorted(failed_blocks)}", file=sys.stderr)
+        return 2
     return 0
 
 
