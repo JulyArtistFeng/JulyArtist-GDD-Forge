@@ -196,7 +196,7 @@ def load_rows(path):
 # A length stop is an observed failure, never a completed sample. Keep all
 # three arms of this repetition out of generation pending protocol review.
 # See RESEARCH-READINESS.md section 10. Never apply this filter to scoring.
-HELD_BLOCKS = frozenset({("D12", 1), ("D12", 2)})
+HELD_BLOCKS = frozenset(("D12", i) for i in (1, 2, 3))
 
 
 def select(cases, completed, limit, held=()):

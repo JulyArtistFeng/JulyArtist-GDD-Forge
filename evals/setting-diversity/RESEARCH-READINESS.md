@@ -109,3 +109,9 @@ Hold D12 repetition 1 across all arms. Continue the other 80 blocks in the origi
 [Run 51955945895](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/51955945895) also exhausted 16,384 completion tokens on D12 C_candidate repetition 2. Hold that triplet as well. This reduces the ceiling to 237 accepted records. The two confirmed failures are distinct repetitions.
 
 For subsequent batches only an explicit length finish at exactly the cap with valid model, identity and zero cost can defer the rest of a block. Preserve any previously accepted arms, continue unrelated blocks in order, and fail the batch after recording progress. Check the final list of length stops in Actions and add them to HELD_BLOCKS before triggering another batch. The workflow commits only the accepted dataset. Other evidence failures still stop generation immediately.
+
+## 11. Third D12 length stop and verified progress
+
+[Run 51956611999](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/51956611999) added 46 accepted outputs at 9a7472b. The original 87 records are byte-for-byte intact. All three D12 candidate repetitions now have a confirmed length stop at the frozen cap. The latest run reported failure as designed while saving unrelated results. Preserve D12 repetition 3 arm A as unmatched evidence. The 133 records comprise 44 complete blocks and one unmatched response. The partial triplet validator correctly refuses this file.
+
+Hold all three D12 blocks. The remaining 34 unaffected blocks can add 102 records, reaching 235 stored responses including one unmatched record, with 234 in complete triplets. The eight missing D12 responses remain required by the original protocol. Treat systematic truncation as a candidate limitation. Do not count these failures as successful outputs or infer a result on the full suite.
