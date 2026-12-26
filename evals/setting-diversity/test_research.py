@@ -1,5 +1,10 @@
 """Offline checks. No provider calls and no records written to the experiment."""
+import io
 import json
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 import unittest
 import run_openrouter as run
 from validate_results import checked
@@ -53,6 +58,32 @@ class ResearchTests(unittest.TestCase):
             with self.subTest(reason=reason), self.assertRaisesRegex(run.Rejected, reason) as caught:
                 run.parse_response({**good, **changes}, {"existing"})
             self.assertNotIn("private", str(caught.exception))
+
+    def test_rejection_preserves_checkpoint_and_resumes_missing_arms(self):
+        def response(i):
+            return {"id": str(i), "model": run.MODEL, "usage": {"cost": 0, "completion_tokens": 8},
+                    "choices": [{"finish_reason": "stop", "message": {"content": "offline fixture"}}]}
+
+        log = io.StringIO()
+        with (TemporaryDirectory() as tmp, patch.object(run, "OUT", Path(tmp)),
+              patch("sys.argv", ["runner", "--limit", "3"]), patch.object(run.time, "sleep"),
+              redirect_stderr(log), redirect_stdout(log)):
+            (run.OUT / "model-lock.json").write_text(json.dumps({"model": run.MODEL}))
+            path = run.OUT / "matched-16k.jsonl"
+            with patch.object(run, "request", side_effect=[response(1), {"error": "private"}]):
+                self.assertEqual(run.main(), 2)
+            self.assertNotIn("private", log.getvalue())
+            self.assertEqual(len(run.validate(run.load_rows(path))), 1)
+            with self.assertRaises(ValueError):
+                checked(path, partial=True)
+            first = path.read_bytes()
+            with patch.object(run, "request", side_effect=[response(2), response(3)]) as send:
+                self.assertEqual(run.main(), 0)
+                self.assertEqual(send.call_count, 2)
+            self.assertTrue(path.read_bytes().startswith(first))
+            self.assertEqual(len(checked(path, partial=True)), 3)
+            with self.assertRaises(ValueError):
+                checked(path)
 
     def test_checkpoint(self):
         path = run.OUT / "matched-16k.jsonl"

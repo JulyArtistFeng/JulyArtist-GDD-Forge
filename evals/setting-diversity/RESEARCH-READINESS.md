@@ -6,7 +6,7 @@ This report distinguishes repository engineering evidence from model-behavior ev
 
 ## 1. Baseline and hypothesis
 
-The production baseline remains the exact distributed **v7.1.0** Skill. The historical setting pilot is retained in [SETTING-PILOT.md](../SETTING-PILOT.md). It contains 34 isolated short Chinese pitches on one model/configuration, one sample per cell, sequentially selected interventions and no independent human review. It provides diagnostic observations only; it does not prove a stable diversity improvement.
+The frozen experiment baseline is the exact distributed **v7.1.0** Skill. The historical setting pilot is retained in [SETTING-PILOT.md](../SETTING-PILOT.md). It contains 34 isolated short Chinese pitches on one model/configuration, one sample per cell, sequentially selected interventions and no independent human review. It provides diagnostic observations only; it does not prove a stable diversity improvement.
 
 The v7.2.0 candidate tests whether autonomous creative-origin discovery can improve causal setting/gameplay fit and structural diversity while preserving explicit user intent, playability and production scope.
 
@@ -39,7 +39,7 @@ See [README](README.md), [suite](suite.json), [rubric](rubric.md) and [run manif
 | Frozen 27-case suite | Prepared | Defines comparable tasks and held-out cases |
 | Suite validator | CI passed on commit `f3c78514dc7829118a2401bc89235506a0e4ed89` | The complete existing quality matrix passed on Ubuntu/Windows with Python 3.12/3.13; the new suite-integrity step passed in each matrix job. [Run 50253034843](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/50253034843). Checks case IDs, split counts, required groups and sample arithmetic only |
 | Candidate and scope supplement | Prepared | Defines the experimental intervention |
-| 243 isolated model outputs | **Separate 16k run required** | No behavioral conclusion possible |
+| 243 isolated model outputs | **87 verified at 824f140, collection in progress** | No behavioral conclusion possible |
 | Blind independent reviews | **Not run** | No quality or preference conclusion possible |
 | H11 full-GDD assessment | **Not run** | No evidence of long-document scope stability |
 | Cross-case structural repetition analysis | **Not run** | No claim of autonomous diversity possible |
@@ -82,3 +82,20 @@ Run 50268978517 stopped on the daily free quota (HTTP 429). The nine zero-cost r
 The new dataset is runs/openrouter/matched-16k.jsonl. All arms share a 16384-token limit, temperature 0.7 and the original locked free model. The original sources and prompts remain frozen. Generation visits development cases first. Every checkpoint may contain an interrupted block. Only the full validator can admit data to blind review. Run validate_results.py on the new dataset without flags before scoring. A provider stop still requires semantic review for completeness.
 
 Research pushes trigger batches. The previous branch-only schedule did not establish daily execution. A new batch can be requested by updating resume.txt on this branch after checking the prior job. Never retry a daily quota error on the same quota day. Keep blind keys private and use reviewers who have not inspected the arm-labelled repository data.
+
+
+## 9. Recovery at the 87-record checkpoint (2026-12-26)
+
+[Run 50962560956](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/50962560956) retained 39 new records before rejecting D12, candidate C, repetition 1. The log contained only ValueError. The rejected body was never recorded, so its failure category is unknown. All 87 retained records pass the original checks in 29 complete blocks. Count accepted records separately from attempted requests and disclose this interruption in any analysis.
+
+The PR quality failure was independent. Testing against the merge tree read the newer production entry. The runner now uses skill-v7.1.0.md from 38cec5c with the original source digest. The full prompt hashes still match. This historical comparison does not evaluate the current production release.
+
+From this directory, run the following before starting another batch.
+
+    python validate_suite.py
+    python test_research.py
+    python validate_results.py runs/openrouter/matched-16k.jsonl --allow-partial
+
+The last command requires complete triplets. If it reports missing responses in a started block, inspect the interruption and use the runner to complete the missing arms after the checkpoint test passes. Do not discard the accepted arms. A source, model, cost or identity failure requires investigation before another request. Record any repeated length failures as a limitation of the fixed budget. Do not silently raise the cap, change models or keep sampling until an answer looks better.
+
+[Recovery batch](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/51955376783) starts at D12. Check the Actions log and branch checkpoint together after completion. Only the unflagged full validator can admit the dataset to review.
