@@ -187,7 +187,13 @@ def load_rows(path):
     return [json.loads(line) for line in read(path).split("\n") if line.strip()]
 
 
-def select(cases, completed, limit):
+# A length stop is an observed failure, never a completed sample. Keep all
+# three arms of this repetition out of generation pending protocol review.
+# See RESEARCH-READINESS.md section 10. Never apply this filter to scoring.
+HELD_BLOCKS = frozenset({("D12", 1)})
+
+
+def select(cases, completed, limit, held=()):
     blocks = [(c, i) for c in cases for i in (1, 2, 3)]
     rng = random.Random(720243)
     rng.shuffle(blocks)
@@ -196,6 +202,9 @@ def select(cases, completed, limit):
     for case, i in blocks:
         arms = list(ARMS)
         rng.shuffle(arms)
+        # Consume the original shuffle even for held blocks to preserve order.
+        if (case["id"], i) in held:
+            continue
         missing = [(case, i, arm) for arm in arms if (case["id"], arm, i) not in completed]
         if len(selected) + len(missing) > limit:
             break
@@ -210,7 +219,12 @@ def main() -> int:
     output = OUT / "matched-16k.jsonl"
     rows = load_rows(output) if output.exists() else []
     completed = validate(rows)
-    selected = select(json.loads(read(SUITE))["cases"], completed, args.limit)
+    selected = select(json.loads(read(SUITE))["cases"], completed, args.limit, HELD_BLOCKS)
+    for cid, i in sorted(HELD_BLOCKS):
+        print(f"HELD {cid} sample={i} (length stop, excluded from generation only)", flush=True)
+    if not selected and len(completed) < 243:
+        print("Incomplete experiment: resolve held blocks before review.", file=sys.stderr)
+        return 2
     ids = {r["provider_response_id"] for r in rows}
     actual_model = MODEL
     snapshot = FROZEN

@@ -99,3 +99,9 @@ From this directory, run the following before starting another batch.
 The last command requires complete triplets. If it reports missing responses in a started block, inspect the interruption and use the runner to complete the missing arms after the checkpoint test passes. Do not discard the accepted arms. A source, model, cost or identity failure requires investigation before another request. Record any repeated length failures as a limitation of the fixed budget. Do not silently raise the cap, change models or keep sampling until an answer looks better.
 
 [Recovery batch](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/51955376783) starts at D12. Check the Actions log and branch checkpoint together after completion. Only the unflagged full validator can admit the dataset to review.
+
+## 10. Confirmed length stop and incomplete triplet
+
+[Run 51955376783](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/51955376783/job/160636395852) rejected D12 C_candidate repetition 1 at 2026-12-26 13:40:41 UTC with finish_reason=length and 16,384 completion tokens. This is a failed attempt. The earlier ValueError cannot be retrospectively classified. Neither attempt contributed an accepted output.
+
+Hold D12 repetition 1 across all arms. Continue the other 80 blocks in the original relative order with unchanged settings, including D12 repetitions 2 and 3. At most 240 of 243 outputs can qualify under this hold. No partial dataset qualifies for the planned blind comparison. Preserve the failure in the analysis, including if a replacement is later attempted. Define a uniform prospective replacement policy before lifting the hold. A changed budget or prompt requires a separate matched experiment.

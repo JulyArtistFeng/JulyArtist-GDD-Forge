@@ -37,6 +37,19 @@ class ResearchTests(unittest.TestCase):
             batch = run.select(self.cases, set(keys[:n]), 48)
             self.assertEqual(batch, tasks[n:min(243, (n+48)//3*3)])
 
+    def test_hold_preserves_order_and_never_counts_as_success(self):
+        original = run.select(self.cases, set(), 243)
+        expected = [(c, i, a) for c, i, a in original if (c["id"], i) != ("D12", 1)]
+        self.assertEqual(len(expected), 240)
+        completed = set()
+        for offset in range(0, 240, 48):
+            batch = run.select(self.cases, completed, 48, run.HELD_BLOCKS)
+            self.assertEqual(batch, expected[offset:offset + 48])
+            completed.update((c["id"], a, i) for c, i, a in batch)
+        self.assertFalse(run.select(self.cases, completed, 48, run.HELD_BLOCKS))
+        self.assertEqual([(c["id"], i) for c, i, a in run.select(self.cases, completed, 48)],
+                         [("D12", 1)] * 3)
+
     def test_free_only(self):
         with self.assertRaises(ValueError):
             run.request("other", [], 0.7, 100)
