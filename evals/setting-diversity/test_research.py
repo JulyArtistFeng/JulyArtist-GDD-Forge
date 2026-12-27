@@ -112,6 +112,23 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual(log.getvalue().count("finish=length"), 2)
             self.assertFalse((run.OUT / "matched-16k.jsonl").exists())
 
+    def test_checkpoint_accounting(self):
+        from checkpoint_status import summarize
+        tasks = run.select(self.cases, set(), 243)
+        keys = {(c["id"], a, i) for c, i, a in tasks
+                if c["id"] != "D12" or (a == "A_no_skill" and i == 3)}
+        held = {("D12", i) for i in (1, 2, 3)}
+        summary = summarize(self.cases, keys, held)
+        self.assertEqual(summary["complete_triplets"], 78)
+        self.assertEqual(summary["unmatched_records"], 1)
+        self.assertEqual(summary["missing_held"], 8)
+        self.assertIsNone(summary["next_request"])
+        keys.remove(("D04", "B_v7.1.0", 2))
+        summary = summarize(self.cases, keys, held)
+        self.assertEqual(summary["missing_runnable"], 1)
+        self.assertEqual(summary["next_request"], ["D04", 2, "B_v7.1.0"])
+        self.assertEqual(summary["unmatched_records"], 3)
+
     def test_checkpoint(self):
         path = run.OUT / "matched-16k.jsonl"
         if path.exists():

@@ -115,3 +115,19 @@ For subsequent batches only an explicit length finish at exactly the cap with va
 [Run 51956611999](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/51956611999) added 46 accepted outputs at 9a7472b. The original 87 records are byte-for-byte intact. All three D12 candidate repetitions now have a confirmed length stop at the frozen cap. The latest run reported failure as designed while saving unrelated results. Preserve D12 repetition 3 arm A as unmatched evidence. The 133 records comprise 44 complete blocks and one unmatched response. The partial triplet validator correctly refuses this file.
 
 Hold all three D12 blocks. The remaining 34 unaffected blocks can add 102 records, reaching 235 stored responses including one unmatched record, with 234 in complete triplets. The eight missing D12 responses remain required by the original protocol. Treat systematic truncation as a candidate limitation. Do not count these failures as successful outputs or infer a result on the full suite.
+
+## 12. Quota interruption and checkpoint inspection
+
+[Run 51980157400](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/51980157400) saved two D04 responses before HTTP 429 on repetition 2 arm B. At 64dd2c5 the verified checkpoint contains 135 records, 44 complete triplets and three unmatched records. The next batch starts with D04 arm B and can admit 46 new records without splitting another block.
+
+Run `python checkpoint_status.py` in this directory to inspect the latest saved checkpoint. It revalidates every accepted record, reports held and runnable gaps separately and shows the next request without printing output text. The report does not inspect in-flight jobs. A zero runnable count does not imply completeness. Use the full validator before review.
+
+### D12 follow-up outside the frozen comparison
+
+The logged token count does not identify whether reasoning or visible text exhausted the budget. There is one accepted control response and no complete triplet for D12. Attribution to the candidate instructions alone remains unproven.
+
+For a separate development diagnostic, compare the original candidate with the following single routing change applied before creative search. Keep the original D12 task, provider, temperature and token cap. Use three interleaved repetitions per condition. Report every attempt including length stops. Store this diagnostic separately from matched-16k.jsonl.
+
+> When the user locks the rules and asks for one teaching level, skip creative-origin exploration and production planning. Give one compact layout, its legend, the intended teaching sequence and one verified solution. Check each move against the locked rules. If verification fails, simplify the layout before delivery.
+
+Check legal movement, solution reachability, fidelity to the requested mechanics and the teaching sequence. Report completion separately from quality. Never substitute the diagnostic for missing original records or change the candidate while collecting held-out cases.
