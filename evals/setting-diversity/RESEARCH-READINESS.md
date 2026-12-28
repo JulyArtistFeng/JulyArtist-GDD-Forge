@@ -131,3 +131,17 @@ For a separate development diagnostic, compare the original candidate with the f
 > When the user locks the rules and asks for one teaching level, skip creative-origin exploration and production planning. Give one compact layout, its legend, the intended teaching sequence and one verified solution. Check each move against the locked rules. If verification fails, simplify the layout before delivery.
 
 Check legal movement, solution reachability, fidelity to the requested mechanics and the teaching sequence. Report completion separately from quality. Never substitute the diagnostic for missing original records or change the candidate while collecting held-out cases.
+
+## 13. Development-only D12 diagnosis at dc7d746
+
+[Run 52073725093](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/52073725093) wrote 46 accepted records. The 181 records cover 60 complete triplets and one unmatched D12 control. Run `python diagnose_d12.py` to reconcile the three documented length stops with the saved checkpoint. The command emits only development metadata. It rejects any silent replacement of a length stop.
+
+| Development arm | Other accepted records | Median completion tokens | Maximum completion tokens | D12 |
+| --- | ---: | ---: | ---: | --- |
+| A | 45 | 4569 | 6305 | 13796 in repetition 3, two deferred |
+| B | 45 | 5946 | 8993 | Three deferred |
+| C | 45 | 5925 | 8843 | Three confirmed stops at 16384 |
+
+The single accepted D12 control includes 12280 provider-reported reasoning tokens within 13796 completion tokens. The corresponding breakdown for the three rejected responses is unknown. The control also exceeds all other development totals. This warrants testing task difficulty alongside the instruction change. No causal estimate follows from one unmatched control. The older unclassified rejection is a separate attempt on the same slot.
+
+Five deferred controls have no recorded length failure. Keep these distinct from the three truncated candidate slots. If collected later, report the ordering deviation and compare completion rates separately from any content scores. The ordinary full validator continues to require all 243 qualifying outputs.

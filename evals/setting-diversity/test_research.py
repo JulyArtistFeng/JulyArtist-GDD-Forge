@@ -129,6 +129,22 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(summary["next_request"], ["D04", 2, "B_v7.1.0"])
         self.assertEqual(summary["unmatched_records"], 3)
 
+    def test_d12_diagnostics(self):
+        from diagnose_d12 import report, token_counts
+        rows = run.load_rows(run.OUT / "matched-16k.jsonl")
+        results = report(rows)
+        states = [r["status"] for r in results["D12"]]
+        self.assertEqual(len(states), 9)
+        self.assertEqual(states.count("length"), 3)
+        self.assertEqual(states.count("accepted") + states.count("deferred"), 6)
+        self.assertNotIn("output", json.dumps(results))
+        for value in (None, True, -1, 11, "10"):
+            usage = {"completion_tokens": 10, "completion_tokens_details": {"reasoning_tokens": value}}
+            self.assertIsNone(token_counts(usage)["reasoning_tokens"])
+        with patch.object(run, "validate", return_value={("D12", "C_candidate", 1)}):
+            with self.assertRaisesRegex(ValueError, "overlaps"):
+                report([])
+
     def test_checkpoint(self):
         path = run.OUT / "matched-16k.jsonl"
         if path.exists():
