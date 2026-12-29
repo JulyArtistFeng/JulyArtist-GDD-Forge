@@ -5,9 +5,9 @@ import re
 import json
 from pathlib import Path
 if __package__:
-    from .handoff_check import local, name, read, need
+    from .handoff_check import labels, local, name, read, need
 else:
-    from handoff_check import local, name, read, need
+    from handoff_check import labels, local, name, read, need
 
 REVIEWS = ("first_frame", "motion", "interface", "music", "mix", "agency", "retry", "performance", "rights")
 CAPTURES = ("opening", "action", "playthrough", "game_audio")
@@ -50,10 +50,32 @@ def reused(root, data, silent):
     return True
 
 
+def stage_gaps(root, data):
+    if not name(data.get("stage1")):
+        return ["stage1"]
+    inventory = read(local(root, data["stage1"]))
+    if (type(inventory) is not dict or not name(inventory.get("revision"))
+            or not inventory.get("items") or not labels(inventory["items"])):
+        return ["stage1"]
+    coverage = data.get("coverage")
+    if type(coverage) is not dict:
+        return ["coverage"]
+    gaps = []
+    for key in inventory["items"]:
+        row = coverage.get(key)
+        if (type(row) is not dict or row.get("revision") != inventory["revision"]
+                or row.get("build") != data.get("build") or row.get("pass") is not True
+                or not name(row.get("observed")) or not name(row.get("playthrough_location"))):
+            gaps.append("stage1:" + key)
+    for key in sorted(coverage.keys() - set(inventory["items"])):
+        gaps.append("outside_stage1:" + key)
+    return gaps
+
+
 def check(path):
     data = read(path)
     need(type(data) is dict, "object required")
-    gaps = []
+    gaps = stage_gaps(path.resolve().parent, data)
     repairs = data.get("repairs")
     if type(repairs) is not list:
         gaps.append("repairs")

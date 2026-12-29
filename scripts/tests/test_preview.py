@@ -14,6 +14,12 @@ class Preview(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.p = Path(temp.name) / "example.json"
         self.d = read(SAMPLE)
+        self.stage = self.p.parent / self.d["stage1"]
+        self.stage.write_bytes((SAMPLE.parent / "stage1.json").read_bytes())
+        for key, result, location in [("deliver", "Paid once", "01:10"),
+                                      ("reload", "Payment persists", "01:40")]:
+            self.d["coverage"][key] = dict(self.d["coverage"]["dock"], observed=result,
+                                           playthrough_location=location)
         self.d.update(placeholders=[], open_defects=[], audience="first_player", sound="integrated")
         self.d["sequence"].update(evidence="playthrough", idle="Reed bends", action="Step",
                                   response="Splash", recovery="Foot plants", cancel="Stop on shore",
@@ -38,6 +44,30 @@ class Preview(unittest.TestCase):
     def gaps(self):
         self.p.write_text(json.dumps(self.d), encoding="utf8")
         return check(self.p)["gaps"]
+
+    def test_opening_alone_is_internal(self):
+        self.d["coverage"] = {"dock": self.d["coverage"]["dock"]}
+        self.assertEqual(self.gaps(), ["stage1:deliver", "stage1:reload"])
+
+    def test_inventory_required(self):
+        del self.d["stage1"]
+        self.assertEqual(self.gaps(), ["stage1"])
+
+    def test_invalid_inventory(self):
+        for items in ([], ["dock", "dock"], "dock"):
+            self.stage.write_text(json.dumps(dict(revision="ferry-1", items=items)), encoding="utf8")
+            self.assertIn("stage1", self.gaps())
+
+    def test_unverified_item(self):
+        original = self.d["coverage"]["reload"]
+        for change in [dict(build="old"), dict(revision="old"), {"pass": False},
+                       dict(observed=""), dict(playthrough_location="")]:
+            self.d["coverage"]["reload"] = dict(original, **change)
+            self.assertEqual(self.gaps(), ["stage1:reload"])
+
+    def test_extra_item_cannot_replace_missing_item(self):
+        self.d["coverage"]["other"] = self.d["coverage"].pop("deliver")
+        self.assertEqual(self.gaps(), ["stage1:deliver", "outside_stage1:other"])
 
     def test_internal(self):
         self.assertIn("placeholders", check(SAMPLE)["gaps"])

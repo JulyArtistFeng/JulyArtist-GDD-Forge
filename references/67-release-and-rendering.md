@@ -14,14 +14,14 @@ Run two linked schedules. Each row needs dependencies, output, recovery, evidenc
 |---|---|---|
 | Cheap test of the central choice and signature scene on weak hardware | Rights, disclosure inventory, platform and account prerequisites | Is the hook legible without explanation? |
 | Small end-to-end build with real controls, saves and failure | Capture authentic gameplay, prepare store copy and review | Is there enough proof to invite interest? |
-| Representative polished slice, newcomer observation | Optional private test or demo, separate package, save boundary and support | Fix comprehension before multiplying content |
+| Complete Stage 1, verified against the approved inventory | Optional private test or demo, separate package, save boundary and support | Fix comprehension before multiplying content |
 | Full progression including optional omissions and all endings | Refresh claims, compatibility, localization and package tests | Freeze features only when critical paths work |
 | Release candidate on a clean machine and an upgraded install | Audit survey, rights, review, price, release permissions and timing | Reconcile actual build with claims before launch |
 | Release, first patch, later platforms | Separate platform decisions, support and rollback | Test old-save recovery before reverting binaries |
 
 When timing windows overlap, compute the maximum of independently satisfied dates. Chain sequential steps from actual approvals. An unknown required date blocks scheduling. A date alone cannot prove release readiness. Use [the calendar check](../scripts/release_window.py) for explicit calendar-day constraints only. Input is a nonempty JSON array of objects with id, start (ISO date or null), days (nonnegative integer), and source. Unknown start exits 1. Invalid input exits 2. Handle business days and actual approvals separately. Do not assume an event, public demo, early access, SDK feature or simultaneous launch.
 
-For Steam, recheck [onboarding](https://partner.steamgames.com/doc/gettingstarted/onboarding), [review](https://partner.steamgames.com/doc/store/review_process), [survey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey), [demo](https://partner.steamgames.com/doc/store/application/demos) and [release](https://partner.steamgames.com/doc/store/releasing). Avoid static policy constants. Track AI-assisted shipped content separately from live generation. A demo should deliver one meaningful consequence while keeping permanent full-game choices safe.
+For Steam, recheck [onboarding](https://partner.steamgames.com/doc/gettingstarted/onboarding), [review](https://partner.steamgames.com/doc/store/review_process), [survey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey), [demo](https://partner.steamgames.com/doc/store/application/demos) and [release](https://partner.steamgames.com/doc/store/releasing). Avoid static policy constants. Track AI-assisted shipped content separately from live generation. Ship the entire first stage in the demo. Preserve its choices and consequences, protect existing saves and check the transition to later content.
 
 ## Turn a tutorial into a testable art brief
 

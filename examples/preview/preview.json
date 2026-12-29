@@ -1,5 +1,15 @@
 {
   "build": "study-01",
+  "stage1": "stage1.json",
+  "coverage": {
+    "dock": {
+      "revision": "ferry-1",
+      "build": "study-01",
+      "pass": true,
+      "observed": "Bell rings at the pier",
+      "playthrough_location": "00:12"
+    }
+  },
   "target": "desktop 1280x720",
   "audience": "internal",
   "route": "Launch, dock, hear the bell, retry",

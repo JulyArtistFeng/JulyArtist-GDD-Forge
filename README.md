@@ -6,6 +6,14 @@ JulyArtist-GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设�
 
 [开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [模式测试](evals/README.md#design-mode-smoke-cases) · [历史评测](evals/REPORT-v6.8.0.md) · [English guide](#english-guide) · [MIT](LICENSE)
 
+## v7.5.0 · 试玩版就是完整第一阶段
+
+[划分开发阶段](references/57-scope-and-ai-deliverability-management.md)时，可以适当减轻第一阶段的工作量，让玩家更早看到初期成果。例如先做一条能接单、运货、结算、再玩的航线，把其他航线排到后续阶段。估算时计入美术、声音、存档和测试，保留完整玩法与质量要求。
+
+第一阶段列入设计的内容，试玩版全部保留。开场、单关和主线路线可以先做内部测试。即使主线能通关，只要阶段内的支线、可选玩法或读档回访还有缺项，就继续标为内部开发构建。排期紧时调整开发顺序，不能另做缩水版，也不能把未完成项悄悄挪到下一阶段。
+
+[交接与验收指南](references/68-first-player-preview.md)要求从同一份阶段清单逐项核对实机结果。旧试玩记录需补交第一阶段清单和同一构建的验收证据。[示例](examples/preview/preview.json)故意留有缺项。完整阶段验收与商店公开发布分别判断。
+
 ## v7.4.0 · 概念图先对齐 GDD
 
 先按剧情、进度与操作推演一个确实能发生的画面，再出图。参考图选了光影、镜头和界面布局，就只沿用这三项。参战者、形态、格位、提示与可用指令逐项查设计和存档。出图后独立读图，画面再漂亮，违反规则的部分也得重做。被淘汰的画稿可保留适用的视觉元素。
@@ -85,7 +93,7 @@ JulyArtist-GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设�
 
 ## v6.2.1 · 第一次请人试玩之前
 
-首个可玩场景直接用正式版美术、音乐和制作管线。先定首屏与第一段声音，再围绕它做最小交互。用第二个场景验证同一资源无需重做就能继续用。专为试玩搭建、计划推倒重来的包装不能通过。灰盒用于内部验证。默认先交一个小而完整的体验，让首屏、动作、音乐、音效、界面和操控都体现作品想达到的水准。时间不够就缩小试玩范围，保留完整游戏计划。用户明确想先看粗模时，按约定提供专项评审。
+首个可玩场景直接用正式版美术、音乐和制作管线。先定首屏与第一段声音，再围绕它做最小交互。用第二个场景验证同一资源无需重做就能继续用。专为试玩搭建、计划推倒重来的包装不能通过。灰盒用于内部验证。从 v7.5.0 起，小场景只用于内部验证，试玩交付覆盖完整第一阶段。用户明确想先看粗模时，按约定提供专项评审。
 
 [首次试玩交付规则](references/68-first-player-preview.md) 会进入 GDD、AI 开工指令和阶段验收。开发者先亲自检查同一版本的实机画面、连续操作与游戏内声音。缺件时继续打磨或说明阻塞，不以“后面会换正式素材”代替完成。
 
@@ -185,6 +193,8 @@ python scripts/trace_check.py examples/probes/bridge.json examples/probes/bridge
 自备 JSON 时，两边用相同的 `scenario` 标明初态，在 `steps` 中给每次输入唯一的 `event`，将 `observe` 写成按因果顺序排列的名称和值对。值只用字符串、布尔值或有限数。只选需要精确核对的字段，先对齐单位、时钟和浮点精度。匹配返回 0，差异返回 1，输入不合法或记录不齐返回 2。工具不会自动给引擎插入日志。
 
 ## English guide
+
+**v7.5.0** allows a lighter first stage during planning so players can see results sooner. It requires the complete first stage for a demo. Check every approved Stage 1 item against the same build, including optional paths. Keep partial builds internal. Public distribution needs separate review.
 
 **v7.4.0** checks a reachable game state before the first concept prompt, then compares the resulting frame against the design and the selected visual roles separately. [Workflow and optional local tooling](references/74-concept-fidelity.md).
 

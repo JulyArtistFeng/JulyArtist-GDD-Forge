@@ -26,9 +26,37 @@ def main():
             == read_json(ROOT / "evals/pan-snapshot.json")["skill"], "6.6.3 recorded source")
     require(fingerprint(read_json(ROOT / "evals/visual-source-hashes.json"))["sha256"]
             == read_json(ROOT / "evals/visual-snapshot.json")["skill"], "6.7.0 recorded source")
-    # Pin the v7.4 distribution delta, then reconstruct the previous
-    # inventory so the existing v7.3 and v6.8 checks still run unchanged.
+    # Validate the Stage 1 changes before replaying the prior distributions.
     files = skill_snapshot(ROOT)["files"]
+    stage_changes = {
+        "SKILL.md": (
+            "3ac23523e4684ad7b6be24a006f3619232cf9265f9b6e0cb0ed2659f9fba8199",
+            "f4f6f9da589ab8d6a4ea4116409ba78bc45b0ea4f1b9b63ca3c15d8656f5dbbc"),
+        "references/57-scope-and-ai-deliverability-management.md": (
+            "aedc6d47c2212f5fbfc18d791b2d5cf890b555f2fc02a637ed58fc8086e04201",
+            "789cb8bc717684df1b64c12dc2501503bc90605749048aeab4c2e6a321d88e62"),
+        "references/67-release-and-rendering.md": (
+            "c35efa61bae9c4fa497d17327e8e90c8d8a4240e18c31ea25402c7d7be2b2677",
+            "ca194acda3c4fb90fd29ecd13187081d9d0eeef7473683ba7eb90b9779952bee"),
+        "references/68-first-player-preview.md": (
+            "4ae5e63fd257b49677fc5bcf7788dcdbf8752a1a9ba1404c475fecd63249b696",
+            "315cb4e46a9997b135f20cee7f861cc1b322f34a07ab92c207ad7b2bf6f014ac"),
+        "references/73-visual-targets.md": (
+            "e9dfbb4ba9548533d2724b939269ace02f46745132ddd7b53666f151c238e8e8",
+            "e8b8d8834d03739cfcf0d03c63ea8f7f4afdfa1a71585fca2b85229daffcc12b"),
+        "references/iteration-guide.md": (
+            "b34cbe08cdc5cf5241c4f0eb21397b9f01196fff231a89168d6ab5fc951197fd",
+            "65c579096ecb592126488495123393b4182de0b8c4016e0a0572fd92877f9cdd"),
+        "scripts/preview_check.py": (
+            "5a2760e29220ae5a02b33ef4221e70e2211fc0921d5a1ce8fbe42f90543e4eeb",
+            "a708e683e771123dd0d59c8196795e969e9c00940b719c4e58ae187f09aca456"),
+        "scripts/tests/test_preview.py": (
+            "902f73de342224110a133528eed59b9205eb6502cf3bdcb893736c79d5f2fe3b",
+            "bee17152235bcd38b10500894c8cf4fd89324841247b4512cb4eb004a652e9b8"),
+    }
+    for name, (current_sha, previous_sha) in stage_changes.items():
+        require(files[name] == current_sha, "7.5.0 source " + name)
+        files[name] = previous_sha
     delta = {
         "SKILL.md": "f4f6f9da589ab8d6a4ea4116409ba78bc45b0ea4f1b9b63ca3c15d8656f5dbbc",
         "references/iteration-guide.md": "65c579096ecb592126488495123393b4182de0b8c4016e0a0572fd92877f9cdd",
@@ -56,7 +84,7 @@ def main():
             "current Skill source policy")
     require(fingerprint(loop_files())["sha256"] == read_json(ROOT / "evals/loop-snapshot.json")["skill"], "6.5 source")
     require(fingerprint(sequence_files())["sha256"] == sequence["skill"], "6.4 source")
-    require(digest((ROOT / "examples/preview/preview.json").read_bytes()) == sequence["example"], "6.4 example")
+    require(digest((ROOT / "evals/snapshots/v6.4-preview.json.txt").read_bytes()) == sequence["example"], "6.4 example")
     playable = read_json(ROOT / "evals/playable-snapshot.json")
     require(fingerprint(playable_files())["sha256"] == playable["skill"], "6.3 source")
     require(digest((ROOT / "evals/snapshots/sequence-preview.json.txt").read_bytes()) == playable["example"], "6.3 example")

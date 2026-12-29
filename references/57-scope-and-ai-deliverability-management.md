@@ -6,6 +6,12 @@ Control project size without imposing universal content caps. The goal is not th
 
 Use this module before full production GDD generation, large content batches, major feature additions, roadmap changes or a scope increase.
 
+### Plan an earlier first playable stage
+
+When dividing a new project into stages, consider a lighter Stage 1 so players can see results sooner. Compare time to first playable delivery for a smaller and a broader plan. Count shared setup, content, art, audio, integration, packaging and verification. Avoid fixed percentages. Preserve the signature choice, its consequence, recovery and a satisfying endpoint at production quality. Assign independent extra content to named later stages with dependencies and costs visible in the full plan.
+
+For example, start with one ferry route, cargo delivery, payment and replay. Schedule a second route for Stage 2 if it adds variety without changing the core decision. If comparing routes is the central choice, keep both and reduce cargo variants instead. Once approved, [the demo covers all of Stage 1](68-first-player-preview.md). For an existing plan, show proposed moves and impacts and obtain approval before changing the baseline.
+
 ## 2. Establish a project-specific baseline
 
 Record:
