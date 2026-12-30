@@ -155,3 +155,11 @@ After all unaffected blocks are complete, collect only the five previously unatt
 The research workflow serializes batches. Only a triggering push whose head message starts with `[D12-controls] ` selects the deferred phase. An earlier queued push keeps ordinary selection even when checking out newer files. A workflow rerun of the control phase refuses to send requests. Check the logs before scheduling any additional attempt, especially after a length stop. The checkpoint report describes the next eligible phase independently of the queue.
 
 If the five controls complete, the maximum is 240 accepted answers and three confirmed length failures across 243 slots. The extra historical unclassified rejection remains recorded separately. No complete 243-answer comparison or release claim follows. Do not silently replace a failed candidate answer or send incomplete data through the blind review exporter.
+
+## 15. D12 bounded tutorial diagnostic
+
+The experimental [tutorial route](tutorial-route.md) starts from the final move, uses one short witness path and stops after a forward replay. It leaves the original candidate and production Skill unchanged. The original six remaining held-out requests use the frozen protocol.
+
+The combined push replaces the pending controls-only batch. It requires the 235-row checkpoint and all five untouched controls. After those requests, [the diagnostic](tutorial_probe.py) makes six independent calls using the same locked model, zero-price ceiling, temperature, budget and D12 user message. Condition A uses the original candidate. B appends the tutorial route. Order is AB, BA, AB. The diagnostic writes escaped records to the GitHub job summary, separate from matched-16k.jsonl. Report every length stop. A successful job alone does not mean the revised instruction passed.
+
+Compare completion rates and completion tokens first. Check both arms for legal moves and pedagogical quality manually. The routed format makes automatic replay easier, so manual_review is inconclusive. Require all three revised answers to finish and have valid solutions before considering adoption. Keep the original length failures even if the diagnostic passes.

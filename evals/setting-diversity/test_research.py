@@ -12,7 +12,7 @@ from validate_results import checked
 
 class ResearchTests(unittest.TestCase):
     def setUp(self):
-        self.enterContext(patch.dict(run.os.environ, GITHUB_EVENT_NAME="test"))
+        self.enterContext(patch.dict(run.os.environ, GITHUB_EVENT_NAME="test", GITHUB_STEP_SUMMARY=""))
         self.rows = run.load_rows(run.OUT / "samples.jsonl")
         self.cases = json.loads(run.read(run.SUITE))["cases"]
 
@@ -178,6 +178,48 @@ class ResearchTests(unittest.TestCase):
         with patch.object(run, "validate", return_value={("D12", "C_candidate", 1)}):
             with self.assertRaisesRegex(ValueError, "overlaps"):
                 report([])
+
+    def test_tutorial_replay(self):
+        from tutorial_probe import replay
+        def check(grid, moves):
+            return replay("```text\n" + grid + "\n```\n解法：" + moves)
+        grid = "#######\n#----.#\n#-----#\n#-@$--#\n#-----#\n#######"
+        self.assertEqual(check(grid, "RRDRUU"), "solved")
+        self.assertEqual(check(grid, "RR"), "unsolved")
+        self.assertEqual(check(grid, "LL"), "blocked_step_2")
+        self.assertEqual(check(grid, "RRR"), "illegal_push_3")
+        self.assertEqual(check("@$$..", "R"), "illegal_push_1")
+        self.assertEqual(check("@$.","L"), "blocked_step_1")
+        self.assertEqual(check("@$.\n##", "R"), "ragged_grid")
+        self.assertEqual(check("@@$.","R"), "invalid_start")
+        self.assertEqual(replay("无标准地图"), "manual_review")
+
+    def test_tutorial_probe_isolated(self):
+        import tutorial_probe as probe
+        self.assertEqual(probe.messages(False)[1], probe.messages(True)[1])
+        self.assertEqual(probe.messages(True)[0]["content"],
+                         probe.messages(False)[0]["content"] + "\n\n" + run.read(probe.ROUTE))
+        replies = [{"id": str(i), "model": run.MODEL,
+                    "usage": {"cost": 0, "completion_tokens": run.BUDGET if i == 0 else 100},
+                    "choices": [{"finish_reason": "length" if i == 0 else "stop",
+                                 "message": {"content": "fixture"}}]} for i in range(6)]
+        with TemporaryDirectory() as tmp, patch.object(run, "request", side_effect=replies), redirect_stdout(io.StringIO()):
+            path = Path(tmp) / "probe.jsonl"
+            probe.experiment(path)
+            rows = run.load_rows(path)
+            self.assertEqual([r["routed"] for r in rows], [False, True, True, False, False, True])
+            self.assertEqual(rows[0]["finish"], "length")
+            self.assertNotIn("output", rows[0])
+            with self.assertRaises(FileExistsError):
+                probe.experiment(path)
+
+    def test_combined_probe_does_not_start_early(self):
+        with patch.object(run, "push_message", return_value="[D12-controls] [tutorial-probe] test"), \
+             patch.object(run, "deferred_controls", return_value=[]), \
+             patch.object(run, "request") as send, redirect_stderr(io.StringIO()), \
+             patch("sys.argv", ["runner"]):
+            self.assertEqual(run.main(), 2)
+            send.assert_not_called()
 
     def test_checkpoint(self):
         path = run.OUT / "matched-16k.jsonl"

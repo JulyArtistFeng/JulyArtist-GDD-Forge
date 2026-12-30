@@ -221,14 +221,18 @@ def select(cases, completed, limit, held=()):
     return selected
 
 
-def controls_requested():
+def push_message():
     # The workflow checks out the branch tip. A queued earlier push may see
     # newer files, so bind the one-off control phase to its own push event.
     if os.getenv("GITHUB_EVENT_NAME") != "push":
-        return False
+        return ""
     event = json.loads(read(Path(os.environ["GITHUB_EVENT_PATH"])))
     message = (event.get("head_commit") or {}).get("message", "")
-    return message.startswith("[D12-controls] ")
+    return message
+
+
+def controls_requested():
+    return push_message().startswith("[D12-controls] ")
 
 
 def deferred_controls(cases, completed, limit):
@@ -262,6 +266,10 @@ def main() -> int:
         selected = select(cases, completed, args.limit, HELD_BLOCKS)
         for cid, i in sorted(HELD_BLOCKS):
             print(f"HELD {cid} sample={i} (length stop, excluded from generation only)", flush=True)
+    probe = push_message().startswith("[D12-controls] [tutorial-probe] ")
+    if probe and (len(selected) != 5 or len(completed) != 235 or args.limit < 11):
+        print("Unexpected checkpoint or insufficient batch limit for combined diagnostic", file=sys.stderr)
+        return 2
     if not selected and len(completed) < 243:
         print("Incomplete experiment: resolve held blocks before review.", file=sys.stderr)
         return 2
@@ -330,6 +338,9 @@ def main() -> int:
             return 1
         time.sleep(1.25)
     print(f"progress={len(completed)}/243 remaining={243-len(completed)}")
+    if probe:
+        from tutorial_probe import experiment
+        experiment(OUT / "tutorial-diagnostic.jsonl")
     if failed_blocks:
         print(f"Review length stops before next batch: {sorted(failed_blocks)}", file=sys.stderr)
         return 2
