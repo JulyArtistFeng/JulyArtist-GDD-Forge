@@ -145,3 +145,13 @@ Check legal movement, solution reachability, fidelity to the requested mechanics
 The single accepted D12 control includes 12280 provider-reported reasoning tokens within 13796 completion tokens. The corresponding breakdown for the three rejected responses is unknown. The control also exceeds all other development totals. This warrants testing task difficulty alongside the instruction change. No causal estimate follows from one unmatched control. The older unclassified rejection is a separate attempt on the same slot.
 
 Five deferred controls have no recorded length failure. Keep these distinct from the three truncated candidate slots. If collected later, report the ordering deviation and compare completion rates separately from any content scores. The ordinary full validator continues to require all 243 qualifying outputs.
+
+## 14. Deferred controls after the last held-out batch
+
+[Run 52228833359](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/52228833359) preserved all 181 earlier rows and added 48 at f41e8a9. The 229 accepted records include 93 of 99 held-out responses. The original scope guide is now pinned as scope-v7.1.0.md because production v7.5 changed reference 57. All source and prompt digests remain unchanged.
+
+After all unaffected blocks are complete, collect only the five previously unattempted D12 controls in their original relative order. This delays their collection relative to C and may confound comparisons with provider changes over time. Preserve A repetition 3. Leave the three C length failures in the failure ledger. No generation settings change and no replacement attempts are authorized by this phase.
+
+The research workflow serializes batches. Only a triggering push whose head message starts with `[D12-controls] ` selects the deferred phase. An earlier queued push keeps ordinary selection even when checking out newer files. A workflow rerun of the control phase refuses to send requests. Check the logs before scheduling any additional attempt, especially after a length stop. The checkpoint report describes the next eligible phase independently of the queue.
+
+If the five controls complete, the maximum is 240 accepted answers and three confirmed length failures across 243 slots. The extra historical unclassified rejection remains recorded separately. No complete 243-answer comparison or release claim follows. Do not silently replace a failed candidate answer or send incomplete data through the blind review exporter.

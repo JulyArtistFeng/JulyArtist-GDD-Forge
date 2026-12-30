@@ -12,6 +12,7 @@ from validate_results import checked
 
 class ResearchTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.dict(run.os.environ, GITHUB_EVENT_NAME="test"))
         self.rows = run.load_rows(run.OUT / "samples.jsonl")
         self.cases = json.loads(run.read(run.SUITE))["cases"]
 
@@ -49,6 +50,39 @@ class ResearchTests(unittest.TestCase):
         self.assertFalse(run.select(self.cases, completed, 48, run.HELD_BLOCKS))
         self.assertEqual([(c["id"], i) for c, i, a in run.select(self.cases, completed, 48)],
                          [("D12", 1)] * 3 + [("D12", 2)] * 3 + [("D12", 3)] * 3)
+
+    def test_queued_push_cannot_switch_to_later_control_batch(self):
+        with TemporaryDirectory() as tmp:
+            event = Path(tmp) / "event.json"
+            with patch.dict(run.os.environ, GITHUB_EVENT_NAME="push", GITHUB_EVENT_PATH=str(event)):
+                for title, expected in [("Ordinary batch", False), ("[D12-controls] First attempts", True)]:
+                    event.write_text(json.dumps({"head_commit": {"message": title}}))
+                    self.assertEqual(run.controls_requested(), expected)
+                with patch.dict(run.os.environ, GITHUB_RUN_ATTEMPT="2"), patch.object(run, "request") as send:
+                    with patch("sys.argv", ["runner"]), redirect_stderr(io.StringIO()):
+                        self.assertEqual(run.main(), 2)
+                    send.assert_not_called()
+
+    def test_control_resume_never_retries_candidate(self):
+        keys = {(c["id"], a, i) for c, i, a in run.select(self.cases, set(), 243)
+                if c["id"] != "D12"}
+        with self.assertRaises(ValueError):
+            run.deferred_controls(self.cases, keys, 48)
+        keys.add(("D12", "A_no_skill", 3))
+        with self.assertRaises(ValueError):
+            run.deferred_controls(self.cases, keys - {("H02", "A_no_skill", 1)}, 48)
+        from checkpoint_status import summarize
+        info = summarize(self.cases, keys, run.HELD_BLOCKS, controls=True)
+        self.assertEqual((info["missing_held"], info["missing_runnable"]), (3, 5))
+        self.assertEqual(info["held_out_accepted"], 99)
+        tasks = run.deferred_controls(self.cases, keys, 48)
+        self.assertEqual({(a, i) for c, i, a in tasks},
+                         {(a, i) for a in run.ARMS[:2] for i in (1, 2, 3)} - {("A_no_skill", 3)})
+        for n, (case, i, arm) in enumerate(tasks):
+            self.assertEqual(run.deferred_controls(self.cases, keys, 3), tasks[n:n+3])
+            keys.add((case["id"], arm, i))
+        self.assertFalse(run.deferred_controls(self.cases, keys, 48))
+        self.assertEqual(len(keys), 240)
 
     def test_free_only(self):
         with self.assertRaises(ValueError):

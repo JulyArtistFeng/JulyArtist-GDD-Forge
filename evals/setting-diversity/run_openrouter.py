@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 EVAL = ROOT / "evals" / "setting-diversity"
 ENTRY = EVAL / "skill-v7.1.0.md"  # 38cec5c, independent of the PR merge tree
+SCOPE = EVAL / "scope-v7.1.0.md"  # source digest frozen before v7.5
 SUITE = EVAL / "suite.json"
 OUT = EVAL / "runs" / "openrouter"
 URL = "https://openrouter.ai/api/v1/chat/completions"
@@ -41,7 +42,7 @@ def skill_context(arm: str) -> str:
     chunks = [
         "# Applied GDD-Forge Skill snapshot\n",
         "## SKILL.md\n" + read(ENTRY),
-        "## Canonical scope standard\n" + read(ROOT / "references" / "57-scope-and-ai-deliverability-management.md"),
+        "## Canonical scope standard\n" + read(SCOPE),
     ]
     if arm == "C_candidate":
         chunks += [
@@ -148,7 +149,7 @@ def snapshot_now():
     return {
         "suite_sha256": sha(read(SUITE)),
         "skill_sha256": sha(read(ENTRY)),
-        "scope_standard_sha256": sha(read(ROOT / "references" / "57-scope-and-ai-deliverability-management.md")),
+        "scope_standard_sha256": sha(read(SCOPE)),
         "candidate_instruction_sha256": sha(read(EVAL / "candidate-instruction.md")),
         "scope_governor_sha256": sha(read(EVAL / "scope-governor.md")),
     }
@@ -182,6 +183,8 @@ def validate(rows, pilot=False):
                 or type(usage.get("completion_tokens")) is not int
                 or not 0 < usage["completion_tokens"] <= cap):
             raise ValueError(f"Invalid evidence {key}")
+        if not pilot and cid == "D12" and arm == "C_candidate":
+            raise ValueError("D12 candidate length stops cannot be replaced in the original run")
         if not pilot and (r.get("finish_reason") != "stop" or usage["completion_tokens"] >= cap):
             raise ValueError(f"Unconfirmed or truncated completion {key}")
         keys.add(key)
@@ -218,6 +221,29 @@ def select(cases, completed, limit, held=()):
     return selected
 
 
+def controls_requested():
+    # The workflow checks out the branch tip. A queued earlier push may see
+    # newer files, so bind the one-off control phase to its own push event.
+    if os.getenv("GITHUB_EVENT_NAME") != "push":
+        return False
+    event = json.loads(read(Path(os.environ["GITHUB_EVENT_PATH"])))
+    message = (event.get("head_commit") or {}).get("message", "")
+    return message.startswith("[D12-controls] ")
+
+
+def deferred_controls(cases, completed, limit):
+    """Only first attempts deferred by the earlier whole-triplet hold."""
+    if select(cases, completed, 243, HELD_BLOCKS):
+        raise ValueError("Finish unaffected blocks before collecting deferred controls")
+    if ("D12", "A_no_skill", 3) not in completed:
+        raise ValueError("Missing original D12 control")
+    controls = []
+    for case, i, arm in select(cases, completed, 243):
+        if case["id"] == "D12" and arm in ("A_no_skill", "B_v7.1.0"):
+            controls.append((case, i, arm))
+    return controls[:limit]
+
+
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--limit", type=int, default=48, choices=range(3, 49, 3))
@@ -225,9 +251,17 @@ def main() -> int:
     output = OUT / "matched-16k.jsonl"
     rows = load_rows(output) if output.exists() else []
     completed = validate(rows)
-    selected = select(json.loads(read(SUITE))["cases"], completed, args.limit, HELD_BLOCKS)
-    for cid, i in sorted(HELD_BLOCKS):
-        print(f"HELD {cid} sample={i} (length stop, excluded from generation only)", flush=True)
+    cases = json.loads(read(SUITE))["cases"]
+    if controls_requested():
+        if os.getenv("GITHUB_RUN_ATTEMPT", "1") != "1":
+            print("Review previous control attempts before a new push.", file=sys.stderr)
+            return 2
+        selected = deferred_controls(cases, completed, args.limit)
+        print("D12 deferred controls only. Candidate length stops remain excluded.", flush=True)
+    else:
+        selected = select(cases, completed, args.limit, HELD_BLOCKS)
+        for cid, i in sorted(HELD_BLOCKS):
+            print(f"HELD {cid} sample={i} (length stop, excluded from generation only)", flush=True)
     if not selected and len(completed) < 243:
         print("Incomplete experiment: resolve held blocks before review.", file=sys.stderr)
         return 2
