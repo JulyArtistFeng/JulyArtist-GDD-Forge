@@ -163,3 +163,9 @@ The experimental [tutorial route](tutorial-route.md) starts from the final move,
 The combined push replaces the pending controls-only batch. It requires the 235-row checkpoint and all five untouched controls. After those requests, [the diagnostic](tutorial_probe.py) makes six independent calls using the same locked model, zero-price ceiling, temperature, budget and D12 user message. Condition A uses the original candidate. B appends the tutorial route. Order is AB, BA, AB. The diagnostic writes escaped records to the GitHub job summary, separate from matched-16k.jsonl. Report every length stop. A successful job alone does not mean the revised instruction passed.
 
 Compare completion rates and completion tokens first. Check both arms for legal moves and pedagogical quality manually. The routed format makes automatic replay easier, so manual_review is inconclusive. Require all three revised answers to finish and have valid solutions before considering adoption. Keep the original length failures even if the diagnostic passes.
+
+## 16. Held-out collection complete
+
+[Run 52789221285](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/52789221285) appended six responses at 31543fc. The 229 prior records are unchanged. The 235 accepted rows contain all 99 held-out answers (33 per arm), 135 answers in other complete development blocks and one unmatched D12 control. All accepted usage records report zero cost. This establishes collection coverage only.
+
+To independently replay the separate diagnostic, save the six full records from the job summary as JSONL or the original escaped pre blocks and run `python audit_tutorial.py PATH`. The audit rejects partial sets, duplicate response IDs, changed prompts, mismatched conditions and inconsistent replay outcomes. Console metadata alone lacks the responses needed for replay. Manual checks of teaching quality are still required.

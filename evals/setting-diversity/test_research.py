@@ -210,6 +210,16 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual([r["routed"] for r in rows], [False, True, True, False, False, True])
             self.assertEqual(rows[0]["finish"], "length")
             self.assertNotIn("output", rows[0])
+            from audit_tutorial import audit
+            self.assertEqual(len(audit(rows)), 6)
+            for invalid in [rows[:-1], rows[::-1], rows[:1] + rows[:5]]:
+                with self.assertRaises(ValueError):
+                    audit(invalid)
+            for field, value in [("tokens", 0), ("prompt_sha256", "changed"),
+                                 ("response_id", rows[0]["response_id"]),
+                                 ("output", ""), ("replay", "solved")]:
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    audit(rows[:-1] + [{**rows[-1], field: value}])
             with self.assertRaises(FileExistsError):
                 probe.experiment(path)
 
