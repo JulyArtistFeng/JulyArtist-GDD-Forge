@@ -211,6 +211,16 @@ class ResearchTests(unittest.TestCase):
             with patch.object(run, "request", side_effect=replies), redirect_stdout(io.StringIO()):
                 self.assertEqual(layout.probe(), code)
 
+    def test_recorded_layout_run(self):
+        from tutorial_layout import render_plan
+        rows = json.loads(run.read(run.EVAL / "runs/layout-52910815921.json"))
+        self.assertEqual([r["repetition"] for r in rows], [1, 2, 3])
+        self.assertEqual(len({r["response_id"] for r in rows}), 3)
+        for row in rows:
+            self.assertEqual(row["status"], "solved")
+            self.assertTrue(0 < row["tokens"] < run.BUDGET)
+            self.assertEqual(render_plan(row["answer"]), row["rendered"])
+
     def test_tutorial_replay(self):
         from tutorial_probe import replay
         def check(grid, moves):

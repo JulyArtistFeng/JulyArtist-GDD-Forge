@@ -177,3 +177,17 @@ To independently replay the separate diagnostic, save the six full records from 
 The separate first diagnostic recorded original 1 (14013 tokens, manual review), routed 1 (11991, solved), routed 2 (10747, ragged grid). The next request returned an invalid envelope or provider error. The exact error code is unknown. This incomplete diagnostic does not support an improvement claim. Its original instructions are preserved in tutorial-route-v1.md.
 
 After A2, start a distinct six-request diagnostic using the fixed-width construction rule in tutorial-route.md. Keep the original comparison arm and generation settings. Only explicit 502/503/504 error envelopes without choices, usage or response ID receive one retry. Treat nonrectangular maps as failures. Use the audit script at 5a618c7 for the earlier protocol and the current version for this diagnostic.
+
+## 18. D12 resolution and limits
+
+[Original collection](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/52908994314) finished A2. The original 243 slots now have 238 accepted responses and five length failures (B1, B2, C1–3). The v2 diagnostic stopped on an invalid provider envelope after four outputs. [Full-context layout attempt](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/52910188994) also stopped on an invalid provider response.
+
+[Run 52910815921](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/52910815921) tested the narrow single-box teaching route at 3172571. The model chose directions, distances and three hints. A deterministic helper placed the pieces, constructed the map and replayed the solution. The original D12 user task remained unchanged. The new system instruction omits the long design context and constrains the output to this supported family. This is a separate engineering regression, not a replacement for any original arm.
+
+| Repetition | Completion tokens | Solution | Replay |
+| --- | ---: | --- | --- |
+| 1 | 1432 | RRURDD | solved |
+| 2 | 611 | RRURDD | solved |
+| 3 | 2806 | RURD | solved |
+
+All three hint sequences match the turns and push counts. Two distinct layouts occurred. The [saved responses](runs/layout-52910815921.json) are replayed by test_research.py alongside all 128 parameter combinations. This establishes feasibility for one-box, one-turn lessons only. No independent blind review or evidence of a universal pass rate follows. The production entry remains unchanged.
