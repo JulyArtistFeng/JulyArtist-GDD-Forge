@@ -58,6 +58,14 @@ def experiment(path):
                 record = dict(repetition=i, routed=routed, model=run.MODEL, budget=run.BUDGET,
                               temperature=0.7, prompt_sha256=run.sha(json.dumps(prompt, ensure_ascii=False, sort_keys=True)))
                 result = run.request(run.MODEL, prompt, 0.7, run.BUDGET)
+                # Retry one explicit transient provider envelope only. No HTTP 429,
+                # validation failure, or length stop is retried.
+                error = result.get("error") if isinstance(result, dict) else None
+                if (isinstance(error, dict) and error.get("code") in (502, 503, 504)
+                        and not any(k in result for k in ("choices", "usage", "id"))):
+                    print("Transient provider envelope, retrying once", i, routed, flush=True)
+                    run.time.sleep(15)
+                    result = run.request(run.MODEL, prompt, 0.7, run.BUDGET)
                 try:
                     text = run.parse_response(result, ids)
                     record.update(finish="stop", output=text, replay=replay(text))

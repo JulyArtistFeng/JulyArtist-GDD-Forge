@@ -169,3 +169,11 @@ Compare completion rates and completion tokens first. Check both arms for legal 
 [Run 52789221285](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/52789221285) appended six responses at 31543fc. The 229 prior records are unchanged. The 235 accepted rows contain all 99 held-out answers (33 per arm), 135 answers in other complete development blocks and one unmatched D12 control. All accepted usage records report zero cost. This establishes collection coverage only.
 
 To independently replay the separate diagnostic, save the six full records from the job summary as JSONL or the original escaped pre blocks and run `python audit_tutorial.py PATH`. The audit rejects partial sets, duplicate response IDs, changed prompts, mismatched conditions and inconsistent replay outcomes. Console metadata alone lacks the responses needed for replay. Manual checks of teaching quality are still required.
+
+## 17. D12 control failures and revised layout check
+
+[Run 52792720281](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/52792720281) retained A1 and B3. B1 and B2 reached 16384 tokens. A2 was skipped after B2 failed. Five confirmed length stops now remain excluded from generation and acceptance. At d115302 there are 237 accepted answers and one untouched slot. At most 238 answers can qualify in this original dataset.
+
+The separate first diagnostic recorded original 1 (14013 tokens, manual review), routed 1 (11991, solved), routed 2 (10747, ragged grid). The next request returned an invalid envelope or provider error. The exact error code is unknown. This incomplete diagnostic does not support an improvement claim. Its original instructions are preserved in tutorial-route-v1.md.
+
+After A2, start a distinct six-request diagnostic using the fixed-width construction rule in tutorial-route.md. Keep the original comparison arm and generation settings. Only explicit 502/503/504 error envelopes without choices, usage or response ID receive one retry. Treat nonrectangular maps as failures. Use the audit script at 5a618c7 for the earlier protocol and the current version for this diagnostic.

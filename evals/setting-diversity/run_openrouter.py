@@ -155,6 +155,15 @@ def snapshot_now():
     }
 
 
+LENGTH_RUNS = {
+    ("D12", "C_candidate", 1): 51955376783,
+    ("D12", "C_candidate", 2): 51955945895,
+    ("D12", "C_candidate", 3): 51956611999,
+    ("D12", "B_v7.1.0", 1): 52792720281,
+    ("D12", "B_v7.1.0", 2): 52792720281,
+}
+
+
 def validate(rows, pilot=False):
     cases = {c["id"]: c for c in json.loads(read(SUITE))["cases"]}
     if snapshot_now() != FROZEN or len(cases) != 27:
@@ -183,8 +192,8 @@ def validate(rows, pilot=False):
                 or type(usage.get("completion_tokens")) is not int
                 or not 0 < usage["completion_tokens"] <= cap):
             raise ValueError(f"Invalid evidence {key}")
-        if not pilot and cid == "D12" and arm == "C_candidate":
-            raise ValueError("D12 candidate length stops cannot be replaced in the original run")
+        if not pilot and key in LENGTH_RUNS:
+            raise ValueError("D12 recorded length stops cannot be replaced in the original run")
         if not pilot and (r.get("finish_reason") != "stop" or usage["completion_tokens"] >= cap):
             raise ValueError(f"Unconfirmed or truncated completion {key}")
         keys.add(key)
@@ -243,7 +252,7 @@ def deferred_controls(cases, completed, limit):
         raise ValueError("Missing original D12 control")
     controls = []
     for case, i, arm in select(cases, completed, 243):
-        if case["id"] == "D12" and arm in ("A_no_skill", "B_v7.1.0"):
+        if case["id"] == "D12" and (case["id"], arm, i) not in LENGTH_RUNS:
             controls.append((case, i, arm))
     return controls[:limit]
 
@@ -261,13 +270,13 @@ def main() -> int:
             print("Review previous control attempts before a new push.", file=sys.stderr)
             return 2
         selected = deferred_controls(cases, completed, args.limit)
-        print("D12 deferred controls only. Candidate length stops remain excluded.", flush=True)
+        print("D12 deferred controls only. All confirmed length stops remain excluded.", flush=True)
     else:
         selected = select(cases, completed, args.limit, HELD_BLOCKS)
         for cid, i in sorted(HELD_BLOCKS):
             print(f"HELD {cid} sample={i} (length stop, excluded from generation only)", flush=True)
     probe = push_message().startswith("[D12-controls] [tutorial-probe] ")
-    if probe and (len(selected) != 5 or len(completed) != 235 or args.limit < 11):
+    if probe and (len(selected) != 1 or len(completed) != 237 or args.limit < 7):
         print("Unexpected checkpoint or insufficient batch limit for combined diagnostic", file=sys.stderr)
         return 2
     if not selected and len(completed) < 243:
@@ -340,7 +349,7 @@ def main() -> int:
     print(f"progress={len(completed)}/243 remaining={243-len(completed)}")
     if probe:
         from tutorial_probe import experiment
-        experiment(OUT / "tutorial-diagnostic.jsonl")
+        experiment(OUT / "tutorial-diagnostic-v2.jsonl")
     if failed_blocks:
         print(f"Review length stops before next batch: {sorted(failed_blocks)}", file=sys.stderr)
         return 2

@@ -73,16 +73,16 @@ class ResearchTests(unittest.TestCase):
             run.deferred_controls(self.cases, keys - {("H02", "A_no_skill", 1)}, 48)
         from checkpoint_status import summarize
         info = summarize(self.cases, keys, run.HELD_BLOCKS, controls=True)
-        self.assertEqual((info["missing_held"], info["missing_runnable"]), (3, 5))
+        self.assertEqual((info["missing_held"], info["missing_runnable"]), (5, 3))
         self.assertEqual(info["held_out_accepted"], 99)
         tasks = run.deferred_controls(self.cases, keys, 48)
         self.assertEqual({(a, i) for c, i, a in tasks},
-                         {(a, i) for a in run.ARMS[:2] for i in (1, 2, 3)} - {("A_no_skill", 3)})
+                         {("A_no_skill", 1), ("A_no_skill", 2), ("B_v7.1.0", 3)})
         for n, (case, i, arm) in enumerate(tasks):
             self.assertEqual(run.deferred_controls(self.cases, keys, 3), tasks[n:n+3])
             keys.add((case["id"], arm, i))
         self.assertFalse(run.deferred_controls(self.cases, keys, 48))
-        self.assertEqual(len(keys), 240)
+        self.assertEqual(len(keys), 238)
 
     def test_free_only(self):
         with self.assertRaises(ValueError):
@@ -169,8 +169,8 @@ class ResearchTests(unittest.TestCase):
         results = report(rows)
         states = [r["status"] for r in results["D12"]]
         self.assertEqual(len(states), 9)
-        self.assertEqual(states.count("length"), 3)
-        self.assertEqual(states.count("accepted") + states.count("deferred"), 6)
+        self.assertEqual(states.count("length"), 5)
+        self.assertEqual(states.count("accepted") + states.count("deferred"), 4)
         self.assertNotIn("output", json.dumps(results))
         for value in (None, True, -1, 11, "10"):
             usage = {"completion_tokens": 10, "completion_tokens_details": {"reasoning_tokens": value}}
@@ -222,6 +222,17 @@ class ResearchTests(unittest.TestCase):
                     audit(rows[:-1] + [{**rows[-1], field: value}])
             with self.assertRaises(FileExistsError):
                 probe.experiment(path)
+
+    def test_probe_retry_only_for_explicit_transient_envelope(self):
+        import tutorial_probe as probe
+        for response, calls in [({"error": {"code": 502}}, 2),
+                                ({"error": {"code": 429}}, 1),
+                                ({"error": {"code": 503}, "usage": {}}, 1)]:
+            with TemporaryDirectory() as tmp, patch.object(run, "request", return_value=response) as send, \
+                 patch.object(run.time, "sleep"), redirect_stdout(io.StringIO()):
+                with self.assertRaises(run.Rejected):
+                    probe.experiment(Path(tmp) / "probe.jsonl")
+                self.assertEqual(send.call_count, calls)
 
     def test_combined_probe_does_not_start_early(self):
         with patch.object(run, "push_message", return_value="[D12-controls] [tutorial-probe] test"), \

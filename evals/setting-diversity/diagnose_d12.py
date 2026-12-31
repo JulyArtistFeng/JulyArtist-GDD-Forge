@@ -4,11 +4,7 @@ from statistics import median
 import run_openrouter as run
 
 # Confirmed finish=length at 16384. The original generic ValueError is unclassified.
-LENGTH_RUNS = {
-    ("D12", "C_candidate", 1): 51955376783,
-    ("D12", "C_candidate", 2): 51955945895,
-    ("D12", "C_candidate", 3): 51956611999,
-}
+LENGTH_RUNS = run.LENGTH_RUNS
 
 
 def token_counts(usage):

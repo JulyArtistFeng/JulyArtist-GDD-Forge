@@ -32,7 +32,7 @@ def summarize(cases, keys, held, controls=False):
         "incomplete_started_or_held": [
             {"case": cid, "repetition": i, "missing": arms,
              "held_arms": [a for a in arms if (cid, i) in held
-                           and not (controls and cid == "D12" and a in run.ARMS[:2])]}
+                           and not (controls and cid == "D12" and (cid, a, i) not in run.LENGTH_RUNS)]}
             for (cid, i), arms in missing.items()
             if arms and (len(arms) < 3 or (cid, i) in held)
         ],
