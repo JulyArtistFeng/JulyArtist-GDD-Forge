@@ -31,7 +31,7 @@ def main():
     # Verify the candidate before reconstructing the v7.5 distribution.
     tutorial_delta = {
         "SKILL.md": ("a27a20132f0d3063052dfd104676939e46de52fcd3ba6bf18909086dfe5fa357", '3ac23523e4684ad7b6be24a006f3619232cf9265f9b6e0cb0ed2659f9fba8199'),
-        "references/iteration-guide.md": ("f271b2011942365fe4bf8162708d34624ac3212411d29c0ee017f5d5c9e2c9dc", 'b34cbe08cdc5cf5241c4f0eb21397b9f01196fff231a89168d6ab5fc951197fd'),
+        "references/iteration-guide.md": ("c750c34a27437dcbe32aed5cb62149a40b57b02a37b87d2c83a926004ab5b0f9", 'b34cbe08cdc5cf5241c4f0eb21397b9f01196fff231a89168d6ab5fc951197fd'),
         "references/75-tutorial.md": ("b6380ccd15c58a6513d98d0b23174c37bf95c228ab9de75a82855d0cfbf9f80e", None),
         "scripts/tutorial_layout.py": ("5b17d458fd1962bccbf0727f544db6aa709b0189f4c4d6a11ffd204ec4a870b9", None),
         "scripts/tests/test_tutorial_layout.py": ("253385a26d296de8085abe602b4a59ed35d0d80660ba742acd0426a75bd420ee", None),

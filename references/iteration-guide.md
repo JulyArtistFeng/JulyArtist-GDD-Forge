@@ -18,6 +18,8 @@ Find the approved rule and its consumers. Trace the old and proposed outcomes fr
 
 ## Make the design decision
 
+- 短篇完整策划须控制总字符数，含标题、标点和空格。用紧凑纯文本，每个必答主题一至两句，避免目录和重复总结。开头原样保留用户已批准的范围、首阶段承诺和未知条件。写一个资源冲突让玩家实际选择，说明代价、失败后的恢复动作和存档恢复状态。用可观察结果验收正常与异常路径。可选提案仅在末尾列出，不作为核心流程、依赖或验收的前提。
+
 - Preserve the player's intended experience and approved canon. Read relevant authoritative sources before editing. Flag conflicts, separate proposals from facts and mark untested tuning values [PH] with units and a way to test them.
 - When choices are delegated, decide. Make reasonable reversible assumptions and ask only about blocking gaps. Choose the method and form that best express the idea. Examples and templates are optional. Don't invent features to satisfy a checklist.
 - For open briefs, when the setting is open, compare a familiar premise with one from an unrelated domain. Prefer a setting whose physical rules change a player action. A genre reference alone leaves the setting open. Judge by what the player can do, notice or feel. A surprising approach, a familiar rule or removing a feature can each be right. Keep explicit classic rules intact.
@@ -76,15 +78,3 @@ For permanent event resolution, use the approved trigger, clear active effects a
 ## Report evidence in proportion to the request
 
 For substantial deliveries identify changed artifacts, decisions, checks and remaining gaps. Run applicable audits in `scripts/` using the README. Distinguish structural checks, paper simulations, visual studies, live captures and human trials. Claim only what the evidence supports.
-
-## Final check for short documents
-
-有字数上限时，按含标题、标点和换行的总字符数控制。短篇完整策划用紧凑纯文本，每个必答主题只写一句，不重复设定，不加封面、前言或结语。
-
-短文档最终输出时将硬约束放在第一行，原样保留用户声明的未知条件。可选内容只能出现在最后一行，禁止作为失败恢复、依赖或验收前提。建议格式如下，按任务填充，省略空项。
-范围：已批准内容、首阶段边界、未知条件。
-抉择：共享资源冲突与选择代价。
-恢复：失败触发、恢复操作和保留的数据。
-依赖：输入、处理和写回。
-验收：覆盖全部承诺的可操作步骤、读档前后对比与异常预期。
-可选：未批准内容，当前版本排除。
