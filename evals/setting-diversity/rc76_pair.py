@@ -11,7 +11,7 @@ TASKS = [
 
 def compare():
     source = r.read(r.EVAL / "rc76-context.json")
-    if r.sha(source) != "b39a4a428e0c928bd10496fe005d57a3f5bb990d8ca34d730066f51aa545fbc8":
+    if r.sha(source) != "331f051a449f7f70d6f226e83b8f1d8b10ebdcee4ebddaae7548b97382072d46":
         raise ValueError("Changed candidate inputs")
     versions = json.loads(source)
     seen = set()
