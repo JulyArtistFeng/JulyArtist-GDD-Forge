@@ -6,7 +6,7 @@ JulyArtist-GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设�
 
 [开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [模式测试](evals/README.md#design-mode-smoke-cases) · [历史评测](evals/REPORT-v6.8.0.md) · [English guide](#english-guide) · [MIT](LICENSE)
 
-## v7.6.0-rc.2 · 单关教学与规则验证
+## v7.6.0-rc.3 · 单关教学与规则验证
 
 只设计一个固定规则的教学关时，先确定教学动作，倒推终局，再回放一条合法解。单箱转向练习可用 `python scripts/tutorial_layout.py --build R U 2 2` 生成地图和解法。[单关指南](references/75-tutorial.md)包含检查已有地图的方法。完整试玩版仍需覆盖第一阶段。
 

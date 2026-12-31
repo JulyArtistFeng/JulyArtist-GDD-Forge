@@ -76,3 +76,12 @@ For permanent event resolution, use the approved trigger, clear active effects a
 ## Report evidence in proportion to the request
 
 For substantial deliveries identify changed artifacts, decisions, checks and remaining gaps. Run applicable audits in `scripts/` using the README. Distinguish structural checks, paper simulations, visual studies, live captures and human trials. Claim only what the evidence supports.
+
+## Final check for short documents
+
+有字数上限时，按含标题、标点和换行的总字符数控制。短篇完整策划用紧凑纯文本，每个必答主题只写一句，不重复设定，不加封面、前言或结语。除非另有格式要求，按以下五行组织，每行不超过总上限的六分之一。
+玩法与取舍：列清已批准的目标、玩家行动和冲突。
+失败与恢复：从同一初始状态写出失败后如何恢复。
+依赖：写明关键数据流和未知条件，不虚构工期。
+可选：未批准的机制只在此处出现，不进入必需依赖或验收。
+试玩与验收：写清首阶段全部已批准内容的通过条件、一次正常流程和一次边界检查。

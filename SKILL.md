@@ -3,7 +3,7 @@ name: gdd-forge
 description: "Design, revise and audit games and game design documents (GDDs). Use for original gameplay, balance, narrative scripts, visual and audio direction, production scope, developer handoff, playable reviews, playtest feedback, regressions and release readiness. Skip unrelated coding and isolated copy requests."
 ---
 
-# GDD Forge v7.6.0-rc.2
+# GDD Forge v7.6.0-rc.3
 
 Honor requested scope, language, length, format and project rules. Default to documents. Implement, install or change files only with authorization.
 
@@ -34,4 +34,6 @@ Default to Auto. Only explicit design preferences select modes. Quoted text and 
 - **Strict / 严谨**: Consult the applicable specialist sections. Check dependencies, boundary and failure cases, recovery and observable acceptance against the brief. Flag missing evidence. Keep creative options open.
 - **Auto / 智能调节**: Match depth to outcome and cost of error. Use Free to explore alternatives or express a mood, Balanced to choose or explain a playable rule, Strict to validate commitments, prevent data loss or deliver implementation-ready contracts. Route mixed goals separately. If unclear, start Balanced and tighten only where errors matter. Reassess on follow-ups. Brevity controls output length independently.
 
-Modes adjust optional process and verification depth. Always honor requested coverage, format, canon, authorization, required checks and evidence limits. Keep checks internal when output is constrained. Never imply a test ran without evidence.
+Always honor requested coverage, format, canon, authorization, required checks and evidence limits. Keep checks internal for constrained output. Never imply a test ran without evidence.
+
+只要求改后文案时，仅输出替换后的文字，禁止原文、箭头、引号和说明。
