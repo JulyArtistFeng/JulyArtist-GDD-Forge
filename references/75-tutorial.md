@@ -25,3 +25,5 @@ If tools are unavailable and this layout meets the brief, reuse the exact map an
 Here # is a wall, - floor, @ the player, $ a box and . the goal. U, D, L and R each move one square. Push right twice. Another right push hits the wall. Step down and right to stand below the box, then push up twice. A pull or diagonal step is illegal.
 
 To verify a supplied classic solution, run `python scripts/tutorial_layout.py --check level.md` on UTF-8 text with one fenced map and one solution line as above. A space also counts as floor, + as the player on a goal and * as a box on a goal. The tool checks a supplied path, including walls, boundaries and box collisions. It cannot establish optimality, overall difficulty or the absence of another solution. If the format is unsupported, trace it manually. Never silently change the rules to make a check pass.
+
+用户要求教学提示时，地图前必须写出教学提示，说明先直推、何时停下、如何绕到新站位。解法字母不能代替教学提示。
