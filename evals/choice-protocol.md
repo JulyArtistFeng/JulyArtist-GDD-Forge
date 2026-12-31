@@ -1,0 +1,3 @@
+# Paired utility regression
+
+Pinned v7.6 context, 12 fixed cases, one deterministic generation per arm, alternating order. Only the assisted arm receives computed data. Require 12/12 exact two-letter answers from the assisted arm, strict improvement in total correct answers and no formerly correct answer lost. Fail incomplete generations. Both actions must be legal, the two cost conditions known, and the objective fixed. This tests the benefit of supplied computation only. The caller supplies the numbers. No claim about automatic tool routing, creative quality or the historical v7.2 threshold.
