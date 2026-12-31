@@ -1,5 +1,7 @@
 ## Full GDD
 
+For a hard length limit, budget the entire response including headings, punctuation and spaces. Aim for three quarters of the limit on the first pass. Use compact plain text, combine related checks, remove repeated scope lists and verify the final length before sending. Keep every required topic. Under tight limits avoid introducing additional currencies, failure systems or other production obligations. Label new decisions as proposals.
+
 Write the design itself in the requested form. For existing games reconcile approved decisions and amendments first. Use these questions internally. Combine answers where natural. Preserve mystery in player-facing text while making rules clear to the team.
 
 1. Who plays, what should they feel and what do they do differently because of this premise? Show a tempting alternative, its cost and when a player would switch. Honor classic briefs. Give a concrete opening moment with input, feedback and the next decision.
@@ -16,14 +18,28 @@ Find the approved rule and its consumers. Trace the old and proposed outcomes fr
 
 ## Make the design decision
 
+- 短篇完整策划须控制总字符数，含标题、标点和空格。用紧凑纯文本，每个必答主题一至两句，避免目录和重复总结。开头原样保留用户已批准的范围、首阶段承诺和未知条件。写一个资源冲突让玩家实际选择，说明代价、失败后的恢复动作和存档恢复状态。用可观察结果验收正常与异常路径。可选提案仅在末尾列出，不作为核心流程、依赖或验收的前提。
+
 - Preserve the player's intended experience and approved canon. Read relevant authoritative sources before editing. Flag conflicts, separate proposals from facts and mark untested tuning values [PH] with units and a way to test them.
 - When choices are delegated, decide. Make reasonable reversible assumptions and ask only about blocking gaps. Choose the method and form that best express the idea. Examples and templates are optional. Don't invent features to satisfy a checklist.
 - For open briefs, when the setting is open, compare a familiar premise with one from an unrelated domain. Prefer a setting whose physical rules change a player action. A genre reference alone leaves the setting open. Judge by what the player can do, notice or feel. A surprising approach, a familiar rule or removing a feature can each be right. Keep explicit classic rules intact.
+- For open settings, test whether swapping names leaves the same first decision, resource pressure and recovery. If so, change one cause or constraint that alters play. Compare against supplied prior designs when available. Respect locked worlds and rules. Do not force a twist.
+- For consequential additions, separate approved scope, recommendations, deferred options and unknown capacity. Name the player benefit, displaced work and acceptance check. A brainstorm never changes the baseline by itself. Keep approved coverage when estimating a smaller first stage.
 - Match depth to the task. A concept can fit in one vivid moment. For a prototype, show a legal sequence of actions, consequences and a test that could overturn the idea. Before scaling content, prove one representative case. For development handoff, name the first playable slice and an observable pass/fail check. For production, specify dependencies, state ownership, recovery and acceptance.
 
 - Test explicit constraints against one valid case and a near miss before delivery. For “only when”, name the exact trigger and what stays unchanged without it. Check exceptions across movement, reset and reload when relevant.
 - Show how a signature feature changes a concrete decision. Compare the same situation with and without it. Preserve purely informational features when intended.
 - For a tunable core loop in a GDD, work one short trace from initial values through a threshold and its consequence. Give relevant units, both sides' limits, event order, recovery delays/rates and reset. Recompute the trace and check one boundary. Avoid inventing numbers for concept-only work.
+
+- 用户限制字数时，最终回答默认采用六个短段落，每段控制在字数上限的八分之一以内。不要标题页、Markdown 加粗、空行、备注或附录。第一句明确写出已批准的玩法、首阶段范围及工期等未知项。接着分别说明玩家的具体抉择、失败恢复、系统依赖、试玩验收，最后单列非必需提案。未指定的平台、团队、货币、剧情与功能不擅自添加。用户指定的格式优先。
+
+短篇交接示范（只借用结构，替换为用户项目事实）：
+范围：单机农场，首阶段两块田都可播种和收获，含本地存档。团队工期未知。
+抉择：最后一桶水给快成熟的小麦，还是救快枯萎的豆苗？前者提前回款，后者保住下季种子。
+恢复：缺水时停止生长，补水后从原进度继续。写盘失败保留上一份有效存档。
+依赖：地块状态驱动生长，收获写入库存，库存与地块同时保存。
+验收：两块田各完成一次种收到入库，重载后数量一致。重复点击收获不能重复入账。
+可选：仅记录用户提出且尚未批准的备选内容，明确它不影响首阶段验收。
 
 ## Consult by need
 

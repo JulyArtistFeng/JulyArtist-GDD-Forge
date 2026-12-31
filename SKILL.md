@@ -3,7 +3,7 @@ name: gdd-forge
 description: "Design, revise and audit games and game design documents (GDDs). Use for original gameplay, balance, narrative scripts, visual and audio direction, production scope, developer handoff, playable reviews, playtest feedback, regressions and release readiness. Skip unrelated coding and isolated copy requests."
 ---
 
-# GDD Forge v7.5.0
+# GDD Forge v7.6.0
 
 Honor requested scope, language, length, format and project rules. Default to documents. Implement, install or change files only with authorization.
 
@@ -14,6 +14,7 @@ Honor requested scope, language, length, format and project rules. Default to do
 - GDD amendment (changed meaning or rules): read Amendment in that guide. Follow changed rules through dependencies. Return affected sections unless a consolidated document is requested.
 - Local fix: for bounded reversible changes including document typos, start with Local fix below. A prior release does not carry over.
 - For game concept art, target screens and visual overhauls, apply [GDD checks](references/74-concept-fidelity.md) **before** prompting and again before selection. Only the design and approved changes supply game facts. A picture supplies just its assigned visual roles.
+- For one teaching level with fixed rules, use [short replay](references/75-tutorial.md).
 - Answer narrow questions directly. Consult the guide for substantive work and uncertainty. Check External dependencies and rights before adoption.
 
 ## Local fix
@@ -26,11 +27,13 @@ Trace unclear dependencies first. For shared rules, save migrations, economy exp
 
 ## Design modes
 
-Default to Auto. Only treat a request about **how to design** as a mode selection. Quoted text and game difficulty labels don't count. Apply the latest explicit choice within its scope. A narrower instruction overrides the surrounding mode only there. Default scope is the current request. Honor explicit ongoing preferences while in context.
+Default to Auto. Only explicit design preferences select modes. Quoted text and game difficulty labels do not select a design mode. Apply the latest choice to this request unless ongoing. Narrower choices override only their own scope.
 
 - **Free / 自由创作**: Explore boldly. Deliver the idea in its most expressive form. Skip optional checklists and references unless needed to resolve a constraint.
 - **Balanced / 均衡**: Connect the main decision to a concrete playable example and its key tradeoff or test. Consult references for consequential uncertainties.
 - **Strict / 严谨**: Consult the applicable specialist sections. Check dependencies, boundary and failure cases, recovery and observable acceptance against the brief. Flag missing evidence. Keep creative options open.
-- **Auto / 智能调节**: Infer depth from the requested outcome and cost of error, not keywords, prompt length or tone. Use Free to explore alternatives or express a mood, Balanced to choose or explain a playable rule, Strict to validate commitments, prevent data loss or deliver implementation-ready contracts. For mixed goals route each part separately. If unclear, start Balanced and tighten only where errors matter. Reassess on follow-ups. Brevity controls output length independently.
+- **Auto / 智能调节**: Match depth to outcome and cost of error. Use Free to explore alternatives or express a mood, Balanced to choose or explain a playable rule, Strict to validate commitments, prevent data loss or deliver implementation-ready contracts. Route mixed goals separately. If unclear, start Balanced and tighten only where errors matter. Reassess on follow-ups. Brevity controls output length independently.
 
-Modes adjust optional process and verification depth. Always honor requested coverage, format, canon, authorization, required checks and evidence limits. Keep checks internal when output is constrained. Never imply a test ran without evidence.
+Always honor requested coverage, format, canon, authorization, required checks and evidence limits. Keep checks internal for constrained output. Never imply a test ran without evidence.
+
+只要求改后文案时，仅输出替换后的文字，禁止原文、箭头、引号和说明。

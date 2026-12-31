@@ -28,6 +28,18 @@ def main():
             == read_json(ROOT / "evals/visual-snapshot.json")["skill"], "6.7.0 recorded source")
     # Validate the Stage 1 changes before replaying the prior distributions.
     files = skill_snapshot(ROOT)["files"]
+    # Verify v7.6.0 before reconstructing the v7.5 distribution.
+    tutorial_delta = {
+        "SKILL.md": ("f2b29f6dda91b0564dd0ed4a0d65ce4e34cfc1d74b9e5254bea3d186544d216d", '3ac23523e4684ad7b6be24a006f3619232cf9265f9b6e0cb0ed2659f9fba8199'),
+        "references/iteration-guide.md": ("e9fb97ce2fdb849c41959e05d5e5de60f1965fe124c0ff720be438e8a2f25a1d", 'b34cbe08cdc5cf5241c4f0eb21397b9f01196fff231a89168d6ab5fc951197fd'),
+        "references/75-tutorial.md": ("b6380ccd15c58a6513d98d0b23174c37bf95c228ab9de75a82855d0cfbf9f80e", None),
+        "scripts/tutorial_layout.py": ("5b17d458fd1962bccbf0727f544db6aa709b0189f4c4d6a11ffd204ec4a870b9", None),
+        "scripts/tests/test_tutorial_layout.py": ("253385a26d296de8085abe602b4a59ed35d0d80660ba742acd0426a75bd420ee", None),
+    }
+    for name, (active, prior_hash) in tutorial_delta.items():
+        require(files.pop(name) == active, "7.6.0 source " + name)
+        if prior_hash:
+            files[name] = prior_hash
     stage_changes = {
         "SKILL.md": (
             "3ac23523e4684ad7b6be24a006f3619232cf9265f9b6e0cb0ed2659f9fba8199",
