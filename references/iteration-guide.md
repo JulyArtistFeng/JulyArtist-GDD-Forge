@@ -33,6 +33,14 @@ Find the approved rule and its consumers. Trace the old and proposed outcomes fr
 
 - 用户限制字数时，最终回答默认采用六个短段落，每段控制在字数上限的八分之一以内。不要标题页、Markdown 加粗、空行、备注或附录。第一句明确写出已批准的玩法、首阶段范围及工期等未知项。接着分别说明玩家的具体抉择、失败恢复、系统依赖、试玩验收，最后单列非必需提案。未指定的平台、团队、货币、剧情与功能不擅自添加。用户指定的格式优先。
 
+短篇交接示范（只借用结构，替换为用户项目事实）：
+范围：单机农场，首阶段两块田都可播种和收获，含本地存档。团队工期未知。
+抉择：最后一桶水给快成熟的小麦，还是救快枯萎的豆苗？前者提前回款，后者保住下季种子。
+恢复：缺水时停止生长，补水后从原进度继续。写盘失败保留上一份有效存档。
+依赖：地块状态驱动生长，收获写入库存，库存与地块同时保存。
+验收：两块田各完成一次种收到入库，重载后数量一致。重复点击收获不能重复入账。
+可选：节日活动延期，不影响首阶段验收。
+
 ## Consult by need
 
 Start with the unresolved question. Use a heading search or bounded line read, then fetch only the relevant section. Reuse it. Expand for a missing dependency or required check, never just because a topic appears. If partial reads are unavailable, choose the narrowest relevant guide.
