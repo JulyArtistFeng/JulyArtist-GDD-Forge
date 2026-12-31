@@ -3,7 +3,7 @@ name: gdd-forge
 description: "Design, revise and audit games and game design documents (GDDs). Use for original gameplay, balance, narrative scripts, visual and audio direction, production scope, developer handoff, playable reviews, playtest feedback, regressions and release readiness. Skip unrelated coding and isolated copy requests."
 ---
 
-# GDD Forge v7.6.0-rc.3
+# GDD Forge v7.6.0
 
 Honor requested scope, language, length, format and project rules. Default to documents. Implement, install or change files only with authorization.
 
