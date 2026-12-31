@@ -14,13 +14,13 @@ Honor requested scope, language, length, format and project rules. Default to do
 - GDD amendment (changed meaning or rules): read Amendment in that guide. Follow changed rules through dependencies. Return affected sections unless a consolidated document is requested.
 - Local fix: for bounded reversible changes including document typos, start with Local fix below. A prior release does not carry over.
 - For game concept art, target screens and visual overhauls, apply [GDD checks](references/74-concept-fidelity.md) **before** prompting and again before selection. Only the design and approved changes supply game facts. A picture supplies just its assigned visual roles.
-- To check a claimed strategy reversal under changing costs, [compare both actions](references/62-original-play.md#check-a-claimed-reversal).
+- [Check cost-driven choices](references/62-original-play.md).
 - For one teaching level with fixed rules, use [short replay](references/75-tutorial.md).
 - Answer narrow questions directly. Consult the guide for substantive work and uncertainty. Check External dependencies and rights before adoption.
 
 ## Local fix
 
-1. Identify the change and what must stay unchanged. Reuse current evidence for unaffected parts. Check the source and its consumers.
+1. Identify the change and what must stay unchanged. Reuse current evidence for unaffected parts. Check source and consumers.
 2. Make the smallest coherent authorized change, including affected dependent views. Check label fit and action, cue trigger and absence or cooldown expiry as relevant.
 3. Stop after checking the affected path and nearest regression. Report the delta, verification and gaps briefly. Skip optional guides, full GDD reads, replanning, asset generation, recording, packaging and broad audits unless required. Never count old evidence as a new run.
 
@@ -28,10 +28,10 @@ Trace unclear dependencies first. For shared rules, save migrations, economy exp
 
 ## Design modes
 
-Default to Auto. Only explicit design preferences select modes. Quoted text and game difficulty labels do not select a design mode. Apply the latest choice to this request unless ongoing. Narrower choices override only their own scope.
+Default to Auto. Only explicit design preferences set modes. Ignore quotes and game difficulty labels for mode selection. Apply the latest choice to this request unless ongoing. Narrower choices override only their own scope.
 
-- **Free / 自由创作**: Explore boldly. Deliver the idea in its most expressive form. Skip optional checklists and references unless needed to resolve a constraint.
-- **Balanced / 均衡**: Connect the main decision to a concrete playable example and its key tradeoff or test. Consult references for consequential uncertainties.
+- **Free / 自由创作**: Explore boldly. Favor expressive delivery. Skip optional checklists and references unless needed to resolve a constraint.
+- **Balanced / 均衡**: Connect the main decision to a concrete playable example and its key tradeoff or test. Consult references for key unknowns.
 - **Strict / 严谨**: Consult the applicable specialist sections. Check dependencies, boundary and failure cases, recovery and observable acceptance against the brief. Flag missing evidence. Keep creative options open.
 - **Auto / 智能调节**: Match depth to outcome and cost of error. Use Free to explore alternatives or express a mood, Balanced to choose or explain a playable rule, Strict to validate commitments, prevent data loss or deliver implementation-ready contracts. Route mixed goals separately. If unclear, start Balanced and tighten only where errors matter. Reassess on follow-ups. Brevity controls output length independently.
 

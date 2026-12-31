@@ -29,7 +29,7 @@ def main():
     # Validate the Stage 1 changes before replaying the prior distributions.
     files = skill_snapshot(ROOT)["files"]
     choice_delta = {
-        "SKILL.md": ("43841af17fccf4adfa20469dabdf222b6cfe95c298b55f85f50f548fc198486f", 'f2b29f6dda91b0564dd0ed4a0d65ce4e34cfc1d74b9e5254bea3d186544d216d'),
+        "SKILL.md": ("65a072febda089bb632a7b9196810b135a5709981841cf3465a6b8d18f14b7a2", 'f2b29f6dda91b0564dd0ed4a0d65ce4e34cfc1d74b9e5254bea3d186544d216d'),
         "references/62-original-play.md": ("7e40bc49131c326d1837dded1ecb1413c11f85667b4c59d4e029af8392c00ec6", 'be22513da439864ce2d083d7c04ca04c521780faabf88b21b4504fe46d042986'),
         "references/iteration-guide.md": ("a57163aa296d7b5cc63ffc1d859e3b628020bb1238011c725a5f3808b1d29f11", 'e9fb97ce2fdb849c41959e05d5e5de60f1965fe124c0ff720be438e8a2f25a1d'),
         "scripts/choice_check.py": ("312e4a3e46541cb1d4ee0ddfbb454d73da5d17d597c27a051141fe4bceb88334", None),
