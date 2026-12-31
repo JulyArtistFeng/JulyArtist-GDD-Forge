@@ -31,6 +31,8 @@ Find the approved rule and its consumers. Trace the old and proposed outcomes fr
 - Show how a signature feature changes a concrete decision. Compare the same situation with and without it. Preserve purely informational features when intended.
 - For a tunable core loop in a GDD, work one short trace from initial values through a threshold and its consequence. Give relevant units, both sides' limits, event order, recovery delays/rates and reset. Recompute the trace and check one boundary. Avoid inventing numbers for concept-only work.
 
+- 用户限制字数时，最终回答默认采用六个短段落，每段控制在字数上限的八分之一以内。不要标题页、Markdown 加粗、空行、备注或附录。第一句明确写出已批准的玩法、首阶段范围及工期等未知项。接着分别说明玩家的具体抉择、失败恢复、系统依赖、试玩验收，最后单列非必需提案。未指定的平台、团队、货币、剧情与功能不擅自添加。用户指定的格式优先。
+
 ## Consult by need
 
 Start with the unresolved question. Use a heading search or bounded line read, then fetch only the relevant section. Reuse it. Expand for a missing dependency or required check, never just because a topic appears. If partial reads are unavailable, choose the narrowest relevant guide.
