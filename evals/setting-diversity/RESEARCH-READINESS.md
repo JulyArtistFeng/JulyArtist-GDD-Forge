@@ -2,6 +2,10 @@
 
 **Supplemental coverage update** — [Run 52951295593](https://github.com/JulyArtistFeng/JulyArtist-GDD-Forge/actions/runs/52951295593) returned five complete D12 responses (B repeats 1–2 and C repeats 1–3) after a gateway failure in run 52950720849. All five stopped normally under the original 16,384-token ceiling. The frozen ledger remains 238/243. The separate supplement brings verified coverage to 243/243 across 81 blocks. Run python evals/setting-diversity/test_research.py to check both datasets. Coverage does not imply quality approval. [Model blind review](MODEL-BLIND-REVIEW.md) finished. The held-out improvement gate failed. Human review remains separate and pending.
 
+### Independent human review
+
+Run python evals/setting-diversity/human_review.py OUTSIDE_REPOSITORY in the repository root with a new destination. Give each reviewer only their own ZIP. Keep both private JSON mappings with the custodian. Each reviewer sees each arm in each position once per case across the three repeats. Every item changes position between reviewers. Lock independent scores before comparison and development before held-out. Preserve both sets of evidence and disagreements. This packet does not change the model-only decision.
+
 ### Original checkpoint
 
 **Status: NOT READY FOR RELEASE — experimental branch only.**

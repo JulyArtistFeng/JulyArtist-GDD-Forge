@@ -290,6 +290,39 @@ class ResearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             run.validate(rows)
 
+    def test_human_kits(self):
+        import csv
+        from zipfile import ZipFile
+        from human_review import build
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "kits"
+            build(folder)
+            positions = {}
+            for reviewer in (1, 2):
+                key = json.loads((folder / f"private-{reviewer}.json").read_text())
+                self.assertEqual(len(key), 243)
+                with ZipFile(folder / f"reviewer-{reviewer}.zip") as z:
+                    self.assertEqual(len(z.namelist()), 249)
+                    self.assertFalse(any("private" in f for f in z.namelist()))
+                    for prefix, n in (("1-development", 144), ("2-held-out", 99)):
+                        def table(name):
+                            return list(csv.DictReader(z.read(f"{prefix}/{name}.csv")
+                                                       .decode("utf-8-sig").splitlines()))
+                        ids = {r["id"] for r in table("scores")}
+                        self.assertEqual(len(ids), n)
+                        groups = table("compare")
+                        self.assertEqual(len(groups), n // 3)
+                        self.assertEqual({r[k] for k in "XYZ" for r in groups}, ids)
+                        for group in groups:
+                            self.assertEqual(len({tuple(key[group[k]][:2]) for k in "XYZ"}), 1)
+                            for k in "XYZ":
+                                rid = group[k]
+                                self.assertIn(f"{prefix}/answers/{rid}.txt", z.namelist())
+                                item = tuple(key[rid][:3])
+                                if reviewer == 2:
+                                    self.assertNotEqual(positions[item], k)
+                                positions[item] = k
+
     def test_checkpoint(self):
         path = run.OUT / "matched-16k.jsonl"
         if path.exists():
