@@ -1,6 +1,6 @@
 # Changelog
 
-## v7.6.0-rc.1 · 单关教学与规则验证
+## v7.6.0-rc.2 · 单关教学与规则验证
 
 只设计一个固定规则的教学关时，先确定教学动作，倒推终局，再回放一条合法解。单箱转向练习可用 `python scripts/tutorial_layout.py --build R U 2 2` 生成地图和解法。[单关指南](references/75-tutorial.md)包含检查已有地图的方法。完整试玩版仍需覆盖第一阶段。
 

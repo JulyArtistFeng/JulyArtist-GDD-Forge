@@ -30,9 +30,9 @@ def main():
     files = skill_snapshot(ROOT)["files"]
     # Verify the candidate before reconstructing the v7.5 distribution.
     tutorial_delta = {
-        "SKILL.md": ("113e730f88ec160009866467a60f2a045c45cb4a2fc72f64b99ec8c027c350bd", '3ac23523e4684ad7b6be24a006f3619232cf9265f9b6e0cb0ed2659f9fba8199'),
-        "references/iteration-guide.md": ("54ef9e365d0bdaec9fb10e5e1b8746366e60e33244b1e0d567d5baa729f66e86", 'b34cbe08cdc5cf5241c4f0eb21397b9f01196fff231a89168d6ab5fc951197fd'),
-        "references/75-tutorial.md": ("fea65aa7196781ba264b644bcacfea899c4679bf12f218db9c04f705de32b4d5", None),
+        "SKILL.md": ("25820ceffc7a029f65995c8e3238fa790f1b578d9c1eef7b4b3368552aff57ad", '3ac23523e4684ad7b6be24a006f3619232cf9265f9b6e0cb0ed2659f9fba8199'),
+        "references/iteration-guide.md": ("311e962fa9ba8b8d0707d4bb41dd5e7c4ca5901976ef2ae6d1c70d30abe51e35", 'b34cbe08cdc5cf5241c4f0eb21397b9f01196fff231a89168d6ab5fc951197fd'),
+        "references/75-tutorial.md": ("fc93881c9cc63ee4bf740d0a86fa568618e085ed6b20a9eb4dd29e964927024b", None),
         "scripts/tutorial_layout.py": ("5b17d458fd1962bccbf0727f544db6aa709b0189f4c4d6a11ffd204ec4a870b9", None),
         "scripts/tests/test_tutorial_layout.py": ("253385a26d296de8085abe602b4a59ed35d0d80660ba742acd0426a75bd420ee", None),
     }

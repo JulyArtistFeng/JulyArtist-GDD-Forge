@@ -20,6 +20,8 @@ For an unconstrained single-box lesson with one turn, choose two perpendicular d
 ```
 解法：RRDRUU
 
+If tools are unavailable and this layout meets the brief, reuse the exact map and RRDRUU above. Copy the six rows verbatim, including the text fence and all floor cells. Translate the cues as needed. Do not enlarge or redraw the map. A request for a new layout or different dimensions takes precedence.
+
 Here # is a wall, - floor, @ the player, $ a box and . the goal. U, D, L and R each move one square. Push right twice. Another right push hits the wall. Step down and right to stand below the box, then push up twice. A pull or diagonal step is illegal.
 
 To verify a supplied classic solution, run `python scripts/tutorial_layout.py --check level.md` on UTF-8 text with one fenced map and one solution line as above. A space also counts as floor, + as the player on a goal and * as a box on a goal. The tool checks a supplied path, including walls, boundaries and box collisions. It cannot establish optimality, overall difficulty or the absence of another solution. If the format is unsupported, trace it manually. Never silently change the rules to make a check pass.

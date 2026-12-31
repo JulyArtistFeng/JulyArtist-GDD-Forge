@@ -1,5 +1,7 @@
 ## Full GDD
 
+For a hard length limit, budget the entire response including headings, punctuation and spaces. Aim for three quarters of the limit on the first pass. Use compact plain text, combine related checks, remove repeated scope lists and verify the final length before sending. Keep every required topic. Under tight limits avoid introducing additional currencies, failure systems or other production obligations. Label new decisions as proposals.
+
 Write the design itself in the requested form. For existing games reconcile approved decisions and amendments first. Use these questions internally. Combine answers where natural. Preserve mystery in player-facing text while making rules clear to the team.
 
 1. Who plays, what should they feel and what do they do differently because of this premise? Show a tempting alternative, its cost and when a player would switch. Honor classic briefs. Give a concrete opening moment with input, feedback and the next decision.
