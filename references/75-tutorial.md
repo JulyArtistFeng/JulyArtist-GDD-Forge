@@ -10,6 +10,16 @@ Use this path when the deliverable is one lesson. Keep the requested mechanics, 
 
 For an unconstrained single-box lesson with one turn, choose two perpendicular directions and one to four pushes per leg. From the Skill directory run `python scripts/tutorial_layout.py --build R U 2 2`. The [helper](../scripts/tutorial_layout.py) constructs a rectangular room and checks the returned path. Its limits apply only to this generator. Preserve supplied layouts and other rules.
 
+Here # is a wall, - floor, @ the player, $ a box and . the goal. U, D, L and R each move one square. Push right twice. Another right push hits the wall. Step down and right to stand below the box, then push up twice. A pull or diagonal step is illegal.
+
+To verify a supplied classic solution, run `python scripts/tutorial_layout.py --check level.md` on UTF-8 text with one fenced map and one solution line as below. A space also counts as floor, + as the player on a goal and * as a box on a goal. The tool checks a supplied path, including walls, boundaries and box collisions. It cannot establish optimality, overall difficulty or the absence of another solution. If the format is unsupported, trace it manually. Never silently change the rules to make a check pass.
+
+用户要求教学提示时，地图前必须写出教学提示，说明先直推、何时停下、如何绕到新站位。解法字母不能代替教学提示。
+
+当上面的示例满足要求时，默认直接按下列完整格式答复，保留代码围栏和教学提示，按用户语言翻译文字。没有运行工具时不得声称实测。
+
+教学提示：先向右推两格，碰到右墙就停。向下走一步，再向右一步绕到箱子下方，向上推两格到目标。
+
 ```text
 ######
 #---.#
@@ -19,11 +29,3 @@ For an unconstrained single-box lesson with one turn, choose two perpendicular d
 ######
 ```
 解法：RRDRUU
-
-If tools are unavailable and this layout meets the brief, reuse the exact map and RRDRUU above. Copy the six rows verbatim, including the text fence and all floor cells. Translate the cues as needed. Do not enlarge or redraw the map. A request for a new layout or different dimensions takes precedence.
-
-Here # is a wall, - floor, @ the player, $ a box and . the goal. U, D, L and R each move one square. Push right twice. Another right push hits the wall. Step down and right to stand below the box, then push up twice. A pull or diagonal step is illegal.
-
-To verify a supplied classic solution, run `python scripts/tutorial_layout.py --check level.md` on UTF-8 text with one fenced map and one solution line as above. A space also counts as floor, + as the player on a goal and * as a box on a goal. The tool checks a supplied path, including walls, boundaries and box collisions. It cannot establish optimality, overall difficulty or the absence of another solution. If the format is unsupported, trace it manually. Never silently change the rules to make a check pass.
-
-用户要求教学提示时，地图前必须写出教学提示，说明先直推、何时停下、如何绕到新站位。解法字母不能代替教学提示。
