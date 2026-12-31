@@ -179,6 +179,38 @@ class ResearchTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "overlaps"):
                 report([])
 
+    def test_all_tutorial_layouts(self):
+        from tutorial_layout import construct, replay
+        layouts = set()
+        for first in "UDLR":
+            for turn in "LR" if first in "UD" else "UD":
+                for a in range(1, 5):
+                    for b in range(1, 5):
+                        text = construct(first, turn, a, b)
+                        self.assertEqual(replay(text), "solved")
+                        rows = text.splitlines()[1:-2]
+                        self.assertEqual(len(set(map(len, rows))), 1)
+                        self.assertEqual(text.split("：")[-1].count(first), a + 1)
+                        self.assertEqual(text.split("：")[-1].count(turn), b)
+                        layouts.add(text)
+        self.assertEqual(len(layouts), 128)
+        for args in [("R", "L", 2, 1), ("U", "U", 1, 2), ("D", "R", 0, 1),
+                     ("U", "L", True, 2), ("L", "D", 1, 5)]:
+            with self.assertRaises(ValueError):
+                construct(*args)
+
+    def test_layout_probe_no_substitution(self):
+        import tutorial_layout as layout
+        raw = json.dumps(dict(first="D", turn="L", a=2, b=1, hints=["直推", "绕到右侧", "向左推"]))
+        self.assertEqual(layout.replay(layout.render_plan(raw)), "solved")
+        for answers, code in [([raw]*3, 0), ([raw, "invalid", raw], 2)]:
+            replies = [{"id": str(i), "model": run.MODEL,
+                        "usage": {"cost": 0, "completion_tokens": 100},
+                        "choices": [{"finish_reason": "stop", "message": {"content": text}}]}
+                       for i, text in enumerate(answers)]
+            with patch.object(run, "request", side_effect=replies), redirect_stdout(io.StringIO()):
+                self.assertEqual(layout.probe(), code)
+
     def test_tutorial_replay(self):
         from tutorial_probe import replay
         def check(grid, moves):

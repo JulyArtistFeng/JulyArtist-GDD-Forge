@@ -264,6 +264,11 @@ def main() -> int:
     output = OUT / "matched-16k.jsonl"
     rows = load_rows(output) if output.exists() else []
     completed = validate(rows)
+    if push_message().startswith("[D12-layout] "):
+        if args.limit < 3 or os.getenv("GITHUB_RUN_ATTEMPT", "1") != "1":
+            return 2
+        from tutorial_layout import probe
+        return probe()
     cases = json.loads(read(SUITE))["cases"]
     if controls_requested():
         if os.getenv("GITHUB_RUN_ATTEMPT", "1") != "1":
