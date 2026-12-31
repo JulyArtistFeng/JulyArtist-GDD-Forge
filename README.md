@@ -6,6 +6,12 @@ JulyArtist-GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设�
 
 [开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [模式测试](evals/README.md#design-mode-smoke-cases) · [历史评测](evals/REPORT-v6.8.0.md) · [English guide](#english-guide) · [MIT](LICENSE)
 
+## v7.6.0-rc.1 · 单关教学与规则验证
+
+只设计一个固定规则的教学关时，先确定教学动作，倒推终局，再回放一条合法解。单箱转向练习可用 `python scripts/tutorial_layout.py --build R U 2 2` 生成地图和解法。[单关指南](references/75-tutorial.md)包含检查已有地图的方法。完整试玩版仍需覆盖第一阶段。
+
+开放创意增加场景替换检查，观察玩家决策是否随设定改变。制作规划区分已批准范围、建议、延后项和未知产能。此候选版尚未完成独立盲评。
+
 ## v7.5.0 · 试玩版就是完整第一阶段
 
 [划分开发阶段](references/57-scope-and-ai-deliverability-management.md)时，可以适当减轻第一阶段的工作量，让玩家更早看到初期成果。例如先做一条能接单、运货、结算、再玩的航线，把其他航线排到后续阶段。估算时计入美术、声音、存档和测试，保留完整玩法与质量要求。
