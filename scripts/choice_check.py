@@ -22,6 +22,11 @@ def check(actions, costs, minimize=False):
     return dict(rows=rows, reversal={r["winner"] for r in rows} == {"A", "B"})
 
 
+def letters(result):
+    return "".join("T" if row["winner"] == "tie" else row["winner"]
+                   for row in result["rows"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("a", "b"):
@@ -30,9 +35,12 @@ def main():
     parser.add_argument("--costs", type=int, nargs=2, required=True)
     parser.add_argument("--minimize", action="store_true",
                         help="Minimize base plus cost instead of maximizing net return")
+    parser.add_argument("--letters", action="store_true",
+                        help="Print one A, B or T (tie) per cost, in input order")
     args = parser.parse_args()
     try:
-        print(json.dumps(check([args.a, args.b], args.costs, args.minimize)))
+        result = check([args.a, args.b], args.costs, args.minimize)
+        print(letters(result) if args.letters else json.dumps(result))
     except ValueError as error:
         parser.error(str(error))
 

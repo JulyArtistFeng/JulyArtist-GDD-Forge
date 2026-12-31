@@ -3,7 +3,7 @@ name: gdd-forge
 description: "Design, revise and audit games and game design documents (GDDs). Use for original gameplay, balance, narrative scripts, visual and audio direction, production scope, developer handoff, playable reviews, playtest feedback, regressions and release readiness. Skip unrelated coding and isolated copy requests."
 ---
 
-# GDD Forge v7.6.0
+# GDD Forge v7.7.0
 
 Honor requested scope, language, length, format and project rules. Default to documents. Implement, install or change files only with authorization.
 
@@ -14,6 +14,7 @@ Honor requested scope, language, length, format and project rules. Default to do
 - GDD amendment (changed meaning or rules): read Amendment in that guide. Follow changed rules through dependencies. Return affected sections unless a consolidated document is requested.
 - Local fix: for bounded reversible changes including document typos, start with Local fix below. A prior release does not carry over.
 - For game concept art, target screens and visual overhauls, apply [GDD checks](references/74-concept-fidelity.md) **before** prompting and again before selection. Only the design and approved changes supply game facts. A picture supplies just its assigned visual roles.
+- To check a claimed strategy reversal under changing costs, [compare both actions](references/62-original-play.md#check-a-claimed-reversal).
 - For one teaching level with fixed rules, use [short replay](references/75-tutorial.md).
 - Answer narrow questions directly. Consult the guide for substantive work and uncertainty. Check External dependencies and rights before adoption.
 

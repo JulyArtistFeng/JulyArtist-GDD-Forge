@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.choice_check import check
+from scripts.choice_check import check, letters
 
 # Fixed before collection. Include ties, unchanged preferences and reversed order.
 CASES = [
@@ -26,13 +26,15 @@ CASES = [
 ]
 
 
-def collect():
+def collect(cases, output, direct=False):
     client = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     def read(path):
         return subprocess.check_output(["git", "show", "21819dc:" + path], cwd=ROOT).decode()
     system = read("SKILL.md") + "\n" + read("references/62-original-play.md")
-    with (ROOT / "evals/choice-results.jsonl").open("x", encoding="utf8") as out:
-        for i, (scene, a, b, c, d, x, y, expected) in enumerate(CASES):
+    candidate = "\n".join((ROOT / path).read_text(encoding="utf8")
+                          for path in ("SKILL.md", "references/62-original-play.md"))
+    with Path(output).open("x", encoding="utf8") as out:
+        for i, (scene, a, b, c, d, x, y, expected) in enumerate(cases):
             rule = "最小化总耗费，基础值加上" if i >= 6 else "最大化净收益，基础值减去"
             task = (f"核验游戏里的{scene}。两种行动都合法，{rule}暴露量乘单位成本。"
                     f"A基础值{a}暴露量{b}，B基础值{c}暴露量{d}。两个已知单位成本依次为{x}和{y}。"
@@ -41,7 +43,11 @@ def collect():
             assert "".join("T" if row["winner"] == "tie" else row["winner"] for row in result["rows"]) == expected
             for arm in (["base","tool"] if i%2==0 else ["tool","base"]):
                 extra = "" if arm == "base" else "\n已核算的工具输出 " + json.dumps(result)
-                payload = dict(messages=[dict(role="system",content=system+extra),dict(role="user",content=task)],
+                messages = [dict(role="system", content=system+extra), dict(role="user", content=task)]
+                if direct and arm == "tool":
+                    messages = [dict(role="system", content=candidate), dict(role="user", content=task),
+                                dict(role="user", content="choice_check.py --letters 的标准输出如下，请原样返回。\n" + letters(result))]
+                payload = dict(messages=messages,
                                temperature=0, seed=761, max_tokens=48, chat_template_kwargs={"enable_thinking":False})
                 req = urllib.request.Request("http://127.0.0.1:18765/v1/chat/completions",
                                              json.dumps(payload).encode(), {"Content-Type":"application/json"})
@@ -53,4 +59,11 @@ def collect():
 
 
 if __name__ == "__main__":
-    collect()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("output")
+    parser.add_argument("--direct", action="store_true")
+    parser.add_argument("--fresh", action="store_true")
+    args = parser.parse_args()
+    from replay_choice import FRESH
+    collect(FRESH if args.fresh else CASES, args.output, args.direct)
