@@ -284,6 +284,12 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual(run.main(), 2)
             send.assert_not_called()
 
+    def test_supplement(self):
+        rows = run.validate_supplement()
+        self.assertEqual(len(rows), 243)
+        with self.assertRaises(ValueError):
+            run.validate(rows)
+
     def test_checkpoint(self):
         path = run.OUT / "matched-16k.jsonl"
         if path.exists():

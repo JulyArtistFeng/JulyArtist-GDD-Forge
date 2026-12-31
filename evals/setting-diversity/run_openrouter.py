@@ -165,6 +165,26 @@ LENGTH_RUNS = {
 
 
 def validate(rows, pilot=False):
+    return _validate(rows, pilot, False)
+
+
+def validate_supplement():
+    original = load_rows(OUT / "matched-16k.jsonl")
+    extra = load_rows(OUT / "supplement-52951295593.jsonl")
+    if len(validate(original)) != 238 or len(extra) != 5:
+        raise ValueError("Unexpected sample counts")
+    for row in extra:
+        key = row["case_id"], row["arm"], row["sample_index"]
+        if (key not in LENGTH_RUNS or row["original_failure_run"] != LENGTH_RUNS[key]
+                or row["run"] != "52951295593" or row["supplemental_attempt"] not in (2, 3)):
+            raise ValueError("Unexpected supplemental source")
+    combined = original + extra
+    if len(_validate(combined, False, True)) != 243:
+        raise ValueError("Incomplete supplemental dataset")
+    return combined
+
+
+def _validate(rows, pilot, supplemental):
     cases = {c["id"]: c for c in json.loads(read(SUITE))["cases"]}
     if snapshot_now() != FROZEN or len(cases) != 27:
         raise ValueError("Frozen source changed")
@@ -192,7 +212,7 @@ def validate(rows, pilot=False):
                 or type(usage.get("completion_tokens")) is not int
                 or not 0 < usage["completion_tokens"] <= cap):
             raise ValueError(f"Invalid evidence {key}")
-        if not pilot and key in LENGTH_RUNS:
+        if not pilot and not supplemental and key in LENGTH_RUNS:
             raise ValueError("D12 recorded length stops cannot be replaced in the original run")
         if not pilot and (r.get("finish_reason") != "stop" or usage["completion_tokens"] >= cap):
             raise ValueError(f"Unconfirmed or truncated completion {key}")
@@ -264,11 +284,9 @@ def main() -> int:
     output = OUT / "matched-16k.jsonl"
     rows = load_rows(output) if output.exists() else []
     completed = validate(rows)
-    if push_message().startswith("[supplement-243] "):
-        if args.limit < 15 or os.getenv("GITHUB_RUN_ATTEMPT", "1") != "1":
-            return 2
-        from supplement import collect
-        return collect(rows)
+    if push_message().startswith(("[verify-243] ", "[supplement-243] ")):
+        print(f"Original {len(completed)}/243, with separate supplement {len(validate_supplement())}/243")
+        return 0
     if push_message().startswith("[RC76-pair] "):
         if args.limit < 6 or os.getenv("GITHUB_RUN_ATTEMPT", "1") != "1":
             return 2
