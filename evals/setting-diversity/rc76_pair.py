@@ -26,6 +26,14 @@ def compare():
                 system += "\n" + files.get("references/75-tutorial.md", "")
             messages = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
             result = r.request(r.MODEL, messages, 0.7, r.BUDGET)
+            if isinstance(result, dict) and "error" in result:
+                error = result["error"]
+                code = error.get("code") if isinstance(error, dict) else None
+                print("provider error", task, code if type(code) is int else "unknown", flush=True)
+                if code == 429 or any(k in result for k in ("usage","choices","id")):
+                    return 2
+                failures += 1
+                continue
             try:
                 answer = r.parse_response(result, seen)
             except r.LengthStop:
