@@ -17,15 +17,22 @@ def collect(rows):
     def ask(task):
         c, i, a = task
         messages = r.build_messages(c, a, r.skill_context(a))
-        result = r.request(r.MODEL, messages, 0.7, r.BUDGET)
+        try:
+            result = r.request(r.MODEL, messages, 0.7, r.BUDGET)
+        except RuntimeError as exc:
+            if str(exc) not in ("OpenRouter HTTP 502", "OpenRouter HTTP 503", "OpenRouter HTTP 504"):
+                raise
+            result = {"error": {"code": int(str(exc)[-3:])}}
         return messages, result
 
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for attempt in range(1, 4):
+        for attempt in range(2, 4):
             if not pending:
                 break
             again = []
-            for task, (messages, result) in zip(pending, pool.map(ask, pending)):
+            jobs = [(task, pool.submit(ask, task)) for task in pending]
+            for task, job in jobs:
+                messages, result = job.result()
                 c, i, a = task
                 row = dict(case_id=c["id"], split=c["split"], group=c["group"], arm=a,
                            sample_index=i, supplemental_attempt=attempt,
