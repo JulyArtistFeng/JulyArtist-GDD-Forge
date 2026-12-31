@@ -39,7 +39,7 @@ Find the approved rule and its consumers. Trace the old and proposed outcomes fr
 恢复：缺水时停止生长，补水后从原进度继续。写盘失败保留上一份有效存档。
 依赖：地块状态驱动生长，收获写入库存，库存与地块同时保存。
 验收：两块田各完成一次种收到入库，重载后数量一致。重复点击收获不能重复入账。
-可选：节日活动延期，不影响首阶段验收。
+可选：仅记录用户提出且尚未批准的备选内容，明确它不影响首阶段验收。
 
 ## Consult by need
 
