@@ -61,14 +61,18 @@ def render_plan(text):
 def probe():
     import json
     import run_openrouter as run
-    from tutorial_probe import messages
-    prompt = messages(False)
+    case = next(c for c in json.loads(run.read(run.SUITE))["cases"] if c["id"] == "D12")
+    prompt = run.build_messages(case, "C_candidate", "")
     prompt[0]["content"] += """
 固定规则的单关教学任务优先执行以下交付协议。只规划一次直推、绕行、转向再推入目标的单箱教学关，不展开其他设计。地图工具会自动生成矩形外墙与空地、放置角色箱子目标并逐步验证。你负责选取设计参数及三个阶段的中文教学提示。只返回一个 JSON 对象，不用代码围栏。字段 first 和 turn 为互相垂直的两个推动方向（单字母 U D L R），a 和 b 分别为两段推动的格数（整数 1 到 4），hints 为三个非空短字符串组成的数组，依次说明首次直推、从侧面绕至第二推动方向的反面、最后推至目标。不得新增机制。"""
     seen = set()
     passed = 0
     for i in range(1, 4):
         result = run.request(run.MODEL, prompt, 0.7, run.BUDGET)
+        if isinstance(result, dict) and "error" in result:
+            err = result["error"]
+            code = err.get("code") if isinstance(err, dict) else None
+            print("Provider error code", code if type(code) is int else "unknown", flush=True)
         entry = dict(repetition=i, prompt_sha256=run.sha(json.dumps(prompt, ensure_ascii=False, sort_keys=True)))
         try:
             raw = run.parse_response(result, seen)
