@@ -32,14 +32,24 @@ def replay(cases):
     print(f"CLI exact answers {len(cases)}/{len(cases)}")
 
 
-if __name__ == "__main__":
-    for cases in (CASES, FRESH):
-        replay(cases)
-    path = ROOT / "evals/choice-results.jsonl"
+def scores(name, cases):
+    path = ROOT / f"evals/choice-{name}.jsonl"
     rows = [json.loads(line) for line in path.read_text(encoding="utf8").splitlines()]
     if len(rows) != 24 or {(r["arm"], r["case"]) for r in rows} != {
             (arm, i) for arm in ("base", "tool") for i in range(12)}:
         raise ValueError("Incomplete model trial")
-    for arm in ("base", "tool"):
-        print(arm, sum(r["answer"] == CASES[r["case"]][-1] and r["finish"] == "stop"
-                       for r in rows if r["arm"] == arm), "/12")
+    if any(r["finish"] != "stop" for r in rows):
+        raise ValueError("Unfinished model reply")
+    counts = [sum(r["answer"] == cases[r["case"]][-1] for r in rows if r["arm"] == arm)
+              for arm in ("base", "tool")]
+    print(name, counts)
+    return counts
+
+
+if __name__ == "__main__":
+    scores("results", CASES)
+    for name, cases in (("direct", CASES), ("fresh", FRESH)):
+        replay(cases)
+        base, tool = scores(name, cases)
+        if tool != len(cases) or tool <= base:
+            raise ValueError("Direct output regression")

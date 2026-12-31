@@ -6,6 +6,10 @@ JulyArtist-GDD-Forge 是贯穿创意、设计、开发与试玩的 AI 游戏设�
 
 [开始使用](SKILL.md) · [本版变化](CHANGELOG.md) · [模式测试](evals/README.md#design-mode-smoke-cases) · [历史评测](evals/REPORT-v6.8.0.md) · [English guide](#english-guide) · [MIT](LICENSE)
 
+## v7.7.0 · 核验玩家何时会改变选择
+
+走冰面近路还是绕行公路？先固定两条路线的收益和暴露时间，只改变玩家出发前能看到的风力。用 [双行动核验](references/62-original-play.md#check-a-claimed-reversal) 分别算出两条路线在两种风力下的结果，区分真正的选择反转、平手和收益差缩小。仅适用于两个合法行动和已知线性成本。[复测记录与适用范围](evals/REPORT-v7.7.0.md)
+
 ## v7.6.0 · 单关教学与规则验证
 
 只设计一个固定规则的教学关时，先确定教学动作，倒推终局，再回放一条合法解。单箱转向练习可用 `python scripts/tutorial_layout.py --build R U 2 2` 生成地图和解法。[单关指南](references/75-tutorial.md)包含检查已有地图的方法。完整试玩版仍需覆盖第一阶段。

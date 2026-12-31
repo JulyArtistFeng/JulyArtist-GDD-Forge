@@ -40,3 +40,7 @@ class ChoiceTests(unittest.TestCase):
         args = [sys.executable, str(SCRIPT), "--letters", "--a", "9", "1", "--b",
                 "3", "3", "--costs", "3", "4", "--minimize"]
         self.assertEqual(subprocess.check_output(args, text=True), "TA\n")
+
+    def test_recorded_delivery(self):
+        replay = SCRIPT.parents[1] / "evals/replay_choice.py"
+        subprocess.run([sys.executable, str(replay)], check=True, capture_output=True)

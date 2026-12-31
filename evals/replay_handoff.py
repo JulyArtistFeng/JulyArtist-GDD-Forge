@@ -33,7 +33,7 @@ def main():
         "references/62-original-play.md": ("7e40bc49131c326d1837dded1ecb1413c11f85667b4c59d4e029af8392c00ec6", 'be22513da439864ce2d083d7c04ca04c521780faabf88b21b4504fe46d042986'),
         "references/iteration-guide.md": ("a57163aa296d7b5cc63ffc1d859e3b628020bb1238011c725a5f3808b1d29f11", 'e9fb97ce2fdb849c41959e05d5e5de60f1965fe124c0ff720be438e8a2f25a1d'),
         "scripts/choice_check.py": ("312e4a3e46541cb1d4ee0ddfbb454d73da5d17d597c27a051141fe4bceb88334", None),
-        "scripts/tests/test_choice_check.py": ("b3e98e14d17c3085a1c444bddc631dfc9c6888e19e8e916fd38745cdf411bd66", None),
+        "scripts/tests/test_choice_check.py": ("d04592b1d8c85d24c8e3bf283d611539f04332e1b372db8fbf3399751f442aa5", None),
     }
     for name, (active, prior_hash) in choice_delta.items():
         require(files.pop(name) == active, "7.7.0 source " + name)
