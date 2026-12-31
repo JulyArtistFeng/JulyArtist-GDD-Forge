@@ -264,6 +264,11 @@ def main() -> int:
     output = OUT / "matched-16k.jsonl"
     rows = load_rows(output) if output.exists() else []
     completed = validate(rows)
+    if push_message().startswith("[supplement-243] "):
+        if args.limit < 15 or os.getenv("GITHUB_RUN_ATTEMPT", "1") != "1":
+            return 2
+        from supplement import collect
+        return collect(rows)
     if push_message().startswith("[RC76-pair] "):
         if args.limit < 6 or os.getenv("GITHUB_RUN_ATTEMPT", "1") != "1":
             return 2
