@@ -1,0 +1,24 @@
+{"case": 0, "arm": "base", "answer": "A B", "finish": "stop"}
+{"case": 0, "arm": "tool", "answer": "AB", "finish": "stop"}
+{"case": 1, "arm": "tool", "answer": "TA", "finish": "stop"}
+{"case": 1, "arm": "base", "answer": "A", "finish": "stop"}
+{"case": 2, "arm": "base", "answer": "A B", "finish": "stop"}
+{"case": 2, "arm": "tool", "answer": "AB", "finish": "stop"}
+{"case": 3, "arm": "tool", "answer": "BB", "finish": "stop"}
+{"case": 3, "arm": "base", "answer": "A", "finish": "stop"}
+{"case": 4, "arm": "base", "answer": "A", "finish": "stop"}
+{"case": 4, "arm": "tool", "answer": "BT", "finish": "stop"}
+{"case": 5, "arm": "tool", "answer": "BA", "finish": "stop"}
+{"case": 5, "arm": "base", "answer": "A", "finish": "stop"}
+{"case": 6, "arm": "base", "answer": "A", "finish": "stop"}
+{"case": 6, "arm": "tool", "answer": "AB", "finish": "stop"}
+{"case": 7, "arm": "tool", "answer": "TA", "finish": "stop"}
+{"case": 7, "arm": "base", "answer": "A", "finish": "stop"}
+{"case": 8, "arm": "base", "answer": "A", "finish": "stop"}
+{"case": 8, "arm": "tool", "answer": "AB", "finish": "stop"}
+{"case": 9, "arm": "tool", "answer": "AA", "finish": "stop"}
+{"case": 9, "arm": "base", "answer": "A", "finish": "stop"}
+{"case": 10, "arm": "base", "answer": "A", "finish": "stop"}
+{"case": 10, "arm": "tool", "answer": "BT", "finish": "stop"}
+{"case": 11, "arm": "tool", "answer": "BA", "finish": "stop"}
+{"case": 11, "arm": "base", "answer": "A", "finish": "stop"}

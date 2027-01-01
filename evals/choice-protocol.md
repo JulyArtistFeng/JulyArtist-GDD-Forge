@@ -1,0 +1,5 @@
+# Paired utility regression
+
+Pinned v7.6 context, 12 fixed cases, one deterministic generation per arm, alternating order. Only the assisted arm receives computed data. Require 12/12 exact two-letter answers from the assisted arm, strict improvement in total correct answers and no formerly correct answer lost. Fail incomplete generations. Both actions must be legal, the two cost conditions known, and the objective fixed. This tests the benefit of supplied computation only. The caller supplies the numbers. No claim about automatic tool routing, creative quality or the historical v7.2 threshold.
+Separate CLI gate. Require all 12 original and 12 fresh command outputs to exactly match the fixed answer key, plus exhaustive agreement on the unit test grid. This bypasses model transcription. It cannot rescue the failed model arm.
+Repeat both 12-case sets with the candidate context and exact computed letters. Same strict model criteria on each set. The harness calls the helper, so routing is not tested.
